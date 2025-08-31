@@ -38,7 +38,7 @@ const addedIn53 = addedIn?.version === '5.3'
     <span class="d-lg-none" aria-hidden="true">Bootstrap</span><span class="visually-hidden">Bootstrap&nbsp;</span> v{
       getConfig().docs_version
     }
-    <span class="visually-hidden">(switch to other versions)</span>
+    <span class="visually-hidden">(переключить на другие версии)</span>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
     <li><h6 class="dropdown-header">Релизы 5 версии</h6></li>
@@ -48,7 +48,7 @@ const addedIn53 = addedIn?.version === '5.3'
         aria-current="true"
         href={isHome ? '/' : `/docs/${getConfig().docs_version}/${versionsLink}`}
       >
-        Latest ({getConfig().docs_version}.x)
+        Последняя ({getConfig().docs_version}.x)
         <svg class="bi" aria-hidden="true"><use xlink:href="#check2"></use></svg>
       </a>
     </li>

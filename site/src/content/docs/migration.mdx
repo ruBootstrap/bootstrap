@@ -1,15 +1,15 @@
 ---
-title: Migrating to v5
-description: Track and review changes to the Bootstrap source files, documentation, and components to help you migrate from v4 to v5.
+title: Миграция на v5
+description: Отслеживайте и просматривайте изменения в исходных файлах Bootstrap, документации и компонентах, чтобы помочь вам мигрировать с v4 на v5.
 aliases: "/migration/"
 toc: true
 ---
 
 ## v5.3.6
 
-### Dependencies
+### Зависимости
 
-- Migrated from Hugo to Astro for building our documentation
+- Мигрировали с Hugo на Astro для сборки нашей документации
 
 ## v5.3.0
 
@@ -17,11 +17,11 @@ If you’re migrating from our previous alpha releases of v5.3.0, please review 
 
 ### Помощники
 
-- [Colored links]([[docsref:/helpers/colored-links]]) once again have `!important` so they work better with our newly added link utilities.
+- [Цветные ссылки]([[docsref:/helpers/colored-links]]) снова имеют `!important`, чтобы они лучше работали с нашими недавно добавленными утилитами ссылок.
 
 ### Утилиты
 
-- Added new `.d-inline-grid` [display utility]([[docsref:/utilities/display]]).
+- Добавлена новая утилита `.d-inline-grid` [отображения]([[docsref:/utilities/display]]).
 
 ## v5.3.0-alpha2
 
@@ -37,7 +37,7 @@ If you’re migrating from our previous alpha release of v5.3.0, please review t
 
 - Добавлены карты Sass для создания цветов темы для текста в темном режиме, тонкого фона и тонкой границы.
 
-- [Snippet examples]([[docsref:/examples/#snippets]]) are now ready for dark mode with updated markup and reduced custom styles.
+- [Примеры сниппетов]([[docsref:/examples/#snippets]]) теперь готовы для темного режима с обновленной разметкой и сокращенными пользовательскими стилями.
 
 - Добавлена `color-scheme: dark` в CSS темного режима для изменения элементов управления уровня ОС, таких как полосы прокрутки.
 
@@ -59,7 +59,7 @@ If you’re migrating from our previous alpha release of v5.3.0, please review t
 
 - Карточки теперь имеют `color`, установленный на них, чтобы улучшить рендеринг в цветовых режимах.
 
-- Added new `.nav-underline` variant for our navigation with a simpler bottom border under the active nav link. [See the docs for an example.]([[docsref:/components/navs-tabs#underline]])
+- Добавлен новый вариант `.nav-underline` для нашей навигации с более простой нижней границей под активной ссылкой навигации. [Смотрите документацию для примера.]([[docsref:/components/navs-tabs#underline]])
 
 - Навигация теперь имеет новые стили `:focus-visible`, которые лучше соответствуют нашим пользовательским стилям фокуса кнопок.
 
@@ -73,9 +73,9 @@ If you’re migrating from our previous alpha release of v5.3.0, please review t
 
 - Переименованные переменные Sass и CSS `${color}-text` в `${color}-text-emphasis`, чтобы соответствовать связанным с ними утилитам.
 
-- Added new `.link-body-emphasis` helper alongside our [colored links]([[docsref:/helpers/colored-links]]). This creates a colored link using our color mode responsive emphasis color.
+- Добавлен новый помощник `.link-body-emphasis` вместе с нашими [цветными ссылками]([[docsref:/helpers/colored-links]]). Это создает цветную ссылку, используя наш адаптивный к цветовому режиму цвет акцента.
 
-- Added new link utilities for link color opacity, underline offset, underline color, and underline opacity. [Explore the new links utilities.]([[docsref:/utilities/link]])
+- Добавлены новые утилиты ссылок для прозрачности цвета ссылки, смещения подчеркивания, цвета подчеркивания и прозрачности подчеркивания. [Изучите новые утилиты ссылок.]([[docsref:/utilities/link]])
 
 - Утилиты `border-width`, основанные на CSS переменных, были возвращены для прямой установки своего свойства (как это было сделано до версии 5.2.0). Это позволяет избежать проблем наследования между вложенными элементами, включая таблицы.
 
@@ -107,7 +107,7 @@ If you’re migrating from our previous alpha release of v5.3.0, please review t
 
 ### Цветовые режимы!
 
-Learn more by reading the new [color modes documentation]([[docsref:/customize/color-modes]]).
+Узнайте больше, прочитав новую [документацию по цветовым режимам]([[docsref:/customize/color-modes]]).
 
 - **Глобальная поддержка светлых (по умолчанию) и темных цветовых режимов.** Установите цветовой режим глобально для элемента `:root`, для групп элементов и компонентов с помощью класса-оболочки или непосредственно для компонентов с помощью `data-bs-theme="light|dark"`. Также включен новый миксин `color-mode()`, который может выводить набор правил с селектором `data-bs-theme` или медиа-запросом, в зависимости от ваших предпочтений.
 

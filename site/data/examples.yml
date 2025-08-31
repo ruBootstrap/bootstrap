@@ -1,6 +1,6 @@
 - category: Стартовые наборы
   external: true
-  description: "Functional examples of using Bootstrap in common JS frameworks like Webpack, Parcel, Vite, and more you can edit in StackBlitz."
+  description: "Функциональные примеры использования Bootstrap в популярных JS-фреймворках, таких как Webpack, Parcel, Vite и других, которые вы можете редактировать в StackBlitz."
   examples:
     - name: CDN starter
       translate: Стартер CDN
@@ -46,108 +46,108 @@
       url: /examples/tree/main/webpack
       indexPath: src/index.html
 
-- category: Snippets
-  description: "Common patterns for building sites and apps that build on existing components and utilities with custom CSS and more."
+- category: Сниппеты
+  description: "Образцы, которые помогут вам создать сайт или приложение, используя существующие компоненты и утилиты с пользовательским CSS и более."
   examples:
     - name: Headers
-      description: "Display your branding, navigation, search, and more with these header components"
+      description: "Отображение вашего брендинга, навигации, поиска и более с этими компонентами заголовка"
     - name: Heroes
-      description: "Set the stage on your homepage with heroes that feature clear calls to action."
+      description: "Установите этап на вашей домашней странице с героями, которые имеют четкие вызовы к действию."
     - name: Features
-      description: "Explain the features, benefits, or other details in your marketing content."
+      description: "Объясните функции, преимущества или другие детали в вашем маркетинговом контенте."
     - name: Sidebars
-      description: "Common navigation patterns ideal for offcanvas or multi-column layouts."
+      description: "Образцы общей навигации, идеальные для оффскрина или многоколоночных макетов."
     - name: Footers
-      description: "Finish every page strong with an awesome footer, big or small."
+      description: "Завершите каждую страницу мощным нижним колонтитулом, большим или маленьким."
     - name: Dropdowns
-      description: "Enhance your dropdowns with filters, icons, custom styles, and more."
+      description: "Улучшите свои выпадающие меню с фильтрами, иконками, пользовательскими стилями и более."
     - name: List groups
-      description: "Extend list groups with utilities and custom styles for any content."
+      description: "Расширьте списковые группы с утилитами и пользовательскими стилями для любого контента."
     - name: Modals
-      description: "Transform modals to serve any purpose, from feature tours to dialogs."
+      description: "Превратите модальные окна в любые цели, от тур-функций до диалогов."
     - name: Badges
-      description: "Make badges work with custom inner HTML and new looks."
+      description: "Сделайте значки работать с пользовательским внутренним HTML и новым внешним видом."
     - name: Breadcrumbs
-      description: "Integrate custom icons and create stepper components."
+      description: "Интегрируйте пользовательские иконки и создайте компоненты шага."
     - name: Buttons
       description: "Create custom buttons for just about any use case with utilities."
     - name: Jumbotrons
-      description: "Create modernized versions of the classic Bootstrap component."
+      description: "Создайте модернизированные версии классического компонента Bootstrap."
 
-- category: Custom Components
-  description: "Brand-new components and templates to help folks quickly get started with Bootstrap and demonstrate best practices for adding onto the framework."
+- category: Пользовательские компоненты
+  description: "Совершенно новые компоненты и шаблоны, которые помогут вам быстро начать работу с Bootstrap и продемонстрировать лучшие практики для добавления в фреймворк."
   examples:
     - name: Album
-      description: "Simple one-page template for photo galleries, portfolios, and more."
+      description: "Простой шаблон одной страницы для галерей фотографий, портфолио и более."
     - name: Pricing
-      description: "Example pricing page built with Cards and featuring a custom header and footer."
+      description: "Пример ценников, построенный с картами и пользовательскими заголовком и нижним колонтитулом."
     - name: Checkout
-      description: "Custom checkout form showing our form components and their validation features."
+      description: "Пользовательский формат оплаты, показывающий наши компоненты формы и их функции валидации."
     - name: Product
-      description: "Lean product-focused marketing page with extensive grid and image work."
+      description: "Легкий продукто-ориентированный маркетинговый сайт с расширенной сеткой и работой с изображениями."
     - name: Cover
-      description: "A one-page template for building simple and beautiful home pages."
+      description: "Шаблон одной страницы для создания простых и красивых домашних страниц."
     - name: Carousel
-      description: "Customize the navbar and carousel, then add some new components."
+      description: "Настройте панель навигации и слайд-шоу, затем добавьте несколько новых компонентов."
     - name: Blog
-      description: "Magazine like blog template with header, navigation, featured content."
+      description: "Блог, похожий на журнал, с заголовком, навигацией и основным содержимым."
     - name: Dashboard
-      description: "Basic admin dashboard shell with fixed sidebar and navbar."
+      description: "Базовый шаблон администраторской панели с фиксированной боковой панелью и панелью навигации."
     - name: Sign-in
-      description: "Custom form layout and design for a simple sign in form."
+      description: "Пользовательский макет и дизайн для простого формы входа."
     - name: Sticky footer
-      description: "Attach a footer to the bottom of the viewport when page content is short."
+      description: "Прикрепите нижний колонтитул к нижней части viewport при коротком содержимом страницы."
     - name: Sticky footer navbar
-      description: "Attach a footer to the bottom of the viewport with a fixed top navbar."
+      description: "Прикрепите нижний колонтитул к нижней части viewport с фиксированной верхней панелью навигации."
     - name: Jumbotron
       translate: Джамботрон
       description: "Используйте утилиты для воссоздания и улучшения jumbotron Bootstrap 4."
 
-- category: Framework
-  description: "Examples that focus on implementing uses of built-in components provided by Bootstrap."
+- category: Фреймворк
+  description: "Примеры, которые фокусируются на использовании встроенных компонентов, предоставляемых Bootstrap."
   examples:
     - name: "Starter template"
-      description: "Nothing but the basics: compiled CSS and JavaScript."
+      description: "Ничего, кроме основ: скомпилированный CSS и JavaScript."
     - name: Grid
-      description: "Multiple examples of grid layouts with all four tiers, nesting, and more."
+      description: "Множество примеров макетов сетки с четырьмя уровнями, вложенностью и более."
     - name: Cheatsheet
-      description: "Kitchen sink of Bootstrap components."
+      description: "Кухонная раковина Bootstrap компонентов."
 
-- category: Navbars
-  description: "Taking the default navbar component and showing how it can be moved, placed, and extended."
+- category: Панели навигации
+  description: "Возьмите встроенный компонент панели навигации и покажите, как его можно переместить, разместить и расширить."
   examples:
     - name: Navbars
-      description: "Demonstration of all responsive and container options for the navbar."
+      description: "Демонстрация всех вариантов отзывчивости и контейнеров для панели навигации."
     - name: Navbars offcanvas
-      description: "Same as the Navbars example, but with our offcanvas component."
+      description: "То же, что и пример Navbars, но с нашим компонентом вне холста."
     - name: Navbar static
-      description: "Single navbar example of a static top navbar along with some additional content."
+      description: "Одиночный пример панели навигации с фиксированной верхней панелью навигации и некоторым дополнительным содержимым."
     - name: Navbar fixed
-      description: "Single navbar example with a fixed top navbar along with some additional content."
+      description: "Одиночный пример панели навигации с фиксированной верхней панелью навигации и некоторым дополнительным содержимым."
     - name: Navbar bottom
-      description: "Single navbar example with a bottom navbar along with some additional content."
+      description: "Одиночный пример панели навигации с нижней панелью навигации и некоторым дополнительным содержимым."
     - name: Offcanvas navbar
       translate: Панель навигации вне холста
       description: "Превратите расширяемую панель навигации в скользящее меню вне холста (не использует наш компонент вне холста)."
 
-- category: RTL
-  description: "See Bootstrap's RTL version in action with these modified examples from various categories."
+- category: RTL версия
+  description: "Посмотрите RTL версию Bootstrap в действии с этими модифицированными примерами из различных категорий."
   examples:
     - name: Album RTL
-      description: "Simple one-page template for photo galleries, portfolios, and more."
+      description: "Простой шаблон одной страницы для галерей фотографий, портфолио и более."
     - name: Checkout RTL
-      description: "Custom checkout form showing our form components and their validation features."
+      description: "Пользовательский формат оплаты, показывающий наши компоненты формы и их функции валидации."
     - name: Carousel RTL
-      description: "Customize the navbar and carousel, then add some new components."
+      description: "Настройте панель навигации и слайд-шоу, затем добавьте несколько новых компонентов."
     - name: Blog RTL
-      description: "Magazine like blog template with header, navigation, featured content."
+      description: "Блог, похожий на журнал, с заголовком, навигацией и основным содержимым."
     - name: Dashboard RTL
-      description: "Basic admin dashboard shell with fixed sidebar and navbar."
+      description: "Базовый шаблон администраторской панели с фиксированной боковой панелью и панелью навигации."
     - name: Cheatsheet RTL
-      description: "Kitchen sink of Bootstrap components, RTL."
+      description: "Кухонная раковина Bootstrap компонентов, RTL."
 
-- category: Integrations
-  description: "Integrations with external libraries."
+- category: Интеграции
+  description: "Интеграции с внешними библиотеками."
   examples:
     - name: "Masonry"
-      description: "Combine the powers of the Bootstrap grid and the Masonry layout."
+      description: "Объедините мощь сетки Bootstrap и макета Masonry."

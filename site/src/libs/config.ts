@@ -55,7 +55,12 @@ const configSchema = z.object({
     min: z.number(),
     max: z.number()
   }),
-  x: z.string()
+  x: z.string(),
+  cheatsheet_ru: z.string().url(),
+  telegram_ru: z.string().url(),
+  repo_ru: z.string().url(),
+  blog_ru: z.string().url(),
+  icons_ru: z.string().url(),
 })
 
 let config: Config | undefined

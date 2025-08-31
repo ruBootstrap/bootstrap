@@ -9,12 +9,12 @@ import Code from '@shortcodes/Code.astro'
   </div>
   <h2 class="display-5 mb-3 fw-semibold lh-sm">Кастомизируйте все с помощью&nbsp;Sass</h2>
   <p class="lead fw-normal">
-    Bootstrap utilizes Sass for a modular and customizable architecture. Import only the components you need, enable
-    global options like gradients and shadows, and write your own CSS with our variables, maps, functions, and mixins.
+    Bootstrap использует Sass для модульной и настраиваемой архитектуры. Импортируйте только нужные вам компоненты, включите
+    глобальные опции, такие как градиенты и тени, и напишите свой собственный CSS с помощью наших переменных, карт, функций и миксинов.
   </p>
   <p class="d-flex lead fw-normal">
     <a href={getVersionedDocsPath('customize/overview/')} class="icon-link icon-link-hover fw-semibold">
-      Learn more about customizing
+      Узнайте больше о кастомизации
       <svg class="bi" aria-hidden="true"><use xlink:href="#arrow-right"></use></svg>
     </a>
   </p>
@@ -22,8 +22,8 @@ import Code from '@shortcodes/Code.astro'
 
 <section class="row g-md-5 mb-5 pb-md-5">
   <div class="col-lg-6">
-    <h3>Include all of Bootstrap’s Sass</h3>
-    <p>Import one stylesheet and you're off to the races with every feature of our CSS.</p>
+    <h3>Включите весь Sass Bootstrap</h3>
+    <p>Импортируйте один таблицу стилей и вы готовы к работе со всеми функциями нашего CSS.</p>
     <Code
       code={`// Variable overrides first
 $primary: #900;
@@ -34,11 +34,11 @@ $prefix: "mo-";
 @import "../node_modules/bootstrap/scss/bootstrap";`}
       lang="scss"
     />
-    <p>Learn more about our <a href={getVersionedDocsPath('customize/options')}>global Sass options</a>.</p>
+    <p>Узнайте больше о наших <a href={getVersionedDocsPath('customize/options')}>глобальных опциях Sass</a>.</p>
   </div>
   <div class="col-lg-6">
-    <h3>Include what you need</h3>
-    <p>The easiest way to customize Bootstrap—include only the CSS you need.</p>
+    <h3>Включите то, что вам нужно</h3>
+    <p>Самый простой способ кастомизировать Bootstrap — включите только нужный вам CSS.</p>
     <Code
       code={`// Functions first
 @import "../node_modules/bootstrap/scss/functions";
@@ -64,6 +64,6 @@ $prefix: "mo-";
 @import "../node_modules/bootstrap/scss/utilities/api";`}
       lang="scss"
     />
-    <p>Learn more about <a href={getVersionedDocsPath('customize/sass')}>using Bootstrap with Sass</a>.</p>
+    <p>Узнайте больше о <a href={getVersionedDocsPath('customize/sass')}>использовании Bootstrap с Sass</a>.</p>
   </div>
 </section>

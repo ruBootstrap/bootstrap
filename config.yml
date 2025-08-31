@@ -16,16 +16,22 @@ repo:                   "https://github.com/twbs/bootstrap"
 x:                      "getbootstrap"
 opencollective:         "https://opencollective.com/bootstrap"
 blog:                   "https://blog.getbootstrap.com/"
-icons:                  "https://icons.getbootstrap.su/"
+icons:                  "https://icons.getbootstrap.com/"
 swag:                   "https://cottonbureau.com/people/bootstrap"
+github_ru:              "https://github.com/ruBootstrap"
+cheatsheet_ru:          "https://cheatsheet.getbootstrap.su/"
+telegram_ru:            "https://t.me/getbootstrap_ru"
+repo_ru:                "https://github.com/ruBootstrap/bootstrap"
+blog_ru:                "https://blog.getbootstrap.su/"
+icons_ru:               "https://icons.getbootstrap.su/"
 
 analytics:
   fathom_site:          "ITUSEYJG"
 
 algolia:
-  app_id:                "AK7KMZKZHQ"
-  api_key:               "3151f502c7b9e9dafd5e6372b691a24e"
-  index_name:            "bootstrap"
+  app_id:                "QOQX56WW73"
+  api_key:               "85e2c3e948b475df32ddec8efca7a370"
+  index_name:            "bootstrap-su"
 
 download:
   source:               "https://github.com/twbs/bootstrap/archive/v5.3.8.zip"

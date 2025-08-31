@@ -5,6 +5,7 @@ import { getVersionedDocsPath } from '@libs/path'
 import type { Layout } from '@libs/layout'
 import BootstrapWhiteFillIcon from '@components/icons/BootstrapWhiteFillIcon.astro'
 import GitHubIcon from '@components/icons/GitHubIcon.astro'
+import TelegramIcon from '@components/icons/TelegramIcon.astro'
 import HamburgerIcon from '@components/icons/HamburgerIcon.astro'
 import LinkItem from '@components/header/LinkItem.astro'
 import OpenCollectiveIcon from '@components/icons/OpenCollectiveIcon.astro'
@@ -83,14 +84,18 @@ const { addedIn, layout, title } = Astro.props
           <LinkItem active={layout === 'docs'} href={getVersionedDocsPath('getting-started/introduction/')} track>
             Документация
           </LinkItem>
-          <LinkItem active={title === 'Examples'} href={getVersionedDocsPath('examples/')} track>Examples</LinkItem>
-          <LinkItem href={getConfig().icons} target='_blank' rel='noopener' track>Icons</LinkItem>
-          <LinkItem href={getConfig().blog} target='_blank' rel='noopener' track>Blog</LinkItem>
+          <LinkItem active={title === 'Примеры'} href={getVersionedDocsPath('examples/')} track>Примеры</LinkItem>
+          <LinkItem href={getConfig().icons_ru} target='_blank' rel='noopener' track>Иконки</LinkItem>
+          <LinkItem href={getConfig().cheatsheet_ru} target='_blank' rel='noopener' track>Шпаргалка</LinkItem>
         </ul>
 
         <hr class='d-lg-none text-white-50' />
 
         <ul class='navbar-nav flex-row flex-wrap ms-md-auto'>
+          <LinkItem class='nav-link py-2 px-0 px-lg-2' href={getConfig().telegram_ru} target='_blank' rel='noopener'>
+            <TelegramIcon class='navbar-nav-svg' height={16} width={16} />
+            <small class='d-lg-none ms-2'>Telegram</small>
+          </LinkItem>
           <LinkItem class='nav-link py-2 px-0 px-lg-2' href={getConfig().github_org} target='_blank' rel='noopener'>
             <GitHubIcon class='navbar-nav-svg' height={16} width={16} />
             <small class='d-lg-none ms-2'>GitHub</small>
