@@ -1,24 +1,24 @@
 ---
-title: Images
-description: Documentation and examples for opting images into responsive behavior (so they never become wider than their parent) and add lightweight styles to them—all via classes.
+title: Изображения
+description: Документация и примеры для включения изображений в отзывчивое поведение (чтобы они никогда не становились шире своего родителя) и добавления к ним легких стилей — все через классы.
 toc: true
 ---
 
-## Responsive images
+## Отзывчивые изображения
 
-Images in Bootstrap are made responsive with `.img-fluid`. This applies `max-width: 100%;` and `height: auto;` to the image so that it scales with the parent width.
+Изображения в Bootstrap делаются отзывчивыми с помощью `.img-fluid`. Это применяет `max-width: 100%;` и `height: auto;` к изображению, чтобы оно масштабировалось с шириной родителя.
 
 <Example code={`<Placeholder width="100%" height="250" class="bd-placeholder-img-lg img-fluid" text="Responsive image" />`} />
 
-## Image thumbnails
+## Миниатюры изображений
 
-In addition to our [border-radius utilities]([[docsref:/utilities/borders]]), you can use `.img-thumbnail` to give an image a rounded 1px border appearance.
+В дополнение к нашим [утилитам border-radius]([[docsref:/utilities/borders]]), вы можете использовать `.img-thumbnail`, чтобы придать изображению вид закругленной границы в 1px.
 
 <Example code={`<Placeholder width="200" height="200" class="img-thumbnail" title="A generic square placeholder image with a white border around it, making it resemble a photograph taken with an old instant camera" />`} />
 
-## Aligning images
+## Выравнивание изображений
 
-Align images with the [helper float classes]([[docsref:/utilities/float]]) or [text alignment classes]([[docsref:/utilities/text#text-alignment]]). `block`-level images can be centered using [the `.mx-auto` margin utility class]([[docsref:/utilities/spacing#horizontal-centering]]).
+Выравнивайте изображения с помощью [вспомогательных классов float]([[docsref:/utilities/float]]) или [классов выравнивания текста]([[docsref:/utilities/text#text-alignment]]). Изображения уровня `block` можно центрировать, используя [утилитарный класс отступов `.mx-auto`]([[docsref:/utilities/spacing#horizontal-centering]]).
 
 <Example code={`<Placeholder width="200" height="200" class="rounded float-start" />
 <Placeholder width="200" height="200" class="rounded float-end" />`} />
@@ -33,7 +33,7 @@ Align images with the [helper float classes]([[docsref:/utilities/float]]) or [t
 
 ## Picture
 
-If you are using the `<picture>` element to specify multiple `<source>` elements for a specific `<img>`, make sure to add the `.img-*` classes to the `<img>` and not to the `<picture>` tag.
+Если вы используете элемент `<picture>` для указания нескольких элементов `<source>` для конкретного `<img>`, убедитесь, что добавляете классы `.img-*` к `<img>`, а не к тегу `<picture>`.
 
 ```html
 <picture>
@@ -44,8 +44,8 @@ If you are using the `<picture>` element to specify multiple `<source>` elements
 
 ## CSS
 
-### Sass variables
+### Sass переменные
 
-Variables are available for image thumbnails.
+Переменные доступны для миниатюр изображений.
 
 <ScssDocs name="thumbnail-variables" file="scss/_variables.scss" />

@@ -1,25 +1,25 @@
 ---
-title: Tables
-description: Documentation and examples for opt-in styling of tables (given their prevalent use in JavaScript plugins) with Bootstrap.
+title: Таблицы
+description: Документация и примеры дополнительной стилизации таблиц (учитывая их широкое использование в JavaScript плагинах) с Bootstrap.
 toc: true
 ---
 
 import { getData } from '@libs/data'
 
-## Overview
+## Обзор
 
-Due to the widespread use of `<table>` elements across third-party widgets like calendars and date pickers, Bootstrap’s tables are **opt-in**. Add the base class `.table` to any `<table>`, then extend with our optional modifier classes or custom styles. All table styles are not inherited in Bootstrap, meaning any nested tables can be styled independent from the parent.
+Из-за широкого использования элементов `<table>` в сторонних виджетах, таких как календари и средства выбора дат, таблицы Bootstrap являются **дополнительными**. Добавьте базовый класс `.table` к любой `<table>`, затем расширьте нашими дополнительными классами-модификаторами или пользовательскими стилями. Все стили таблиц не наследуются в Bootstrap, что означает, что любые вложенные таблицы могут быть стилизованы независимо от родителя.
 
-Using the most basic table markup, here’s how `.table`-based tables look in Bootstrap.
+Используя самую основную разметку таблицы, вот как выглядят таблицы на основе `.table` в Bootstrap.
 
 <Table class="table" simplified={false} />
 
-## Variants
+## Варианты
 
-Use contextual classes to color tables, table rows or individual cells.
+Используйте контекстные классы для окрашивания таблиц, строк таблиц или отдельных ячеек.
 
 <Callout>
-**Heads up!** Because of the more complicated CSS used to generate our table variants, they most likely won’t see color mode adaptive styling until v6.
+**Внимание!** Из-за более сложного CSS, используемого для генерации наших вариантов таблиц, они, скорее всего, не увидят адаптивную стилизацию цветового режима до v6.
 </Callout>
 
 <div class="bd-example">
@@ -65,21 +65,21 @@ Use contextual classes to color tables, table rows or individual cells.
 
 <Callout name="warning-color-assistive-technologies" />
 
-## Accented tables
+## Акцентированные таблицы
 
-### Striped rows
+### Полосатые строки
 
-Use `.table-striped` to add zebra-striping to any table row within the `<tbody>`.
+Используйте `.table-striped`, чтобы добавить зебра-полосы к любой строке таблицы внутри `<tbody>`.
 
 <Table class="table table-striped" />
 
-### Striped columns
+### Полосатые столбцы
 
-Use `.table-striped-columns` to add zebra-striping to any table column.
+Используйте `.table-striped-columns`, чтобы добавить зебра-полосы к любому столбцу таблицы.
 
 <Table class="table table-striped-columns" />
 
-These classes can also be added to table variants:
+Эти классы также могут быть добавлены к вариантам таблиц:
 
 <Table class="table table-dark table-striped" />
 
@@ -89,21 +89,21 @@ These classes can also be added to table variants:
 
 <Table class="table table-success table-striped-columns" />
 
-### Hoverable rows
+### Строки с наведением
 
-Add `.table-hover` to enable a hover state on table rows within a `<tbody>`.
+Добавьте `.table-hover`, чтобы включить состояние наведения на строки таблицы внутри `<tbody>`.
 
 <Table class="table table-hover" />
 
 <Table class="table table-dark table-hover" />
 
-These hoverable rows can also be combined with the striped rows variant:
+Эти строки с наведением также могут быть объединены с вариантом полосатых строк:
 
 <Table class="table table-striped table-hover" />
 
-### Active tables
+### Активные таблицы
 
-Highlight a table row or cell by adding a `.table-active` class.
+Выделите строку или ячейку таблицы, добавив класс `.table-active`.
 
 <Example showMarkup={false} code={`
 <table class="table">
@@ -215,51 +215,51 @@ Highlight a table row or cell by adding a `.table-active` class.
 </table>
 ```
 
-## How do the variants and accented tables work?
+## Как работают варианты и акцентированные таблицы?
 
-For the accented tables ([striped rows](#striped-rows), [striped columns](#striped-columns), [hoverable rows](#hoverable-rows), and [active tables](#active-tables)), we used some techniques to make these effects work for all our [table variants](#variants):
+Для акцентированных таблиц ([полосатые строки](#striped-rows), [полосатые столбцы](#striped-columns), [строки с наведением](#hoverable-rows), и [активные таблицы](#active-tables)), мы использовали несколько техники, чтобы сделать эти эффекты работать для всех наших [вариантов таблиц](#variants):
 
-- We start by setting the background of a table cell with the `--bs-table-bg` custom property. All table variants then set that custom property to colorize the table cells. This way, we don’t get into trouble if semi-transparent colors are used as table backgrounds.
-- Then we add an inset box shadow on the table cells with `box-shadow: inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg)));` to layer on top of any specified `background-color`. It uses custom cascade to override the `box-shadow`, regardless the CSS specificity. Because we use a huge spread and no blur, the color will be monotone. Since `--bs-table-accent-bg` is set to `transparent` by default, we don’t have a default box shadow.
-- When either `.table-striped`, `.table-striped-columns`, `.table-hover` or `.table-active` classes are added, either `--bs-table-bg-type` or `--bs-table-bg-state` (by default set to `initial`) are set to a semitransparent color (`--bs-table-striped-bg`, `--bs-table-active-bg` or `--bs-table-hover-bg`) to colorize the background and override default `--bs-table-accent-bg`.
-- For each table variant, we generate a `--bs-table-accent-bg` color with the highest contrast depending on that color. For example, the accent color for `.table-primary` is darker while `.table-dark` has a lighter accent color.
-- Text and border colors are generated the same way, and their colors are inherited by default.
+- Мы начинаем с установки фона ячейки таблицы с помощью пользовательского свойства `--bs-table-bg`. Все варианты таблиц затем устанавливают это пользовательское свойство для окрашивания ячеек таблицы. Таким образом, мы не попадаем в беду, если полупрозрачные цвета используются в качестве фонов таблиц.
+- Затем мы добавляем внутреннюю тень на ячейки таблицы с помощью `box-shadow: inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg)));` чтобы наложиться на любой указанный `background-color`. Он использует пользовательский каскад для переопределения `box-shadow`, независимо от специфичности CSS. Поскольку мы используем огромный разброс и нет размытия, цвет будет монохромным. Поскольку `--bs-table-accent-bg` по умолчанию установлен в `transparent`, у нас нет стандартной тени.
+- Когда добавляются классы `.table-striped`, `.table-striped-columns`, `.table-hover` или `.table-active`, либо `--bs-table-bg-type` или `--bs-table-bg-state` (по умолчанию установлен в `initial`) устанавливаются в полупрозрачный цвет (`--bs-table-striped-bg`, `--bs-table-active-bg` или `--bs-table-hover-bg`) чтобы окрасить фон и переопределить стандартный `--bs-table-accent-bg`.
+- Для каждого варианта таблицы, мы генерируем цвет `--bs-table-accent-bg` с наивысшим контрастом в зависимости от этого цвета. Например, акцентный цвет для `.table-primary` темнее, в то время как `.table-dark` имеет более светлый акцентный цвет.
+- Цвета текста и границ генерируются таким же образом, и их цвета наследуются по умолчанию.
 
-Behind the scenes it looks like this:
+За кулисами это выглядит так:
 
 <ScssDocs name="table-variant" file="scss/mixins/_table-variants.scss" />
 
-## Table borders
+## Границы таблиц
 
-### Bordered tables
+### Таблицы с границами
 
-Add `.table-bordered` for borders on all sides of the table and cells.
+Добавьте `.table-bordered` для границ со всех сторон таблицы и ячеек.
 
 <Table class="table table-bordered" />
 
-[Border color utilities]([[docsref:/utilities/borders#border-color]]) can be added to change colors:
+[Утилиты цвета границ]([[docsref:/utilities/borders#border-color]]) можно добавить для изменения цветов:
 
 <Table class="table table-bordered border-primary" />
 
-### Tables without borders
+### Таблицы без границ
 
-Add `.table-borderless` for a table without borders.
+Добавьте `.table-borderless` для таблицы без границ.
 
 <Table class="table table-borderless" />
 
 <Table class="table table-dark table-borderless" />
 
-## Small tables
+## Маленькие таблицы
 
-Add `.table-sm` to make any `.table` more compact by cutting all cell `padding` in half.
+Добавьте `.table-sm`, чтобы сделать любую `.table` более компактной, сократив весь `padding` ячеек вдвое.
 
 <Table class="table table-sm" />
 
 <Table class="table table-dark table-sm" />
 
-## Table group dividers
+## Разделители групп таблиц
 
-Add a thicker border, darker between table groups—`<thead>`, `<tbody>`, and `<tfoot>`—with `.table-group-divider`. Customize the color by changing the `border-top-color` (which we don’t currently provide a utility class for at this time).
+Добавьте более толстую границу, более темную между группами таблиц — `<thead>`, `<tbody>` и `<tfoot>` — с помощью `.table-group-divider`. Настройте цвет, изменив `border-top-color` (который в настоящее время мы не предоставляем утилиту класса для этого).
 
 <Example code={`<table class="table">
     <thead>
@@ -292,9 +292,9 @@ Add a thicker border, darker between table groups—`<thead>`, `<tbody>`, and `<
     </tbody>
   </table>`} />
 
-## Vertical alignment
+## Вертикальное выравнивание
 
-Table cells of `<thead>` are always vertical aligned to the bottom. Table cells in `<tbody>` inherit their alignment from `<table>` and are aligned to the top by default. Use the [vertical align]([[docsref:/utilities/vertical-align]]) classes to re-align where needed.
+Ячейки таблицы `<thead>` всегда вертикально выравниваются вниз. Ячейки таблицы в `<tbody>` наследуют свое выравнивание из `<table>` и по умолчанию выравниваются вверх. Используйте классы [вертикального выравнивания]([[docsref:/utilities/vertical-align]]) для повторного выравнивания, где это необходимо.
 
 <Example showMarkup={false} code={`
 <div class="table-responsive">
@@ -349,7 +349,7 @@ Table cells of `<thead>` are always vertical aligned to the bottom. Table cells 
       <tr>
         <td>...</td>
         <td>...</td>
-        <td class="align-top">This cell is aligned to the top.</td>
+        <td class="align-top">Эта ячейка выравнивается вверх.</td>
         <td>...</td>
       </tr>
     </tbody>
@@ -357,9 +357,9 @@ Table cells of `<thead>` are always vertical aligned to the bottom. Table cells 
 </div>
 ```
 
-## Nesting
+## Вложение
 
-Border styles, active styles, and table variants are not inherited by nested tables.
+Граничные стили, активные стили и варианты таблиц не наследуются вложенными таблицами.
 
 <Example showMarkup={false} code={`
 <table class="table table-striped table-bordered">
@@ -437,17 +437,17 @@ Border styles, active styles, and table variants are not inherited by nested tab
 </table>
 ```
 
-## How nesting works
+## Как работает вложение
 
-To prevent _any_ styles from leaking to nested tables, we use the child combinator (`>`) selector in our CSS. Since we need to target all the `td`s and `th`s in the `thead`, `tbody`, and `tfoot`, our selector would look pretty long without it. As such, we use the rather odd looking `.table > :not(caption) > * > *` selector to target all `td`s and `th`s of the `.table`, but none of any potential nested tables.
+Чтобы предотвратить _любые_ стили от утечки в вложенные таблицы, мы используем селектор комбинатора дочерних элементов (`>`) в нашем CSS. Поскольку нам нужно целенаправленно выбрать все `td` и `th` в `thead`, `tbody` и `tfoot`, наш селектор выглядел бы довольно длинно без него. Таким образом, мы используем довольно странный селектор `.table > :not(caption) > * > *` для выбора всех `td` и `th` из `.table`, но ни одного из потенциальных вложенных таблиц.
 
-Note that if you add `<tr>`s as direct children of a table, those `<tr>` will be wrapped in a `<tbody>` by default, thus making our selectors work as intended.
+Обратите внимание, что если вы добавите `<tr>` как прямые дочерние элементы таблицы, эти `<tr>` будут обернуты в `<tbody>` по умолчанию, таким образом, чтобы наши селекторы работали так, как задумано.
 
-## Anatomy
+## Анатомия
 
-### Table head
+### Заголовок таблицы
 
-Similar to tables and dark tables, use the modifier classes `.table-light` or `.table-dark` to make `<thead>`s appear light or dark gray.
+Аналогично таблицам и темным таблицам, используйте классы-модификаторы `.table-light` или `.table-dark`, чтобы сделать `<thead>` светло- или темно-серыми.
 
 <Example showMarkup={false} code={`
 <table class="table">
@@ -537,7 +537,7 @@ Similar to tables and dark tables, use the modifier classes `.table-light` or `.
 </table>
 ```
 
-### Table foot
+### Подвал таблицы
 
 <Example showMarkup={false} code={`
 <table class="table">
@@ -594,9 +594,9 @@ Similar to tables and dark tables, use the modifier classes `.table-light` or `.
 </table>
 ```
 
-### Captions
+### Заголовки
 
-A `<caption>` functions like a heading for a table. It helps users with screen readers to find a table and understand what it’s about and decide if they want to read it.
+`<caption>` функционирует как заголовок для таблицы. Он помогает пользователям программ чтения с экрана найти таблицу и понять, о чем она, и решить, хотят ли они ее прочитать.
 
 <div class="bd-example">
   <table class="table">
@@ -617,7 +617,7 @@ A `<caption>` functions like a heading for a table. It helps users with screen r
 </table>
 ```
 
-You can also put the `<caption>` on the top of the table with `.caption-top`.
+Вы также можете поместить `<caption>` в верхнюю часть таблицы с помощью `.caption-top`.
 
 <Example code={`<table class="table caption-top">
     <caption>List of users</caption>
@@ -651,19 +651,19 @@ You can also put the `<caption>` on the top of the table with `.caption-top`.
     </tbody>
   </table>`} />
 
-## Responsive tables
+## Отзывчивые таблицы
 
-Responsive tables allow tables to be scrolled horizontally with ease. Make any table responsive across all viewports by wrapping a `.table` with `.table-responsive`. Or, pick a maximum breakpoint with which to have a responsive table up to by using `.table-responsive{-sm|-md|-lg|-xl|-xxl}`.
+Отзывчивые таблицы позволяют легко прокручивать таблицы по горизонтали. Сделайте любую таблицу отзывчивой во всех видовых экранах, обернув `.table` в `.table-responsive`. Или выберите максимальную контрольную точку, до которой иметь отзывчивую таблицу, используя `.table-responsive{-sm|-md|-lg|-xl|-xxl}`.
 
 <Callout type="warning">
-##### Vertical clipping/truncation
+##### Вертикальное обрезание/усечение
 
-Responsive tables make use of `overflow-y: hidden`, which clips off any content that goes beyond the bottom or top edges of the table. In particular, this can clip off dropdown menus and other third-party widgets.
+Отзывчивые таблицы используют `overflow-y: hidden`, что обрезает любое содержимое, которое выходит за нижние или верхние края таблицы. В частности, это может обрезать выпадающие меню и другие сторонние виджеты.
 </Callout>
 
-### Always responsive
+### Всегда отзывчивые
 
-Across every breakpoint, use `.table-responsive` for horizontally scrolling tables.
+На всех контрольных точках используйте `.table-responsive` для таблиц с горизонтальной прокруткой.
 
 <Example showMarkup={false} code={`
 <div class="table-responsive">
@@ -732,11 +732,11 @@ Across every breakpoint, use `.table-responsive` for horizontally scrolling tabl
 </div>
 ```
 
-### Breakpoint specific
+### Специфичные для контрольных точек
 
-Use `.table-responsive{-sm|-md|-lg|-xl|-xxl}` as needed to create responsive tables up to a particular breakpoint. From that breakpoint and up, the table will behave normally and not scroll horizontally.
+Используйте `.table-responsive{-sm|-md|-lg|-xl|-xxl}` по мере необходимости для создания отзывчивых таблиц до определенной контрольной точки. От этой контрольной точки и выше таблица будет вести себя нормально и не будет прокручиваться горизонтально.
 
-**These tables may appear broken until their responsive styles apply at specific viewport widths.**
+**Эти таблицы могут выглядеть поломанными, пока их отзывчивые стили не применятся при определенной ширине видового экрана.**
 
 {getData('breakpoints').map((breakpoint) => {
   return (
@@ -806,15 +806,15 @@ Use `.table-responsive{-sm|-md|-lg|-xl|-xxl}` as needed to create responsive tab
 
 ## CSS
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="table-variables" file="scss/_variables.scss" />
 
-### Sass loops
+### Sass-циклы
 
 <ScssDocs name="table-loop" file="scss/_variables.scss" />
 
-### Customizing
+### Настройка
 
-- The factor variables (`$table-striped-bg-factor`, `$table-active-bg-factor` & `$table-hover-bg-factor`) are used to determine the contrast in table variants.
-- Apart from the light & dark table variants, theme colors are lightened by the `$table-bg-scale` variable.
+- Переменные коэффициентов (`$table-striped-bg-factor`, `$table-active-bg-factor` и `$table-hover-bg-factor`) используются для определения контраста в вариантах таблиц.
+- Помимо светлых и темных вариантов таблиц, цвета темы осветляются переменной `$table-bg-scale`.
