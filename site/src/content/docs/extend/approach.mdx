@@ -1,84 +1,84 @@
 ---
-title: Approach
-description: Learn about the guiding principles, strategies, and techniques used to build and maintain Bootstrap so you can more easily customize and extend it yourself.
+title: Подход
+description: Узнайте о руководящих принципах, стратегиях и техниках, используемых для создания и поддержки Bootstrap, чтобы вы могли легче настраивать и расширять его самостоятельно.
 aliases:
   - "/docs/[[config:docs_version]]/extend/"
 ---
 
-While the getting started pages provide an introductory tour of the project and what it offers, this document focuses on _why_ we do the things we do in Bootstrap. It explains our philosophy to building on the web so that others can learn from us, contribute with us, and help us improve.
+Хотя страницы начала работы предоставляют вводный обзор проекта и того, что он предлагает, этот документ сосредоточен на том, _почему_ мы делаем то, что делаем в Bootstrap. Он объясняет нашу философию создания для веба, чтобы другие могли учиться у нас, вносить вклад вместе с нами и помогать нам улучшаться.
 
-See something that doesn’t sound right, or perhaps could be done better? [Open an issue]([[config:repo]]/issues/new/choose)—we’d love to discuss it with you.
+Видите что-то, что звучит неправильно, или, возможно, можно сделать лучше? [Откройте issue]([[config:repo]]/issues/new/choose) — мы будем рады обсудить это с вами.
 
-## Summary
+## Резюме
 
-We'll dive into each of these more throughout, but at a high level, here’s what guides our approach.
+Мы углубимся в каждый из них более подробно, но на высоком уровне вот что направляет наш подход.
 
-- Components should be responsive and mobile-first
-- Components should be built with a base class and extended via modifier classes
-- Component states should obey a common z-index scale
-- Whenever possible, prefer an HTML and CSS implementation over JavaScript
-- Whenever possible, use utilities over custom styles
-- Whenever possible, avoid enforcing strict HTML requirements (children selectors)
+- Компоненты должны быть адаптивными и mobile-first
+- Компоненты должны строиться с базовым классом и расширяться через классы-модификаторы
+- Состояния компонентов должны подчиняться общей шкале z-index
+- Когда это возможно, предпочитайте реализацию на HTML и CSS вместо JavaScript
+- Когда это возможно, используйте утилиты вместо пользовательских стилей
+- Когда это возможно, избегайте принуждения к строгим HTML требованиям (селекторы детей)
 
-## Responsive
+## Адаптивность
 
-Bootstrap’s responsive styles are built to be responsive, an approach that’s often referred to as _mobile-first_. We use this term in our docs and largely agree with it, but at times it can be too broad. While not every component _must_ be entirely responsive in Bootstrap, this responsive approach is about reducing CSS overrides by pushing you to add styles as the viewport becomes larger.
+Адаптивные стили Bootstrap созданы для адаптивности, подход, который часто называют _mobile-first_. Мы используем этот термин в нашей документации и в основном согласны с ним, но иногда он может быть слишком широким. Хотя не каждый компонент _должен_ быть полностью адаптивным в Bootstrap, этот адаптивный подход заключается в сокращении переопределений CSS, побуждая вас добавлять стили по мере увеличения области просмотра.
 
-Across Bootstrap, you’ll see this most clearly in our media queries. In most cases, we use `min-width` queries that begin to apply at a specific breakpoint and carry up through the higher breakpoints. For example, a `.d-none` applies from `min-width: 0` to infinity. On the other hand, a `.d-md-none` applies from the medium breakpoint and up.
+По всему Bootstrap вы увидите это наиболее ясно в наших медиа-запросах. В большинстве случаев мы используем запросы `min-width`, которые начинают применяться в определенной точке останова и продолжаются через более высокие точки останова. Например, `.d-none` применяется от `min-width: 0` до бесконечности. С другой стороны, `.d-md-none` применяется от средней точки останова и выше.
 
-At times we'll use `max-width` when a component’s inherent complexity requires it. At times, these overrides are functionally and mentally clearer to implement and support than rewriting core functionality from our components. We strive to limit this approach, but will use it from time to time.
+Иногда мы используем `max-width`, когда внутренняя сложность компонента требует этого. Иногда эти переопределения функционально и ментально яснее для реализации и поддержки, чем переписывание основной функциональности наших компонентов. Мы стремимся ограничить этот подход, но будем использовать его время от времени.
 
-## Classes
+## Классы
 
-Aside from our Reboot, a cross-browser normalization stylesheet, all our styles aim to use classes as selectors. This means steering clear of type selectors (e.g., `input[type="text"]`) and extraneous parent classes (e.g., `.parent .child`) that make styles too specific to easily override.
+Помимо нашего Reboot, кроссбраузерной таблицы стилей нормализации, все наши стили стремятся использовать классы в качестве селекторов. Это означает избегание селекторов типа (например, `input[type="text"]`) и посторонних родительских классов (например, `.parent .child`), которые делают стили слишком специфичными для легкого переопределения.
 
-As such, components should be built with a base class that houses common, not-to-be overridden property-value pairs. For example, `.btn` and `.btn-primary`. We use `.btn` for all the common styles like `display`, `padding`, and `border-width`. We then use modifiers like `.btn-primary` to add the color, background-color, border-color, etc.
+Таким образом, компоненты должны строиться с базовым классом, который содержит общие, не подлежащие переопределению пары свойство-значение. Например, `.btn` и `.btn-primary`. Мы используем `.btn` для всех общих стилей, таких как `display`, `padding` и `border-width`. Затем мы используем модификаторы, такие как `.btn-primary`, для добавления цвета, background-color, border-color и т.д.
 
-Modifier classes should only be used when there are multiple properties or values to be changed across multiple variants. Modifiers are not always necessary, so be sure you’re actually saving lines of code and preventing unnecessary overrides when creating them. Good examples of modifiers are our theme color classes and size variants.
+Классы-модификаторы должны использоваться только тогда, когда есть несколько свойств или значений, которые нужно изменить в нескольких вариантах. Модификаторы не всегда необходимы, поэтому убедитесь, что вы действительно экономите строки кода и предотвращаете ненужные переопределения при их создании. Хорошие примеры модификаторов — это наши классы цветов темы и варианты размеров.
 
-## z-index scales
+## Шкалы z-index
 
-There are two `z-index` scales in Bootstrap—elements within a component and overlay components.
+В Bootstrap есть две шкалы `z-index` — элементы внутри компонента и компоненты-наложения.
 
-### Component elements
+### Элементы компонентов
 
-- Some components in Bootstrap are built with overlapping elements to prevent double borders without modifying the `border` property. For example, button groups, input groups, and pagination.
-- These components share a standard `z-index` scale of `0` through `3`.
-- `0` is default (initial), `1` is `:hover`, `2` is `:active`/`.active`, and `3` is `:focus`.
-- This approach matches our expectations of highest user priority. If an element is focused, it’s in view and at the user’s attention. Active elements are second highest because they indicate state. Hover is third highest because it indicates user intent, but nearly _anything_ can be hovered.
+- Некоторые компоненты в Bootstrap построены с перекрывающимися элементами для предотвращения двойных границ без изменения свойства `border`. Например, группы кнопок, группы ввода и пагинация.
+- Эти компоненты используют стандартную шкалу `z-index` от `0` до `3`.
+- `0` — по умолчанию (начальное), `1` — `:hover`, `2` — `:active`/`.active`, и `3` — `:focus`.
+- Этот подход соответствует нашим ожиданиям наивысшего приоритета пользователя. Если элемент в фокусе, он виден и привлекает внимание пользователя. Активные элементы имеют второй по высоте приоритет, потому что они указывают состояние. Hover имеет третий по высоте приоритет, потому что указывает намерение пользователя, но почти _все_ может быть наведено.
 
-### Overlay components
+### Компоненты-наложения
 
-Bootstrap includes several components that function as an overlay of some kind. This includes, in order of highest `z-index`, dropdowns, fixed and sticky navbars, modals, tooltips, and popovers. These components have their own `z-index` scale that begins at `1000`. This starting number was chosen arbitrarily and serves as a small buffer between our styles and your project’s custom styles.
+Bootstrap включает несколько компонентов, которые функционируют как наложение какого-то рода. Это включает, в порядке наивысшего `z-index`, выпадающие меню, фиксированные и липкие навигационные панели, модальные окна, подсказки и всплывающие окна. Эти компоненты имеют свою собственную шкалу `z-index`, которая начинается с `1000`. Это начальное число было выбрано произвольно и служит небольшим буфером между нашими стилями и пользовательскими стилями вашего проекта.
 
-Each overlay component increases its `z-index` value slightly in such a way that common UI principles allow user focused or hovered elements to remain in view at all times. For example, a modal is document blocking (e.g., you cannot take any other action save for the modal’s action), so we put that above our navbars.
+Каждый компонент-наложение слегка увеличивает свое значение `z-index` таким образом, что общие принципы UI позволяют элементам, на которых сосредоточен пользователь или которые наведены, оставаться видимыми все время. Например, модальное окно блокирует документ (то есть вы не можете выполнить никакого другого действия, кроме действия модального окна), поэтому мы помещаем его выше наших навигационных панелей.
 
-Learn more about this in our [`z-index` layout page]([[docsref:/layout/z-index]]).
+Узнайте больше об этом на нашей [странице макета `z-index`]([[docsref:/layout/z-index]]).
 
-## HTML and CSS over JS
+## HTML и CSS вместо JS
 
-Whenever possible, we prefer to write HTML and CSS over JavaScript. In general, HTML and CSS are more prolific and accessible to more people of all different experience levels. HTML and CSS are also faster in your browser than JavaScript, and your browser generally provides a great deal of functionality for you.
+Когда это возможно, мы предпочитаем писать HTML и CSS вместо JavaScript. В общем, HTML и CSS более распространены и доступны большему количеству людей всех различных уровней опыта. HTML и CSS также быстрее в вашем браузере, чем JavaScript, и ваш браузер обычно предоставляет вам большое количество функциональности.
 
-This principle is our first-class JavaScript API using `data` attributes. You don’t need to write nearly any JavaScript to use our JavaScript plugins; instead, write HTML. Read more about this in [our JavaScript overview page]([[docsref:/getting-started/javascript#data-attributes]]).
+Этот принцип — наш первоклассный JavaScript API, использующий атрибуты `data`. Вам не нужно писать почти никакого JavaScript для использования наших JavaScript плагинов; вместо этого пишите HTML. Прочитайте больше об этом на [нашей странице обзора JavaScript]([[docsref:/getting-started/javascript#data-attributes]]).
 
-Lastly, our styles build on the fundamental behaviors of common web elements. Whenever possible, we prefer to use what the browser provides. For example, you can put a `.btn` class on nearly any element, but most elements don’t provide any semantic value or browser functionality. So instead, we use `<button>`s and `<a>`s.
+Наконец, наши стили основываются на фундаментальном поведении обычных веб-элементов. Когда это возможно, мы предпочитаем использовать то, что предоставляет браузер. Например, вы можете поместить класс `.btn` почти на любой элемент, но большинство элементов не предоставляют никакой семантической ценности или функциональности браузера. Поэтому вместо этого мы используем `<button>` и `<a>`.
 
-The same goes for more complex components. While we _could_ write our own form validation plugin to add classes to a parent element based on an input’s state, thereby allowing us to style the text say red, we prefer using the `:valid`/`:invalid` pseudo-elements every browser provides us.
+То же самое касается более сложных компонентов. Хотя мы _могли бы_ написать наш собственный плагин валидации форм для добавления классов к родительскому элементу на основе состояния ввода, тем самым позволяя нам стилизовать текст, скажем, красным, мы предпочитаем использовать псевдоэлементы `:valid`/`:invalid`, которые предоставляет нам каждый браузер.
 
-## Utilities
+## Утилиты
 
-Utility classes—formerly helpers in Bootstrap 3—are a powerful ally in combating CSS bloat and poor page performance. A utility class is typically a single, immutable property-value pairing expressed as a class (e.g., `.d-block` represents `display: block;`). Their primary appeal is speed of use while writing HTML and limiting the amount of custom CSS you have to write.
+Утилитарные классы — ранее хелперы в Bootstrap 3 — являются мощным союзником в борьбе с раздуванием CSS и плохой производительностью страницы. Утилитарный класс обычно представляет собой единую, неизменяемую пару свойство-значение, выраженную как класс (например, `.d-block` представляет `display: block;`). Их основная привлекательность — скорость использования при написании HTML и ограничение количества пользовательского CSS, который вам нужно писать.
 
-Specifically regarding custom CSS, utilities can help combat increasing file size by reducing your most commonly repeated property-value pairs into single classes. This can have a dramatic effect at scale in your projects.
+Конкретно касательно пользовательского CSS, утилиты могут помочь бороться с увеличением размера файла, сокращая ваши наиболее часто повторяющиеся пары свойство-значение в отдельные классы. Это может иметь драматический эффект в масштабе ваших проектов.
 
-## Flexible HTML
+## Гибкий HTML
 
-While not always possible, we strive to avoid being overly dogmatic in our HTML requirements for components. Thus, we focus on single classes in our CSS selectors and try to avoid immediate children selectors (`>`). This gives you more flexibility in your implementation and helps keep our CSS simpler and less specific.
+Хотя это не всегда возможно, мы стремимся избегать чрезмерной догматичности в наших HTML требованиях для компонентов. Таким образом, мы фокусируемся на отдельных классах в наших CSS селекторах и стараемся избегать селекторов непосредственных детей (`>`). Это дает вам больше гибкости в вашей реализации и помогает сохранить наш CSS проще и менее специфичным.
 
-## Code conventions
+## Соглашения о коде
 
-[Code Guide](https://codeguide.co/) (from Bootstrap co-creator, @mdo) documents how we write our HTML and CSS across Bootstrap. It specifies guidelines for general formatting, common sense defaults, property and attribute orders, and more.
+[Code Guide](https://codeguide.co/) (от со-создателя Bootstrap, @mdo) документирует, как мы пишем наш HTML и CSS в Bootstrap. Он определяет руководящие принципы для общего форматирования, разумных значений по умолчанию, порядка свойств и атрибутов и многого другого.
 
-We use [Stylelint](https://stylelint.io/) to enforce these standards and more in our Sass/CSS. [Our custom Stylelint config](https://github.com/twbs/stylelint-config-twbs-bootstrap) is open source and available for others to use and extend.
+Мы используем [Stylelint](https://stylelint.io/) для обеспечения этих стандартов и многого другого в нашем Sass/CSS. [Наша пользовательская конфигурация Stylelint](https://github.com/twbs/stylelint-config-twbs-bootstrap) является открытым исходным кодом и доступна для использования и расширения другими.
 
-We use [vnu-jar](https://www.npmjs.com/package/vnu-jar) to enforce standard and semantic HTML, as well as detecting common errors.
+Мы используем [vnu-jar](https://www.npmjs.com/package/vnu-jar) для обеспечения стандартного и семантического HTML, а также для обнаружения распространенных ошибок.
