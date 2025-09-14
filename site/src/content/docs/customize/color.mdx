@@ -1,37 +1,37 @@
 ---
-title: Color
-description: Bootstrap is supported by an extensive color system that themes our styles and components. This enables more comprehensive customization and extension for any project.
+title: Цвет
+description: Bootstrap поддерживается обширной цветовой системой, которая тематизирует наши стили и компоненты. Это обеспечивает более всестороннюю настройку и расширение для любого проекта.
 toc: true
 ---
 
 import { getData } from '@libs/data'
 import { getSequence } from '@libs/utils'
 
-## Colors
+## Цвета
 
 <AddedIn version="5.3.0" />
 
-Bootstrap’s color palette has continued to expand and become more nuanced in v5.3.0. We’ve added new variables for `secondary` and `tertiary` text and background colors, plus `{color}-bg-subtle`, `{color}-border-subtle`, and `{color}-text-emphasis` for our theme colors. These new colors are available through Sass and CSS variables (but not our color maps or utility classes) with the express goal of making it easier to customize across multiple colors modes like light and dark. These new variables are globally set on `:root` and are adapted for our new dark color mode while our original theme colors remain unchanged.
+Цветовая палитра Bootstrap продолжила расширяться и становиться более нюансированной в v5.3.0. Мы добавили новые переменные для `secondary` и `tertiary` цветов текста и фона, плюс `{color}-bg-subtle`, `{color}-border-subtle` и `{color}-text-emphasis` для наших цветов темы. Эти новые цвета доступны через переменные Sass и CSS (но не наши цветовые карты или утилитарные классы) с явной целью упростить настройку в различных цветовых режимах, таких как светлый и темный. Эти новые переменные глобально установлены на `:root` и адаптированы для нашего нового темного цветового режима, в то время как наши исходные цвета темы остаются неизменными.
 
-Colors ending in `-rgb` provide the `red, green, blue` values for use in `rgb()` and `rgba()` color modes. For example, `rgba(var(--bs-secondary-bg-rgb), .5)`.
+Цвета, заканчивающиеся на `-rgb`, предоставляют значения `red, green, blue` для использования в цветовых режимах `rgb()` и `rgba()`. Например, `rgba(var(--bs-secondary-bg-rgb), .5)`.
 
 <Callout type="warning">
-**Heads up!** There’s some potential confusion with our new secondary and tertiary colors, and our existing secondary theme color, as well as our light and dark theme colors. Expect this to be ironed out in v6.
+**Внимание!** Есть некоторая потенциальная путаница с нашими новыми вторичными и третичными цветами, и нашим существующим вторичным цветом темы, а также нашими светлыми и темными цветами темы. Ожидайте, что это будет исправлено в v6.
 </Callout>
 
 <div class="table-responsive">
   <table class="table table-swatches">
     <thead>
       <tr>
-        <th style="width: 340px;">Description</th>
-        <th style="width: 200px;" class="ps-0">Swatch</th>
-        <th>Variables</th>
+        <th style="width: 340px;">Описание</th>
+        <th style="width: 200px;" class="ps-0">Образец</th>
+        <th>Переменные</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td rowspan="2">
-          **Body —** Default foreground (color) and background, including components.
+          **Body —** Цвет переднего плана (цвет) и фон по умолчанию, включая компоненты.
         </td>
         <td class="ps-0">
           <div class="p-3 rounded-2" style="background-color: var(--bs-body-color);">&nbsp;</div>
@@ -50,7 +50,7 @@ Colors ending in `-rgb` provide the `red, green, blue` values for use in `rgb()`
       </tr>
       <tr>
         <td rowspan="2">
-          **Secondary —** Use the `color` option for lighter text. Use the `bg` option for dividers and to indicate disabled component states.
+          **Secondary —** Используйте опцию `color` для более светлого текста. Используйте опцию `bg` для разделителей и для обозначения отключенных состояний компонентов.
         </td>
         <td class="ps-0">
           <div class="p-3 rounded-2" style="background-color: var(--bs-secondary-color);">&nbsp;</div>
@@ -69,7 +69,7 @@ Colors ending in `-rgb` provide the `red, green, blue` values for use in `rgb()`
       </tr>
       <tr>
         <td rowspan="2">
-          **Tertiary —** Use the `color` option for even lighter text. Use the `bg` option to style backgrounds for hover states, accents, and wells.
+          **Tertiary —** Используйте опцию `color` для еще более светлого текста. Используйте опцию `bg` для стилизации фонов состояний наведения, акцентов и углублений.
         </td>
         <td class="ps-0">
           <div class="p-3 rounded-2" style="background-color: var(--bs-tertiary-color);">&nbsp;</div>
@@ -88,7 +88,7 @@ Colors ending in `-rgb` provide the `red, green, blue` values for use in `rgb()`
       </tr>
       <tr>
         <td>
-          **Emphasis —** For higher contrast text. Not applicable for backgrounds.
+          **Emphasis —** Для текста с более высоким контрастом. Не применимо для фонов.
         </td>
         <td class="ps-0">
           <div class="p-3 rounded-2" style="background-color: var(--bs-emphasis-color);">&nbsp;</div>
@@ -99,7 +99,7 @@ Colors ending in `-rgb` provide the `red, green, blue` values for use in `rgb()`
       </tr>
       <tr>
         <td>
-          **Border —** For component borders, dividers, and rules. Use `--bs-border-color-translucent` to blend with backgrounds with an `rgba()` value.
+          **Border —** Для границ компонентов, разделителей и линий. Используйте `--bs-border-color-translucent` для смешивания с фонами со значением `rgba()`.
         </td>
         <td class="ps-0">
           <div class="p-3 rounded-2" style="background-color: var(--bs-border-color);">&nbsp;</div>
@@ -110,7 +110,7 @@ Colors ending in `-rgb` provide the `red, green, blue` values for use in `rgb()`
       </tr>
       <tr>
         <td rowspan="4">
-          **Primary —** Main theme color, used for hyperlinks, focus styles, and component and form active states.
+          **Primary —** Главный цвет темы, используемый для гиперссылок, стилей фокуса, а также активных состояний компонентов и форм.
         </td>
         <td class="ps-0">
           <div class="p-3 rounded-2 bg-primary">&nbsp;</div>
@@ -145,7 +145,7 @@ Colors ending in `-rgb` provide the `red, green, blue` values for use in `rgb()`
       </tr>
       <tr>
         <td rowspan="4">
-          **Success —** Theme color used for positive or successful actions and information.
+          **Success —** Цвет темы, используемый для положительных или успешных действий и информации.
         </td>
         <td class="ps-0">
           <div class="p-3 rounded-2 bg-success">&nbsp;</div>
@@ -180,7 +180,7 @@ Colors ending in `-rgb` provide the `red, green, blue` values for use in `rgb()`
       </tr>
       <tr>
         <td rowspan="4">
-          **Danger —** Theme color used for errors and dangerous actions.
+          **Danger  —** Цвет темы, используемый для ошибок и опасных действий.
         </td>
         <td class="ps-0">
           <div class="p-3 rounded-2 bg-danger">&nbsp;</div>
@@ -215,7 +215,7 @@ Colors ending in `-rgb` provide the `red, green, blue` values for use in `rgb()`
       </tr>
       <tr>
         <td rowspan="4">
-          **Warning —** Theme color used for non-destructive warning messages.
+          **Warning —** Цвет темы, используемый для неразрушительных предупреждающих сообщений.
         </td>
         <td class="ps-0">
           <div class="p-3 rounded-2 bg-warning">&nbsp;</div>
@@ -250,7 +250,7 @@ Colors ending in `-rgb` provide the `red, green, blue` values for use in `rgb()`
       </tr>
       <tr>
         <td rowspan="4">
-          **Info —** Theme color used for neutral and informative content.
+          **Info —** Цвет темы, используемый для нейтрального и информативного содержимого.
         </td>
         <td class="ps-0">
           <div class="p-3 rounded-2 bg-info">&nbsp;</div>
@@ -285,7 +285,7 @@ Colors ending in `-rgb` provide the `red, green, blue` values for use in `rgb()`
       </tr>
       <tr>
         <td rowspan="4">
-          **Light —** Additional theme option for less contrasting colors.
+          **Light —** Дополнительная опция темы для менее контрастных цветов.
         </td>
         <td class="ps-0">
           <div class="p-3 rounded-2 bg-light">&nbsp;</div>
@@ -320,7 +320,7 @@ Colors ending in `-rgb` provide the `red, green, blue` values for use in `rgb()`
       </tr>
       <tr>
         <td rowspan="4">
-          **Dark —** Additional theme option for higher contrasting colors.
+          **Dark —** Дополнительная опция темы для более контрастных цветов.
         </td>
         <td class="ps-0">
           <div class="p-3 rounded-2 bg-dark">&nbsp;</div>
@@ -357,17 +357,17 @@ Colors ending in `-rgb` provide the `red, green, blue` values for use in `rgb()`
   </table>
 </div>
 
-### Using the new colors
+### Использование новых цветов
 
-These new colors are accessible via CSS variables and utility classes—like `--bs-primary-bg-subtle` and `.bg-primary-subtle`—allowing you to compose your own CSS rules with the variables, or to quickly apply styles via classes. The utilities are built with the color’s associated CSS variables, and since we customize those CSS variables for dark mode, they are also adaptive to color mode by default.
+Эти новые цвета доступны через CSS переменные и утилитарные классы — такие как `--bs-primary-bg-subtle` и `.bg-primary-subtle` — позволяя вам создавать свои собственные CSS правила с переменными или быстро применять стили через классы. Утилиты построены с связанными CSS переменными цвета, и поскольку мы настраиваем эти CSS переменные для темного режима, они также адаптивны к цветовому режиму по умолчанию.
 
 <Example code={`<div class="p-3 text-primary-emphasis bg-primary-subtle border border-primary-subtle rounded-3">
     Example element with utilities
   </div>`} />
 
-### Theme colors
+### Цвета темы
 
-We use a subset of all colors to create a smaller color palette for generating color schemes, also available as Sass variables and a Sass map in Bootstrap’s `scss/_variables.scss` file.
+Мы используем подмножество всех цветов для создания меньшей цветовой палитры для генерации цветовых схем, также доступной как переменные Sass и карта Sass в файле `scss/_variables.scss` Bootstrap.
 
 <div class="row">
   {getData('theme-colors').map((themeColor) => {
@@ -379,17 +379,17 @@ We use a subset of all colors to create a smaller color palette for generating c
   })}
 </div>
 
-All these colors are available as a Sass map, `$theme-colors`.
+Все эти цвета доступны как карта Sass, `$theme-colors`.
 
 <ScssDocs name="theme-colors-map" file="scss/_variables.scss" />
 
-Check out [our Sass maps and loops docs]([[docsref:/customize/sass#maps-and-loops]]) for how to modify these colors.
+Ознакомьтесь с [нашей документацией по картам и циклам Sass]([[docsref:/customize/sass#maps-and-loops]]) о том, как изменить эти цвета.
 
-### All colors
+### Все цвета
 
-All Bootstrap colors are available as Sass variables and a Sass map in `scss/_variables.scss` file. To avoid increased file sizes, we don’t create text or background color classes for each of these variables. Instead, we choose a subset of these colors for a [theme palette](#theme-colors).
+Все цвета Bootstrap доступны как переменные Sass и карта Sass в файле `scss/_variables.scss`. Чтобы избежать увеличения размеров файлов, мы не создаем классы цвета текста или фона для каждой из этих переменных. Вместо этого мы выбираем подмножество этих цветов для [палитры темы](#theme-colors).
 
-Be sure to monitor contrast ratios as you customize colors. As shown below, we’ve added three contrast ratios to each of the main colors—one for the swatch’s current colors, one for against white, and one for against black.
+Обязательно следите за коэффициентами контрастности при настройке цветов. Как показано ниже, мы добавили три коэффициента контрастности к каждому из основных цветов — один для текущих цветов образца, один для белого и один для черного.
 
 <div class="row font-monospace">
   {getData('colors').map((color) => {
@@ -432,31 +432,31 @@ Be sure to monitor contrast ratios as you customize colors. As shown below, we�
   </div>
 </div>
 
-### Notes on Sass
+### Заметки о Sass
 
-Sass cannot programmatically generate variables, so we manually created variables for every tint and shade ourselves. We specify the midpoint value (e.g., `$blue-500`) and use custom color functions to tint (lighten) or shade (darken) our colors via Sass’s `mix()` color function.
+Sass не может программно генерировать переменные, поэтому мы вручную создали переменные для каждого оттенка и тени. Мы указываем значение средней точки (например, `$blue-500`) и используем пользовательские цветовые функции для тонирования (осветления) или затенения (затемнения) наших цветов через цветовую функцию `mix()` Sass.
 
-Using `mix()` is not the same as `lighten()` and `darken()`—the former blends the specified color with white or black, while the latter only adjusts the lightness value of each color. The result is a much more complete suite of colors, as [shown in this CodePen demo](https://codepen.io/emdeoh/pen/zYOQOPB).
+Использование `mix()` не то же самое, что `lighten()` и `darken()` — первая смешивает указанный цвет с белым или черным, в то время как последние только регулируют значение яркости каждого цвета. Результат — гораздо более полный набор цветов, как [показано в этой демонстрации CodePen](https://codepen.io/emdeoh/pen/zYOQOPB).
 
-Our `tint-color()` and `shade-color()` functions use `mix()` alongside our `$theme-color-interval` variable, which specifies a stepped percentage value for each mixed color we produce. See the `scss/_functions.scss` and `scss/_variables.scss` files for the full source code.
+Наши функции `tint-color()` и `shade-color()` используют `mix()` вместе с нашей переменной `$theme-color-interval`, которая указывает ступенчатое процентное значение для каждого смешанного цвета, который мы производим. См. файлы `scss/_functions.scss` и `scss/_variables.scss` для полного исходного кода.
 
-## Color Sass maps
+## Цветовые карты Sass
 
-Bootstrap’s source Sass files include three maps to help you quickly and easily loop over a list of colors and their hex values.
+Исходные файлы Sass Bootstrap включают три карты, чтобы помочь вам быстро и легко перебирать список цветов и их шестнадцатеричных значений.
 
-- `$colors` lists all our available base (`500`) colors
-- `$theme-colors` lists all semantically named theme colors (shown below)
-- `$grays` lists all tints and shades of gray
+- `$colors` перечисляет все наши доступные базовые (`500`) цвета
+- `$theme-colors` перечисляет все семантически названные цвета темы (показано ниже)
+- `$grays` перечисляет все оттенки и тени серого
 
-Within `scss/_variables.scss`, you’ll find Bootstrap’s color variables and Sass map. Here’s an example of the `$colors` Sass map:
+В `scss/_variables.scss` вы найдете цветовые переменные Bootstrap и карту Sass. Вот пример карты Sass `$colors`:
 
 <ScssDocs name="colors-map" file="scss/_variables.scss" />
 
-Add, remove, or modify values within the map to update how they’re used in many other components. Unfortunately at this time, not _every_ component utilizes this Sass map. Future updates will strive to improve upon this. Until then, plan on making use of the `${color}` variables and this Sass map.
+Добавляйте, удаляйте или изменяйте значения в карте, чтобы обновить, как они используются во многих других компонентах. К сожалению, в настоящее время не _каждый_ компонент использует эту карту Sass. Будущие обновления будут стремиться улучшить это. До тех пор планируйте использовать переменные `${color}` и эту карту Sass.
 
-### Example
+### Пример
 
-Here’s how you can use these in your Sass:
+Вот как вы можете использовать их в вашем Sass:
 
 ```scss
 .alpha { color: $purple; }
@@ -466,19 +466,19 @@ Here’s how you can use these in your Sass:
 }
 ```
 
-[Color]([[docsref:/utilities/colors]]) and [background]([[docsref:/utilities/background]]) utility classes are also available for setting `color` and `background-color` using the `500` color values.
+[Цветовые]([[docsref:/utilities/colors]]) и [фоновые]([[docsref:/utilities/background]]) утилитарные классы также доступны для установки `color` и `background-color`, используя цветовые значения `500`.
 
-## Generating utilities
+## Генерация утилит
 
 <AddedIn version="5.1.0"/>
 
-Bootstrap doesn’t include `color` and `background-color` utilities for every color variable, but you can generate these yourself with our [utility API]([[docsref:/utilities/api]]) and our extended Sass maps added in v5.1.0.
+Bootstrap не включает утилиты `color` и `background-color` для каждой цветовой переменной, но вы можете сгенерировать их самостоятельно с помощью нашего [API утилит]([[docsref:/utilities/api]]) и наших расширенных карт Sass, добавленных в v5.1.0.
 
-1. To start, make sure you’ve imported our functions, variables, mixins, and utilities.
-2. Use our `map-merge-multiple()` function to quickly merge multiple Sass maps together in a new map.
-3. Merge this new combined map to extend any utility with a `{color}-{level}` class name.
+1. Для начала убедитесь, что вы импортировали наши функции, переменные, миксины и утилиты.
+2. Используйте нашу функцию `map-merge-multiple()` для быстрого объединения нескольких карт Sass в новую карту.
+3. Объедините эту новую комбинированную карту для расширения любой утилиты с именем класса `{color}-{level}`.
 
-Here’s an example that generates text color utilities (e.g., `.text-purple-500`) using the above steps.
+Вот пример, который генерирует утилиты цвета текста (например, `.text-purple-500`), используя вышеуказанные шаги.
 
 ```scss
 @import "bootstrap/scss/functions";
@@ -510,4 +510,4 @@ $utilities: map-merge(
 @import "bootstrap/scss/utilities/api";
 ```
 
-This will generate new `.text-{color}-{level}` utilities for every color and level. You can do the same for any other utility and property as well.
+Это сгенерирует новые утилиты `.text-{color}-{level}` для каждого цвета и уровня. Вы можете сделать то же самое для любой другой утилиты и свойства.

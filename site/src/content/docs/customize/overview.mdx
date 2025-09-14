@@ -1,51 +1,51 @@
 ---
-title: Customize
-description: Learn how to theme, customize, and extend Bootstrap with Sass, a boatload of global options, an expansive color system, and more.
+title: Настройка
+description: Узнайте, как темизировать, настраивать и расширять Bootstrap с помощью Sass, множества глобальных опций, обширной цветовой системы и многого другого.
 toc: false
 aliases: "/docs/[[config:docs_version]]/customize/"
 sections:
   - title: Sass
-    description: Utilize our source Sass files to take advantage of variables, maps, mixins, and functions.
-  - title: Options
-    description: Customize Bootstrap with built-in variables to easily toggle global CSS preferences.
-  - title: Color
-    description: Learn about and customize the color systems that support the entire toolkit.
-  - title: Color modes
-    description: Explore our default light mode and the new dark mode, or create custom color modes yourself.
-  - title: Components
-    description: Learn how we build nearly all our components responsively and with base and modifier classes.
-  - title: CSS variables
-    description: Use Bootstrap’s CSS custom properties for fast and forward-looking design and development.
-  - title: Optimize
-    description: Keep your projects lean, responsive, and maintainable so you can deliver the best experience.
+    description: Используйте наши исходные файлы Sass, чтобы воспользоваться переменными, картами, миксинами и функциями.
+  - title: Опции
+    description: Настройте Bootstrap с помощью встроенных переменных для легкого переключения глобальных CSS предпочтений.
+  - title: Цвет
+    description: Изучите и настройте цветовые системы, которые поддерживают весь инструментарий.
+  - title: Цветовые режимы
+    description: Изучите наш светлый режим по умолчанию и новый темный режим, или создайте собственные цветовые режимы.
+  - title: Компоненты
+    description: Узнайте, как мы строим почти все наши компоненты адаптивно и с базовыми и модификаторными классами.
+  - title: CSS переменные
+    description: Используйте пользовательские свойства CSS Bootstrap для быстрого и перспективного дизайна и разработки.
+  - title: Оптимизация
+    description: Держите ваши проекты легкими, адаптивными и поддерживаемыми, чтобы предоставить лучший опыт.
 ---
 
-## Overview
+## Обзор
 
-There are multiple ways to customize Bootstrap. Your best path can depend on your project, the complexity of your build tools, the version of Bootstrap you’re using, browser support, and more.
+Существует несколько способов настройки Bootstrap. Ваш лучший путь может зависеть от вашего проекта, сложности ваших инструментов сборки, версии Bootstrap, которую вы используете, поддержки браузеров и многого другого.
 
-Our two preferred methods are:
+Наши два предпочтительных метода:
 
-1. Using Bootstrap [via package manager]([[docsref:/getting-started/download#package-managers]]) so you can use and extend our source files.
-2. Using Bootstrap’s compiled distribution files or [jsDelivr]([[docsref:/getting-started/download#cdn-via-jsdelivr]]) so you can add onto or override Bootstrap’s styles.
+1. Использование Bootstrap [через менеджер пакетов]([[docsref:/getting-started/download#package-managers]]), чтобы вы могли использовать и расширять наши исходные файлы.
+2. Использование скомпилированных файлов дистрибуции Bootstrap или [jsDelivr]([[docsref:/getting-started/download#cdn-via-jsdelivr]]), чтобы вы могли добавлять или переопределять стили Bootstrap.
 
-While we cannot go into details here on how to use every package manager, we can give some guidance on [using Bootstrap with your own Sass compiler]([[docsref:/customize/sass]]).
+Хотя мы не можем вдаваться в подробности о том, как использовать каждый менеджер пакетов, мы можем дать некоторые рекомендации по [использованию Bootstrap с вашим собственным компилятором Sass]([[docsref:/customize/sass]]).
 
-For those who want to use the distribution files, review the [getting started page]([[docsref:/getting-started/introduction]]) for how to include those files and an example HTML page. From there, consult the docs for the layout, components, and behaviors you’d like to use.
+Для тех, кто хочет использовать файлы дистрибуции, ознакомьтесь со [страницей начала работы]([[docsref:/getting-started/introduction]]) о том, как включить эти файлы и пример HTML страницы. Оттуда обратитесь к документации по макету, компонентам и поведению, которые вы хотите использовать.
 
-As you familiarize yourself with Bootstrap, continue exploring this section for more details on how to utilize our global options, making use of and changing our color system, how we build our components, how to use our growing list of CSS custom properties, and how to optimize your code when building with Bootstrap.
+По мере знакомства с Bootstrap продолжайте изучать этот раздел для получения более подробной информации о том, как использовать наши глобальные опции, использовать и изменять нашу цветовую систему, как мы строим наши компоненты, как использовать наш растущий список пользовательских свойств CSS и как оптимизировать ваш код при создании с Bootstrap.
 
-## CSPs and embedded SVGs
+## CSP и встроенные SVG
 
-Several Bootstrap components include embedded SVGs in our CSS to style components consistently and easily across browsers and devices. **For organizations with more strict <abbr title="Content Security Policy">CSP</abbr> configurations**, we’ve documented all instances of our embedded SVGs (all of which are applied via `background-image`) so you can more thoroughly review your options.
+Несколько компонентов Bootstrap включают встроенные SVG в наш CSS для стилизации компонентов последовательно и легко в различных браузерах и устройствах. **Для организаций с более строгими конфигурациями <abbr title="Content Security Policy">CSP</abbr>** мы задокументировали все случаи наших встроенных SVG (все из которых применяются через `background-image`), чтобы вы могли более тщательно рассмотреть ваши варианты.
 
-- [Accordion]([[docsref:/components/accordion]])
-- [Carousel controls]([[docsref:/components/carousel#with-controls]])
-- [Close button]([[docsref:/components/close-button]]) (used in alerts and modals)
-- [Form checkboxes and radio buttons]([[docsref:/forms/checks-radios]])
-- [Form switches]([[docsref:/forms/checks-radios#switches]])
-- [Form validation icons]([[docsref:/forms/validation#server-side]])
-- [Navbar toggle buttons]([[docsref:/components/navbar#responsive-behaviors]])
-- [Select menus]([[docsref:/forms/select]])
+- [Аккордеон]([[docsref:/components/accordion]])
+- [Элементы управления каруселью]([[docsref:/components/carousel#with-controls]])
+- [Кнопка закрытия]([[docsref:/components/close-button]]) (используется в предупреждениях и модальных окнах)
+- [Флажки и переключатели форм]([[docsref:/forms/checks-radios]])
+- [Переключатели форм]([[docsref:/forms/checks-radios#switches]])
+- [Иконки валидации форм]([[docsref:/forms/validation#server-side]])
+- [Кнопки переключения навигационной панели]([[docsref:/components/navbar#responsive-behaviors]])
+- [Меню выбора]([[docsref:/forms/select]])
 
-Based on [community conversation](https://github.com/twbs/bootstrap/issues/25394), some options for addressing this in your own codebase include [replacing the URLs with locally hosted assets]([[docsref:/getting-started/webpack#extracting-svg-files]]), removing the images and using inline images (not possible in all components), and modifying your CSP. Our recommendation is to carefully review your own security policies and decide on the best path forward, if necessary.
+На основе [обсуждения в сообществе](https://github.com/twbs/bootstrap/issues/25394), некоторые варианты решения этой проблемы в вашей собственной кодовой базе включают [замену URL-адресов локально размещенными ресурсами]([[docsref:/getting-started/webpack#extracting-svg-files]]), удаление изображений и использование встроенных изображений (не возможно во всех компонентах), и модификацию вашего CSP. Наша рекомендация — внимательно изучить ваши собственные политики безопасности и решить о наилучшем пути вперед, если это необходимо.

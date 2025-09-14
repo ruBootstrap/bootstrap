@@ -1,31 +1,31 @@
 ---
-title: Options
-description: Quickly customize Bootstrap with built-in variables to easily toggle global CSS preferences for controlling style and behavior.
+title: Опции
+description: Быстро настройте Bootstrap с помощью встроенных переменных для легкого переключения глобальных CSS предпочтений для управления стилем и поведением.
 ---
 
-Customize Bootstrap with our built-in custom variables file and easily toggle global CSS preferences with new `$enable-*` Sass variables. Override a variable’s value and recompile with `npm run test` as needed.
+Настройте Bootstrap с помощью нашего встроенного файла пользовательских переменных и легко переключайте глобальные CSS предпочтения с новыми переменными Sass `$enable-*`. Переопределите значение переменной и перекомпилируйте с помощью `npm run test` по мере необходимости.
 
-You can find and customize these variables for key global options in Bootstrap’s `scss/_variables.scss` file.
+Вы можете найти и настроить эти переменные для ключевых глобальных опций в файле `scss/_variables.scss` Bootstrap.
 
 <BsTable class="table table-options">
-| Variable                       | Values                             | Description                                                                            |
+| Переменная                     | Значения                           | Описание                                                                            |
 | ------------------------------ | ---------------------------------- | -------------------------------------------------------------------------------------- |
-| `$spacer`                      | `1rem` (default), or any value > 0 | Specifies the default spacer value to programmatically generate our [spacer utilities]([[docsref:/utilities/spacing]]). |
-| `$enable-dark-mode`            | `true` (default) or `false`        | Enables built-in [dark mode support]([[docsref:/customize/color-modes#dark-mode]]) across the project and its components. |
-| `$enable-rounded`              | `true` (default) or `false`        | Enables predefined `border-radius` styles on various components. |
-| `$enable-shadows`              | `true` or `false` (default)        | Enables predefined decorative `box-shadow` styles on various components. Does not affect `box-shadow`s used for focus states. |
-| `$enable-gradients`            | `true` or `false` (default)        | Enables predefined gradients via `background-image` styles on various components. |
-| `$enable-transitions`          | `true` (default) or `false`        | Enables predefined `transition`s on various components. |
-| `$enable-reduced-motion`       | `true` (default) or `false`        | Enables the [`prefers-reduced-motion` media query]([[docsref:/getting-started/accessibility#reduced-motion]]), which suppresses certain animations/transitions based on the users’ browser/operating system preferences. |
-| `$enable-grid-classes`         | `true` (default) or `false`        | Enables the generation of CSS classes for the grid system (e.g. `.row`, `.col-md-1`, etc.). |
-| `$enable-cssgrid`              | `true` or `false` (default)        | Enables the experimental CSS Grid system (e.g. `.grid`, `.g-col-md-1`, etc.). |
-| `$enable-container-classes`    | `true` (default) or `false`        | Enables the generation of CSS classes for layout containers. (New in v5.2.0) |
-| `$enable-caret`                | `true` (default) or `false`        | Enables pseudo element caret on `.dropdown-toggle`. |
-| `$enable-button-pointers`      | `true` (default) or `false`        | Add “hand” cursor to non-disabled button elements. |
-| `$enable-rfs`                  | `true` (default) or `false`        | Globally enables [RFS]([[docsref:/getting-started/rfs]]). |
-| `$enable-validation-icons`     | `true` (default) or `false`        | Enables `background-image` icons within textual inputs and some custom forms for validation states. |
-| `$enable-negative-margins`     | `true` or `false` (default)        | Enables the generation of [negative margin utilities]([[docsref:/utilities/spacing#negative-margin]]). |
-| `$enable-deprecation-messages` | `true` (default) or `false`        | Set to `false` to hide warnings when using any of the deprecated mixins and functions that are planned to be removed in `v6`. |
-| `$enable-important-utilities`  | `true` (default) or `false`        | Enables the `!important` suffix in utility classes. |
-| `$enable-smooth-scroll`        | `true` (default) or `false`        | Applies `scroll-behavior: smooth` globally, except for users asking for reduced motion through [`prefers-reduced-motion` media query]([[docsref:/getting-started/accessibility#reduced-motion]]) |
+| `$spacer`                      | `1rem` (по умолчанию), или любое значение > 0 | Указывает значение разделителя по умолчанию для программной генерации наших [утилит разделителей]([[docsref:/utilities/spacing]]). |
+| `$enable-dark-mode`            | `true` (по умолчанию) или `false`        | Включает встроенную [поддержку темного режима]([[docsref:/customize/color-modes#dark-mode]]) во всем проекте и его компонентах. |
+| `$enable-rounded`              | `true` (по умолчанию) или `false`        | Включает предопределенные стили `border-radius` на различных компонентах. |
+| `$enable-shadows`              | `true` или `false` (по умолчанию)        | Включает предопределенные декоративные стили `box-shadow` на различных компонентах. Не влияет на `box-shadow`, используемые для состояний фокуса. |
+| `$enable-gradients`            | `true` или `false` (по умолчанию)        | Включает предопределенные градиенты через стили `background-image` на различных компонентах. |
+| `$enable-transitions`          | `true` (по умолчанию) или `false`        | Включает предопределенные `transition` на различных компонентах. |
+| `$enable-reduced-motion`       | `true` (по умолчанию) или `false`        | Включает [медиа-запрос `prefers-reduced-motion`]([[docsref:/getting-started/accessibility#reduced-motion]]), который подавляет определенные анимации/переходы на основе предпочтений браузера/операционной системы пользователей. |
+| `$enable-grid-classes`         | `true` (по умолчанию) или `false`        | Включает генерацию CSS классов для системы сетки (например, `.row`, `.col-md-1` и т.д.). |
+| `$enable-cssgrid`              | `true` или `false` (по умолчанию)        | Включает экспериментальную систему CSS Grid (например, `.grid`, `.g-col-md-1` и т.д.). |
+| `$enable-container-classes`    | `true` (по умолчанию) или `false`        | Включает генерацию CSS классов для контейнеров макета. (Новое в v5.2.0) |
+| `$enable-caret`                | `true` (по умолчанию) или `false`        | Включает псевдоэлемент каретки на `.dropdown-toggle`. |
+| `$enable-button-pointers`      | `true` (по умолчанию) или `false`        | Добавляет курсор "рука" к неотключенным элементам кнопок. |
+| `$enable-rfs`                  | `true` (по умолчанию) или `false`        | Глобально включает [RFS]([[docsref:/getting-started/rfs]]). |
+| `$enable-validation-icons`     | `true` (по умолчанию) или `false`        | Включает иконки `background-image` в текстовых полях ввода и некоторых пользовательских формах для состояний валидации. |
+| `$enable-negative-margins`     | `true` или `false` (по умолчанию)        | Включает генерацию [утилит отрицательных отступов]([[docsref:/utilities/spacing#negative-margin]]). |
+| `$enable-deprecation-messages` | `true` (по умолчанию) или `false`        | Установите в `false`, чтобы скрыть предупреждения при использовании любых устаревших миксинов и функций, которые планируется удалить в `v6`. |
+| `$enable-important-utilities`  | `true` (по умолчанию) или `false`        | Включает суффикс `!important` в утилитарных классах. |
+| `$enable-smooth-scroll`        | `true` (по умолчанию) или `false`        | Применяет `scroll-behavior: smooth` глобально, за исключением пользователей, запрашивающих сокращенные движения через [медиа-запрос `prefers-reduced-motion`]([[docsref:/getting-started/accessibility#reduced-motion]]) |
 </BsTable>
