@@ -1,28 +1,28 @@
 ---
-title: Pagination
-description: Documentation and examples for showing pagination to indicate a series of related content exists across multiple pages.
+title: Пагинация
+description: Документация и примеры для отображения пагинации, чтобы указать, что серия связанного содержимого существует на нескольких страницах.
 toc: true
 ---
 
-## Overview
+## Обзор
 
-We use a large block of connected links for our pagination, making links hard to miss and easily scalable—all while providing large hit areas. Pagination is built with list HTML elements so screen readers can announce the number of available links. Use a wrapping `<nav>` element to identify it as a navigation section to screen readers and other assistive technologies.
+Мы используем большой блок связанных ссылок для нашей пагинации, делая ссылки трудными для пропуска и легко масштабируемыми — при этом обеспечивая большие области нажатия. Пагинация построена с HTML-элементами списка, чтобы программы чтения экрана могли объявлять количество доступных ссылок. Используйте оборачивающий элемент `<nav>`, чтобы идентифицировать его как навигационную секцию для программ чтения экрана и других вспомогательных технологий.
 
-In addition, as pages likely have more than one such navigation section, it’s advisable to provide a descriptive `aria-label` for the `<nav>` to reflect its purpose. For example, if the pagination component is used to navigate between a set of search results, an appropriate label could be `aria-label="Search results pages"`.
+Кроме того, поскольку страницы, вероятно, имеют более одной такой навигационной секции, рекомендуется предоставить описательный `aria-label` для `<nav>`, чтобы отразить его цель. Например, если компонент пагинации используется для навигации между набором результатов поиска, подходящей меткой может быть `aria-label="Search results pages"`.
 
 <Example code={`<nav aria-label="Page navigation example">
     <ul class="pagination">
-      <li class="page-item"><a class="page-link" href="#">Previous</a></li>
+      <li class="page-item"><a class="page-link" href="#">Предыдущая</a></li>
       <li class="page-item"><a class="page-link" href="#">1</a></li>
       <li class="page-item"><a class="page-link" href="#">2</a></li>
       <li class="page-item"><a class="page-link" href="#">3</a></li>
-      <li class="page-item"><a class="page-link" href="#">Next</a></li>
+      <li class="page-item"><a class="page-link" href="#">Следующая</a></li>
     </ul>
   </nav>`} />
 
-## Working with icons
+## Работа с иконками
 
-Looking to use an icon or symbol in place of text for some pagination links? Be sure to provide proper screen reader support with `aria` attributes.
+Хотите использовать иконку или символ вместо текста для некоторых ссылок пагинации? Обязательно обеспечьте правильную поддержку программ чтения экрана с помощью атрибутов `aria`.
 
 <Example code={`<nav aria-label="Page navigation example">
     <ul class="pagination">
@@ -42,23 +42,23 @@ Looking to use an icon or symbol in place of text for some pagination links? Be 
     </ul>
   </nav>`} />
 
-## Active
+## Активное состояние
 
-Add `.active` to indicate a `.page-item` is the one currently being viewed. If using an `<a>` on the current page, `aria-current="page"` should be added for assistive technologies.
+Добавьте `.active`, чтобы указать, что `.page-item` — это тот, который в настоящее время просматривается. Если используется `<a>` на текущей странице, для вспомогательных технологий следует добавить `aria-current="page"`.
 
 <Example code={`<nav aria-label="...">
     <ul class="pagination">
-      <li class="page-item"><a href="#" class="page-link">Previous</a></li>
+      <li class="page-item"><a href="#" class="page-link">Предыдущая</a></li>
       <li class="page-item"><a class="page-link" href="#">1</a></li>
       <li class="page-item active">
         <a class="page-link" href="#" aria-current="page">2</a>
       </li>
       <li class="page-item"><a class="page-link" href="#">3</a></li>
-      <li class="page-item"><a class="page-link" href="#">Next</a></li>
+      <li class="page-item"><a class="page-link" href="#">Следующая</a></li>
     </ul>
   </nav>`} />
 
-If using a non-interactive element, like a `<span>` for the current page, you may omit the `aria-current` attribute.
+Если используется неинтерактивный элемент, такой как `<span>` для текущей страницы, вы можете опустить атрибут `aria-current`.
 
 ```html
 <li class="page-item active">
@@ -66,14 +66,14 @@ If using a non-interactive element, like a `<span>` for the current page, you ma
 </li>
 ```
 
-## Disabled
+## Отключенное состояние
 
-Add `.disabled` to a `.page-item` to make it appear un-clickable. While `.disabled` uses `pointer-events: none` to disable the link‘s interactivity, that CSS property is not yet standardized and doesn’t account for keyboard navigation. As such, you should always add `tabindex="-1"` on disabled links and use custom JavaScript to fully disable their functionality.
+Добавьте `.disabled` к `.page-item`, чтобы сделать его некликабельным. Хотя `.disabled` использует `pointer-events: none` для отключения интерактивности ссылки, это CSS свойство еще не стандартизировано и не учитывает навигацию с клавиатуры. Поэтому вы всегда должны добавлять `tabindex="-1"` к отключенным ссылкам и использовать пользовательский JavaScript для полного отключения их функциональности.
 
 <Example code={`<nav aria-label="...">
     <ul class="pagination">
       <li class="page-item disabled">
-        <a class="page-link">Previous</a>
+        <a class="page-link">Предыдущая</a>
       </li>
       <li class="page-item"><a class="page-link" href="#">1</a></li>
       <li class="page-item active">
@@ -81,22 +81,22 @@ Add `.disabled` to a `.page-item` to make it appear un-clickable. While `.disabl
       </li>
       <li class="page-item"><a class="page-link" href="#">3</a></li>
       <li class="page-item">
-        <a class="page-link" href="#">Next</a>
+        <a class="page-link" href="#">Следующая</a>
       </li>
     </ul>
   </nav>`} />
 
-And just like active page items, you can swap out the disabled `<a>` for a `<span>` to remove click functionality and prevent keyboard focus while retaining intended styles.
+И так же, как активные элементы страницы, вы можете заменить отключенный `<a>` на `<span>`, чтобы убрать функциональность клика и предотвратить фокус клавиатуры, сохраняя при этом предполагаемые стили.
 
 ```html
 <li class="page-item disabled">
-  <span class="page-link">Previous</span>
+  <span class="page-link">Предыдущая</span>
 </li>
 ```
 
-## Sizing
+## Размеры
 
-Fancy larger or smaller pagination? Add `.pagination-lg` or `.pagination-sm` for additional sizes.
+Хотите пагинацию большего или меньшего размера? Добавьте `.pagination-lg` или `.pagination-sm` для дополнительных размеров.
 
 <Example code={`<nav aria-label="...">
     <ul class="pagination pagination-lg">
@@ -118,54 +118,54 @@ Fancy larger or smaller pagination? Add `.pagination-lg` or `.pagination-sm` for
     </ul>
   </nav>`} />
 
-## Alignment
+## Выравнивание
 
-Change the alignment of pagination components with [flexbox utilities]([[docsref:/utilities/flex]]). For example, with `.justify-content-center`:
+Измените выравнивание компонентов пагинации с помощью [утилит flexbox]([[docsref:/utilities/flex]]). Например, с `.justify-content-center`:
 
 <Example code={`<nav aria-label="Page navigation example">
     <ul class="pagination justify-content-center">
       <li class="page-item disabled">
-        <a class="page-link">Previous</a>
+        <a class="page-link">Предыдущая</a>
       </li>
       <li class="page-item"><a class="page-link" href="#">1</a></li>
       <li class="page-item"><a class="page-link" href="#">2</a></li>
       <li class="page-item"><a class="page-link" href="#">3</a></li>
       <li class="page-item">
-        <a class="page-link" href="#">Next</a>
+        <a class="page-link" href="#">Следующая</a>
       </li>
     </ul>
   </nav>`} />
 
-Or with `.justify-content-end`:
+Или с `.justify-content-end`:
 
 <Example code={`<nav aria-label="Page navigation example">
     <ul class="pagination justify-content-end">
       <li class="page-item disabled">
-        <a class="page-link">Previous</a>
+        <a class="page-link">Предыдущая</a>
       </li>
       <li class="page-item"><a class="page-link" href="#">1</a></li>
       <li class="page-item"><a class="page-link" href="#">2</a></li>
       <li class="page-item"><a class="page-link" href="#">3</a></li>
       <li class="page-item">
-        <a class="page-link" href="#">Next</a>
+        <a class="page-link" href="#">Следующая</a>
       </li>
     </ul>
   </nav>`} />
 
 ## CSS
 
-### Variables
+### Переменные
 
 <AddedIn version="5.2.0" />
 
-As part of Bootstrap’s evolving CSS variables approach, pagination now uses local CSS variables on `.pagination` for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.
+В рамках развивающегося подхода Bootstrap к CSS переменным, пагинация теперь использует локальные CSS переменные на `.pagination` для улучшенной настройки в реальном времени. Значения для CSS переменных устанавливаются через Sass, поэтому настройка Sass также поддерживается.
 
 <ScssDocs name="pagination-css-vars" file="scss/_pagination.scss" />
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="pagination-variables" file="scss/_variables.scss" />
 
-### Sass mixins
+### Sass миксины
 
 <ScssDocs name="pagination-mixin" file="scss/mixins/_pagination.scss" />

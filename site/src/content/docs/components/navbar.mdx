@@ -1,38 +1,38 @@
 ---
-title: Navbar
-description: Documentation and examples for Bootstrap’s powerful, responsive navigation header, the navbar. Includes support for branding, navigation, and more, including support for our collapse plugin.
+title: Навигационная панель
+description: Навигационные панели Bootstrap - это отзывчивые компоненты навигации, которые могут поддерживать брендинг, навигацию, формы и многое другое.
 toc: true
 ---
 
 import { getConfig } from '@libs/config'
 
-## How it works
+## Как это работает
 
-Here’s what you need to know before getting started with the navbar:
+Вот что нужно знать перед началом работы с навигационной панелью:
 
-- Navbars require a wrapping `.navbar` with `.navbar-expand{-sm|-md|-lg|-xl|-xxl}` for responsive collapsing and [color scheme](#color-schemes) classes.
-- Navbars and their contents are fluid by default. Change the [container](#containers) to limit their horizontal width in different ways.
-- Use our [spacing]([[docsref:/utilities/spacing]]) and [flex]([[docsref:/utilities/flex]]) utility classes for controlling spacing and alignment within navbars.
-- Navbars are responsive by default, but you can easily modify them to change that. Responsive behavior depends on our Collapse JavaScript plugin.
-- Ensure accessibility by using a `<nav>` element or, if using a more generic element such as a `<div>`, add a `role="navigation"` to every navbar to explicitly identify it as a landmark region for users of assistive technologies.
-- Indicate the current item by using `aria-current="page"` for the current page or `aria-current="true"` for the current item in a set.
-- **New in v5.2.0:** Navbars can be themed with CSS variables that are scoped to the `.navbar` base class. `.navbar-light` has been deprecated and `.navbar-dark` has been rewritten to override CSS variables instead of adding additional styles.
+- Навигационные панели требуют обертку `.navbar` с `.navbar-expand{-sm|-md|-lg|-xl|-xxl}` для адаптивного сворачивания и классов [цветовой схемы](#color-schemes).
+- Навигационные панели и их содержимое по умолчанию являются гибкими. Измените [контейнер](#containers), чтобы ограничить их горизонтальную ширину различными способами.
+- Используйте наши утилитарные классы [отступов]([[docsref:/utilities/spacing]]) и [flexbox]([[docsref:/utilities/flex]]) для управления отступами и выравниванием внутри навигационных панелей.
+- Навигационные панели по умолчанию адаптивны, но вы можете легко изменить это. Адаптивное поведение зависит от нашего JavaScript плагина Collapse.
+- Обеспечьте доступность, используя элемент `<nav>` или, если используете более общий элемент, такой как `<div>`, добавьте `role="navigation"` к каждой навигационной панели, чтобы явно идентифицировать ее как ориентир для пользователей вспомогательных технологий.
+- Укажите текущий элемент, используя `aria-current="page"` для текущей страницы или `aria-current="true"` для текущего элемента в наборе.
+- **Новое в v5.2.0:** Навигационные панели могут быть оформлены с помощью CSS переменных, которые ограничены базовым классом `.navbar`. `.navbar-light` устарел, а `.navbar-dark` переписан для переопределения CSS переменных вместо добавления дополнительных стилей.
 
 <Callout name="info-prefersreducedmotion" />
 
-## Supported content
+## Поддерживаемое содержимое
 
-Navbars come with built-in support for a handful of sub-components. Choose from the following as needed:
+Навигационные панели поставляются со встроенной поддержкой нескольких подкомпонентов. Выберите из следующего по мере необходимости:
 
-- `.navbar-brand` for your company, product, or project name.
-- `.navbar-nav` for a full-height and lightweight navigation (including support for dropdowns).
-- `.navbar-toggler` for use with our collapse plugin and other [navigation toggling](#responsive-behaviors) behaviors.
-- Flex and spacing utilities for any form controls and actions.
-- `.navbar-text` for adding vertically centered strings of text.
-- `.collapse.navbar-collapse` for grouping and hiding navbar contents by a parent breakpoint.
-- Add an optional `.navbar-nav-scroll` to set a `max-height` and [scroll expanded navbar content](#scrolling).
+- `.navbar-brand` для названия вашей компании, продукта или проекта.
+- `.navbar-nav` для полноразмерной и легкой навигации (включая поддержку выпадающих списков).
+- `.navbar-toggler` для использования с нашим плагином сворачивания и другими поведениями [переключения навигации](#responsive-behaviors).
+- Утилиты flexbox и отступов для любых элементов управления формами и действий.
+- `.navbar-text` для добавления вертикально центрированных строк текста.
+- `.collapse.navbar-collapse` для группировки и скрытия содержимого навигационной панели по родительской точке останова.
+- Добавьте необязательный `.navbar-nav-scroll` для установки `max-height` и [прокрутки развернутого содержимого навигационной панели](#scrolling).
 
-Here’s an example of all the sub-components included in a responsive light-themed navbar that automatically collapses at the `lg` (large) breakpoint.
+Вот пример всех подкомпонентов, включенных в адаптивную навигационную панель с светлой темой, которая автоматически сворачивается на точке останова `lg` (large).
 
 <Example code={`<nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
@@ -71,33 +71,33 @@ Here’s an example of all the sub-components included in a responsive light-the
     </div>
   </nav>`} />
 
-This example uses [background]([[docsref:/utilities/background]]) (`bg-body-tertiary`) and [spacing]([[docsref:/utilities/spacing]]) (`me-auto`, `mb-2`, `mb-lg-0`, `me-2`) utility classes.
+Этот пример использует утилитарные классы [фона]([[docsref:/utilities/background]]) (`bg-body-tertiary`) и [отступов]([[docsref:/utilities/spacing]]) (`me-auto`, `mb-2`, `mb-lg-0`, `me-2`).
 
-### Brand
+### Бренд
 
-The `.navbar-brand` can be applied to most elements, but an anchor works best, as some elements might require utility classes or custom styles.
+`.navbar-brand` может применяться к большинству элементов, но якорь работает лучше всего, так как некоторые элементы могут требовать утилитарные классы или пользовательские стили.
 
-#### Text
+#### Текст
 
-Add your text within an element with the `.navbar-brand` class.
+Добавьте ваш текст в элемент с классом `.navbar-brand`.
 
-<Example code={`<!-- As a link -->
+<Example code={`  <!-- Как ссылка -->
   <nav class="navbar bg-body-tertiary">
     <div class="container-fluid">
       <a class="navbar-brand" href="#">Navbar</a>
     </div>
   </nav>
 
-  <!-- As a heading -->
+  <!-- Как заголовок -->
   <nav class="navbar bg-body-tertiary">
     <div class="container-fluid">
       <span class="navbar-brand mb-0 h1">Navbar</span>
     </div>
   </nav>`} />
 
-#### Image
+#### Изображение
 
-You can replace the text within the `.navbar-brand` with an `<img>`.
+Вы можете заменить текст внутри `.navbar-brand` на `<img>`.
 
 <Example code={`<nav class="navbar bg-body-tertiary">
     <div class="container">
@@ -107,9 +107,9 @@ You can replace the text within the `.navbar-brand` with an `<img>`.
     </div>
   </nav>`} />
 
-#### Image and text
+#### Изображение и текст
 
-You can also make use of some additional utilities to add an image and text at the same time. Note the addition of `.d-inline-block` and `.align-text-top` on the `<img>`.
+Вы также можете использовать некоторые дополнительные утилиты для добавления изображения и текста одновременно. Обратите внимание на добавление `.d-inline-block` и `.align-text-top` к `<img>`.
 
 <Example code={`<nav class="navbar bg-body-tertiary">
     <div class="container-fluid">
@@ -120,13 +120,13 @@ You can also make use of some additional utilities to add an image and text at t
     </div>
   </nav>`} />
 
-### Nav
+### Навигация
 
-Navbar navigation links build on our `.nav` options with their own modifier class and require the use of [toggler classes](#toggler) for proper responsive styling. **Navigation in navbars will also grow to occupy as much horizontal space as possible** to keep your navbar contents securely aligned.
+Навигационные ссылки навигационной панели основаны на наших опциях `.nav` с собственным модификатором класса и требуют использования [классов переключателя](#toggler) для правильного адаптивного стилирования. **Навигация в навигационных панелях также будет расти, чтобы занимать как можно больше горизонтального пространства** для безопасного выравнивания содержимого вашей навигационной панели.
 
-Add the `.active` class on `.nav-link` to indicate the current page.
+Добавьте класс `.active` к `.nav-link`, чтобы указать текущую страницу.
 
-Please note that you should also add the `aria-current` attribute on the active `.nav-link`.
+Обратите внимание, что вы также должны добавить атрибут `aria-current` к активному `.nav-link`.
 
 <Example code={`<nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
@@ -153,7 +153,7 @@ Please note that you should also add the `aria-current` attribute on the active 
     </div>
   </nav>`} />
 
-And because we use classes for our navs, you can avoid the list-based approach entirely if you like.
+И поскольку мы используем классы для наших навигаций, вы можете полностью избежать подхода на основе списков, если хотите.
 
 <Example code={`<nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
@@ -172,7 +172,7 @@ And because we use classes for our navs, you can avoid the list-based approach e
     </div>
   </nav>`} />
 
-You can also use dropdowns in your navbar. Dropdown menus require a wrapping element for positioning, so be sure to use separate and nested elements for `.nav-item` and `.nav-link` as shown below.
+Вы также можете использовать выпадающие списки в вашей навигационной панели. Выпадающие меню требуют элемент-обертку для позиционирования, поэтому обязательно используйте отдельные и вложенные элементы для `.nav-item` и `.nav-link`, как показано ниже.
 
 <Example code={`<nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
@@ -206,9 +206,9 @@ You can also use dropdowns in your navbar. Dropdown menus require a wrapping ele
     </div>
   </nav>`} />
 
-### Forms
+### Формы
 
-Place various form controls and components within a navbar:
+Разместите различные элементы управления формами и компоненты внутри навигационной панели:
 
 <Example code={`<nav class="navbar bg-body-tertiary">
     <div class="container-fluid">
@@ -219,7 +219,7 @@ Place various form controls and components within a navbar:
     </div>
   </nav>`} />
 
-Immediate child elements of `.navbar` use flex layout and will default to `justify-content: space-between`. Use additional [flex utilities]([[docsref:/utilities/flex]]) as needed to adjust this behavior.
+Непосредственные дочерние элементы `.navbar` используют flexbox-макет и по умолчанию имеют `justify-content: space-between`. Используйте дополнительные [утилиты flexbox]([[docsref:/utilities/flex]]) по мере необходимости для настройки этого поведения.
 
 <Example code={`<nav class="navbar bg-body-tertiary">
     <div class="container-fluid">
@@ -231,7 +231,7 @@ Immediate child elements of `.navbar` use flex layout and will default to `justi
     </div>
   </nav>`} />
 
-Input groups work, too. If your navbar is an entire form, or mostly a form, you can use the `<form>` element as the container and save some HTML.
+Группы ввода тоже работают. Если ваша навигационная панель представляет собой целую форму или в основном форму, вы можете использовать элемент `<form>` в качестве контейнера и сэкономить немного HTML.
 
 <Example code={`<nav class="navbar bg-body-tertiary">
     <form class="container-fluid">
@@ -242,7 +242,7 @@ Input groups work, too. If your navbar is an entire form, or mostly a form, you 
     </form>
   </nav>`} />
 
-Various buttons are supported as part of these navbar forms, too. This is also a great reminder that vertical alignment utilities can be used to align different sized elements.
+Различные кнопки также поддерживаются как часть этих форм навигационной панели. Это также отличное напоминание о том, что утилиты вертикального выравнивания могут использоваться для выравнивания элементов разного размера.
 
 <Example code={`<nav class="navbar bg-body-tertiary">
     <form class="container-fluid justify-content-start">
@@ -251,9 +251,9 @@ Various buttons are supported as part of these navbar forms, too. This is also a
     </form>
   </nav>`} />
 
-### Text
+### Текст
 
-Navbars may contain bits of text with the help of `.navbar-text`. This class adjusts vertical alignment and horizontal spacing for strings of text.
+Навигационные панели могут содержать фрагменты текста с помощью `.navbar-text`. Этот класс настраивает вертикальное выравнивание и горизонтальные отступы для строк текста.
 
 <Example code={`<nav class="navbar bg-body-tertiary">
     <div class="container-fluid">
@@ -263,7 +263,7 @@ Navbars may contain bits of text with the help of `.navbar-text`. This class adj
     </div>
   </nav>`} />
 
-Mix and match with other components and utilities as needed.
+Комбинируйте и сочетайте с другими компонентами и утилитами по мере необходимости.
 
 <Example code={`<nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
@@ -290,17 +290,17 @@ Mix and match with other components and utilities as needed.
     </div>
   </nav>`} />
 
-## Color schemes
+## Цветовые схемы
 
 <Callout type="warning">
-**New dark navbars in v5.3.0 —** We’ve deprecated `.navbar-dark` in favor of the new `data-bs-theme="dark"`. Add `data-bs-theme="dark"` to the `.navbar` to enable a component-specific color mode. [Learn more about our color modes.]([[docsref:/customize/color-modes]])
+**Новые темные навигационные панели в v5.3.0 —** Мы объявили устареванием `.navbar-dark` в пользу нового `data-bs-theme="dark"`. Добавьте `data-bs-theme="dark"` в `.navbar` для включения цветовой схемы для конкретного компонента. [Узнайте больше о наших цветах.]([[docsref:/customize/color-modes]])
 
 ---
 
-**New in v5.2.0  —** Navbar theming is now powered by CSS variables and `.navbar-light` has been deprecated. CSS variables are applied to `.navbar`, defaulting to the “light” appearance, and can be overridden with `.navbar-dark`.
+**Новое в v5.2.0  —** Темизация навигационных панелей теперь обеспечивается CSS переменными, а `.navbar-light` устарел. CSS переменные применяются к `.navbar`, по умолчанию имеющей вид «light», и могут быть переопределены с помощью `.navbar-dark`.
 </Callout>
 
-Navbar themes are easier than ever thanks to Bootstrap’s combination of Sass and CSS variables. The default is our “light navbar” for use with light background colors, but you can also apply `data-bs-theme="dark"` to the `.navbar` parent for dark background colors. Then, customize with `.bg-*` and additional utilities.
+Навигационные панели стали проще, чем когда-либо, благодаря комбинации Sass и CSS переменных Bootstrap. По умолчанию это наш «светлый навигационный панель» для использования с светлыми цветами фона, но вы также можете применить `data-bs-theme="dark"` к родительскому элементу `.navbar` для темных цветов фона. Затем настройте с помощью `.bg-*` и дополнительных утилит.
 
 <Example showMarkup={false} code={`
 <nav class="navbar navbar-expand-lg bg-dark border-bottom border-body" data-bs-theme="dark">
@@ -405,7 +405,7 @@ Navbar themes are easier than ever thanks to Bootstrap’s combination of Sass a
 </nav>
 ```
 
-## Containers
+## Контейнеры
 
 Although it’s not required, you can wrap a navbar in a `.container` to center it on a page–though note that an inner container is still required. Or you can add a container inside the `.navbar` to only center the contents of a [fixed or static top navbar](#placement).
 
@@ -417,7 +417,7 @@ Although it’s not required, you can wrap a navbar in a `.container` to center 
     </nav>
   </div>`} />
 
-Use any of the responsive containers to change how wide the content in your navbar is presented.
+Используйте любые из адаптивных контейнеров, чтобы изменить, насколько широко представлено содержимое в вашей навигационной панели.
 
 <Example code={`<nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-md">
@@ -425,9 +425,9 @@ Use any of the responsive containers to change how wide the content in your navb
     </div>
   </nav>`} />
 
-## Placement
+## Размещение
 
-Use our [position utilities]([[docsref:/utilities/position]]) to place navbars in non-static positions. Choose from fixed to the top, fixed to the bottom, stickied to the top (scrolls with the page until it reaches the top, then stays there), or stickied to the bottom (scrolls with the page until it reaches the bottom, then stays there).
+Используйте наши [утилиты позиционирования]([[docsref:/utilities/position]]) для размещения навигационных панелей в нестатичных позициях. Выберите из фиксированной к верху, фиксированной к низу, прилипающей к верху (прокручивается со страницей, пока не достигнет верха, затем остается там) или прилипающей к низу (прокручивается со страницей, пока не достигнет низа, затем остается там).
 
 Fixed navbars use `position: fixed`, meaning they’re pulled from the normal flow of the DOM and may require custom CSS (e.g., `padding-top` on the `<body>`) to prevent overlap with other elements.
 
@@ -461,11 +461,11 @@ Fixed navbars use `position: fixed`, meaning they’re pulled from the normal fl
     </div>
   </nav>`} />
 
-## Scrolling
+## Прокрутка
 
-Add `.navbar-nav-scroll` to a `.navbar-nav` (or other navbar sub-component) to enable vertical scrolling within the toggleable contents of a collapsed navbar. By default, scrolling kicks in at `75vh` (or 75% of the viewport height), but you can override that with the local CSS custom property `--bs-navbar-height` or custom styles. At larger viewports when the navbar is expanded, content will appear as it does in a default navbar.
+Добавьте `.navbar-nav-scroll` к `.navbar-nav` (или другому подкомпоненту навигационной панели), чтобы включить вертикальную прокрутку в переключаемом содержимом свернутой навигационной панели. По умолчанию прокрутка начинается при `75vh` (или 75% высоты области просмотра), но вы можете переопределить это с помощью локального CSS пользовательского свойства `--bs-navbar-height` или пользовательских стилей. При больших областях просмотра, когда навигационная панель развернута, содержимое будет отображаться как в навигационной панели по умолчанию.
 
-Please note that this behavior comes with a potential drawback of `overflow`—when setting `overflow-y: auto` (required to scroll the content here), `overflow-x` is the equivalent of `auto`, which will crop some horizontal content.
+Обратите внимание, что это поведение имеет потенциальный недостаток `overflow` — при установке `overflow-y: auto` (требуется для прокрутки содержимого здесь), `overflow-x` эквивалентен `auto`, что обрежет некоторое горизонтальное содержимое.
 
 Here’s an example navbar using `.navbar-nav-scroll` with `style="--bs-scroll-height: 100px;"`, with some extra margin utilities for optimum spacing.
 
@@ -506,17 +506,17 @@ Here’s an example navbar using `.navbar-nav-scroll` with `style="--bs-scroll-h
     </div>
   </nav>`} />
 
-## Responsive behaviors
+## Адаптивное поведение
 
-Navbars can use `.navbar-toggler`, `.navbar-collapse`, and `.navbar-expand{-sm|-md|-lg|-xl|-xxl}` classes to determine when their content collapses behind a button. In combination with other utilities, you can easily choose when to show or hide particular elements.
+Навигационные панели могут использовать классы `.navbar-toggler`, `.navbar-collapse` и `.navbar-expand{-sm|-md|-lg|-xl|-xxl}` для определения, когда их содержимое сворачивается за кнопкой. В сочетании с другими утилитами вы можете легко выбрать, когда показывать или скрывать определенные элементы.
 
-For navbars that never collapse, add the `.navbar-expand` class on the navbar. For navbars that always collapse, don’t add any `.navbar-expand` class.
+Для навигационных панелей, которые никогда не сворачиваются, добавьте класс `.navbar-expand` на навигационную панель. For navbars that always collapse, don’t add any `.navbar-expand` class.
 
-### Toggler
+### Переключатель
 
-Navbar togglers are left-aligned by default, but should they follow a sibling element like a `.navbar-brand`, they’ll automatically be aligned to the far right. Reversing your markup will reverse the placement of the toggler. Below are examples of different toggle styles.
+Иногда вам может понадобиться использовать плагин сворачивания для управления контейнером с содержимым, который структурно находится вне `.navbar`. Благодаря тому, что наш плагин работает на основе совпадения `id` и `data-bs-target`, это легко реализовать!
 
-With no `.navbar-brand` shown at the smallest breakpoint:
+Без показа `.navbar-brand` в наименьшей точке останова:
 
 <Example code={`<nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
@@ -544,7 +544,7 @@ With no `.navbar-brand` shown at the smallest breakpoint:
     </div>
   </nav>`} />
 
-With a brand name shown on the left and toggler on the right:
+С названием бренда, показанным слева, и переключателем справа:
 
 <Example code={`<nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
@@ -572,7 +572,7 @@ With a brand name shown on the left and toggler on the right:
     </div>
   </nav>`} />
 
-With a toggler on the left and brand name on the right:
+С переключателем слева и названием бренда справа:
 
 <Example code={`<nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
@@ -600,9 +600,9 @@ With a toggler on the left and brand name on the right:
     </div>
   </nav>`} />
 
-### External content
+### Внешнее содержимое
 
-Sometimes you want to use the collapse plugin to trigger a container element for content that structurally sits outside of the `.navbar` . Because our plugin works on the `id` and `data-bs-target` matching, that’s easily done!
+Иногда вы хотите использовать плагин сворачивания для управления элементом-контейнером для содержимого, которое структурно находится вне `.navbar`. Поскольку наш плагин работает на основе совпадения `id` и `data-bs-target`, это легко реализовать!
 
 <Example code={`<div class="collapse" id="navbarToggleExternalContent" data-bs-theme="dark">
     <div class="bg-dark p-4">
@@ -618,13 +618,13 @@ Sometimes you want to use the collapse plugin to trigger a container element for
     </div>
   </nav>`} />
 
-When you do this, we recommend including additional JavaScript to move the focus programmatically to the container when it is opened. Otherwise, keyboard users and users of assistive technologies will likely have a hard time finding the newly revealed content - particularly if the container that was opened comes *before* the toggler in the document’s structure. We also recommend making sure that the toggler has the `aria-controls` attribute, pointing to the `id` of the content container. In theory, this allows assistive technology users to jump directly from the toggler to the container it controls–but support for this is currently quite patchy.
+Когда вы делаете это, мы рекомендуем включить дополнительный JavaScript для программного перемещения фокуса к контейнеру, когда он открыт. В противном случае пользователям клавиатуры и вспомогательных технологий, скорее всего, будет сложно найти только что отображённый контент — особенно если открываемый контейнер находится *до* переключателя в структуре документа. Мы также рекомендуем убедиться, что переключатель имеет атрибут `aria-controls`, указывающий на `id` контейнера содержимого. Теоретически это позволяет пользователям вспомогательных технологий переходить непосредственно от переключателя к контейнеру, которым он управляет, — но поддержка этого в настоящее время довольно неоднородна.
 
-### Offcanvas
+### Боковая панель
 
-Transform your expanding and collapsing navbar into an offcanvas drawer with the [offcanvas component]([[docsref:/components/offcanvas]]). We extend both the offcanvas default styles and use our `.navbar-expand-*` classes to create a dynamic and flexible navigation sidebar.
+Превратите вашу расширяющуюся и сворачивающуюся навигационную панель в боковую панель с помощью [компонента offcanvas]([[docsref:/components/offcanvas]]). Мы расширяем как стандартные стили offcanvas, так и используем наши классы `.navbar-expand-*` для создания динамичной и гибкой боковой панели навигации.
 
-In the example below, to create an offcanvas navbar that is always collapsed across all breakpoints, omit the `.navbar-expand-*` class entirely.
+В примере ниже, чтобы создать навигационную панель offcanvas, которая всегда свернута во всех точках останова, полностью опустите класс `.navbar-expand-*`.
 
 <Example code={`<nav class="navbar bg-body-tertiary fixed-top">
     <div class="container-fluid">
@@ -668,7 +668,7 @@ In the example below, to create an offcanvas navbar that is always collapsed acr
     </div>
   </nav>`} />
 
-To create an offcanvas navbar that expands into a normal navbar at a specific breakpoint like `lg`, use `.navbar-expand-lg`.
+Чтобы создать навигационную панель offcanvas, которая расширяется в обычную навигационную панель в определенной точке останова, такой как `lg`, используйте `.navbar-expand-lg`.
 
 ```html
 <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top">
@@ -682,7 +682,7 @@ To create an offcanvas navbar that expands into a normal navbar at a specific br
 </nav>
 ```
 
-When using offcanvas in a dark navbar, be aware that you may need to have a dark background on the offcanvas content to avoid the text becoming illegible. In the example below, we add `.navbar-dark` and `.bg-dark` to the `.navbar`, `.text-bg-dark` to the `.offcanvas`, `.dropdown-menu-dark` to `.dropdown-menu`, and `.btn-close-white` to `.btn-close` for proper styling with a dark offcanvas.
+При использовании offcanvas в темной навигационной панели имейте в виду, что вам может потребоваться темный фон на содержимом offcanvas, чтобы избежать нечитаемости текста. В примере ниже мы добавляем `.navbar-dark` и `.bg-dark` к `.navbar`, `.text-bg-dark` к `.offcanvas`, `.dropdown-menu-dark` к `.dropdown-menu` и `.btn-close-white` к `.btn-close` для правильного стилизования с темным offcanvas.
 
 <Example code={`<nav class="navbar navbar-dark bg-dark fixed-top">
     <div class="container-fluid">
@@ -728,34 +728,34 @@ When using offcanvas in a dark navbar, be aware that you may need to have a dark
 
 ## CSS
 
-### Variables
+### Переменные
 
 <AddedIn version="5.2.0" />
 
-As part of Bootstrap’s evolving CSS variables approach, navbars now use local CSS variables on `.navbar` for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.
+Как часть эволюционного подхода Bootstrap к CSS переменным, навигационные панели теперь используют локальные CSS переменные на `.navbar` для улучшенной настройки в реальном времени. Значения для CSS переменных устанавливаются через Sass, поэтому настройка через Sass по-прежнему поддерживается.
 
 <ScssDocs name="navbar-css-vars" file="scss/_navbar.scss" />
 
-Some additional CSS variables are also present on `.navbar-nav`:
+Некоторые дополнительные CSS переменные также присутствуют на `.navbar-nav`:
 
 <ScssDocs name="navbar-nav-css-vars" file="scss/_navbar.scss" />
 
-Customization through CSS variables can be seen on the `.navbar-dark` class where we override specific values without adding duplicate CSS selectors.
+Настройка через CSS переменные может быть видна на классе `.navbar-dark`, где мы переопределяем конкретные значения без добавления дублирующих CSS селекторов.
 
 <ScssDocs name="navbar-dark-css-vars" file="scss/_navbar.scss" />
 
-### Sass variables
+### Sass переменные
 
-Variables for all navbars:
+Переменные для всех навигационных панелей:
 
 <ScssDocs name="navbar-variables" file="scss/_variables.scss" />
-
-Variables for the [dark navbar](#color-schemes):
+Переменные для [темной навигационной панели](#color-schemes):
 
 <ScssDocs name="navbar-dark-variables" file="scss/_variables.scss" />
 
-### Sass loops
+### Sass-циклы
 
-[Responsive navbar expand/collapse classes](#responsive-behaviors) (e.g., `.navbar-expand-lg`) are combined with the `$breakpoints` map and generated through a loop in `scss/_navbar.scss`.
+[Адаптивные классы расширения/сворачивания навигационной панели](#responsive-behaviors) (например, `.navbar-expand-lg`) объединяются с картой `$breakpoints` и генерируются через цикл в `scss/_navbar.scss`.
 
 <ScssDocs name="navbar-expand-loop" file="scss/_navbar.scss" />
+

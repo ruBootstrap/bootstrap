@@ -1,357 +1,357 @@
 ---
-title: Navs and tabs
-description: Documentation and examples for how to use Bootstrap’s included navigation components.
+title: Навигация и вкладки
+description: Документация и примеры по использованию встроенных компонентов навигации Bootstrap.
 aliases: "/docs/[[config:docs_version]]/components/navs/"
 toc: true
 ---
 
-## Base nav
+## Базовая навигация
 
-Navigation available in Bootstrap share general markup and styles, from the base `.nav` class to the active and disabled states. Swap modifier classes to switch between each style.
+Навигация, доступная в Bootstrap, использует общую разметку и стили, от базового класса `.nav` до активных и отключенных состояний. Замените модификаторы классов для переключения между каждым стилем.
 
-The base `.nav` component is built with flexbox and provide a strong foundation for building all types of navigation components. It includes some style overrides (for working with lists), some link padding for larger hit areas, and basic disabled styling.
+Базовый компонент `.nav` построен с использованием flexbox и обеспечивает прочную основу для создания всех типов компонентов навигации. Он включает некоторые переопределения стилей (для работы со списками), отступы для ссылок для больших областей нажатия и базовое стилизование отключенного состояния.
 
 <Callout>
-The base `.nav` component does not include any `.active` state. The following examples include the class, mainly to demonstrate that this particular class does not trigger any special styling.
+Базовый компонент `.nav` не включает никакого состояния `.active`. Следующие примеры включают этот класс, в основном для демонстрации того, что этот конкретный класс не вызывает никакого специального стилизования.
 
-To convey the active state to assistive technologies, use the `aria-current` attribute — using the `page` value for current page, or `true` for the current item in a set.
+Для передачи активного состояния вспомогательным технологиям используйте атрибут `aria-current` — используйте значение `page` для текущей страницы или `true` для текущего элемента в наборе.
 </Callout>
 
 <Example code={`<ul class="nav">
     <li class="nav-item">
-      <a class="nav-link active" aria-current="page" href="#">Active</a>
+      <a class="nav-link active" aria-current="page" href="#">Активная</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+      <a class="nav-link disabled" aria-disabled="true">Отключено</a>
     </li>
   </ul>`} />
 
-Classes are used throughout, so your markup can be super flexible. Use `<ul>`s like above, `<ol>` if the order of your items is important, or roll your own with a `<nav>` element. Because the `.nav` uses `display: flex`, the nav links behave the same as nav items would, but without the extra markup.
+Классы используются повсюду, поэтому ваша разметка может быть очень гибкой. Используйте `<ul>`, как показано выше, `<ol>`, если порядок ваших элементов важен, или создайте свою собственную с элементом `<nav>`. Поскольку `.nav` использует `display: flex`, ссылки навигации ведут себя так же, как элементы навигации, но без дополнительной разметки.
 
 <Example code={`<nav class="nav">
-    <a class="nav-link active" aria-current="page" href="#">Active</a>
-    <a class="nav-link" href="#">Link</a>
-    <a class="nav-link" href="#">Link</a>
-    <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+    <a class="nav-link active" aria-current="page" href="#">Активная</a>
+    <a class="nav-link" href="#">Ссылка</a>
+    <a class="nav-link" href="#">Ссылка</a>
+    <a class="nav-link disabled" aria-disabled="true">Отключено</a>
   </nav>`} />
 
-## Available styles
+## Доступные стили
 
-Change the style of `.nav`s component with modifiers and utilities. Mix and match as needed, or build your own.
+Измените стиль компонента `.nav` с помощью модификаторов и утилит. Комбинируйте и сочетайте по мере необходимости или создайте свои собственные.
 
-### Horizontal alignment
+### Горизонтальное выравнивание
 
-Change the horizontal alignment of your nav with [flexbox utilities]([[docsref:/utilities/flex#justify-content]]). By default, navs are left-aligned, but you can easily change them to center or right-aligned.
+Измените горизонтальное выравнивание вашей навигации с помощью [утилит flexbox]([[docsref:/utilities/flex#justify-content]]). По умолчанию навигация выровнена по левому краю, но вы можете легко изменить их на центрированные или выровненные по правому краю.
 
-Centered with `.justify-content-center`:
+Центрированные с `.justify-content-center`:
 
 <Example code={`<ul class="nav justify-content-center">
     <li class="nav-item">
-      <a class="nav-link active" aria-current="page" href="#">Active</a>
+      <a class="nav-link active" aria-current="page" href="#">Активная</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+      <a class="nav-link disabled" aria-disabled="true">Отключено</a>
     </li>
   </ul>`} />
 
-Right-aligned with `.justify-content-end`:
+Выровненные по правому краю с `.justify-content-end`:
 
 <Example code={`<ul class="nav justify-content-end">
     <li class="nav-item">
-      <a class="nav-link active" aria-current="page" href="#">Active</a>
+      <a class="nav-link active" aria-current="page" href="#">Активная</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+      <a class="nav-link disabled" aria-disabled="true">Отключено</a>
     </li>
   </ul>`} />
 
-### Vertical
+### Вертикальная
 
-Stack your navigation by changing the flex item direction with the `.flex-column` utility. Need to stack them on some viewports but not others? Use the responsive versions (e.g., `.flex-sm-column`).
+Сложите вашу навигацию, изменив направление flex-элемента с помощью утилиты `.flex-column`. Нужно сложить их на некоторых областях просмотра, но не на других? Используйте адаптивные версии (например, `.flex-sm-column`).
 
 <Example code={`<ul class="nav flex-column">
     <li class="nav-item">
-      <a class="nav-link active" aria-current="page" href="#">Active</a>
+      <a class="nav-link active" aria-current="page" href="#">Активная</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+      <a class="nav-link disabled" aria-disabled="true">Отключено</a>
     </li>
   </ul>`} />
 
-As always, vertical navigation is possible without `<ul>`s, too.
+Как всегда, вертикальная навигация возможна и без `<ul>`.
 
 <Example code={`<nav class="nav flex-column">
-    <a class="nav-link active" aria-current="page" href="#">Active</a>
-    <a class="nav-link" href="#">Link</a>
-    <a class="nav-link" href="#">Link</a>
-    <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+    <a class="nav-link active" aria-current="page" href="#">Активная</a>
+    <a class="nav-link" href="#">Ссылка</a>
+    <a class="nav-link" href="#">Ссылка</a>
+    <a class="nav-link disabled" aria-disabled="true">Отключено</a>
   </nav>`} />
 
-### Tabs
+### Вкладки
 
-Takes the basic nav from above and adds the `.nav-tabs` class to generate a tabbed interface. Use them to create tabbable regions with our [tab JavaScript plugin](#javascript-behavior).
+Берет базовую навигацию сверху и добавляет класс `.nav-tabs` для создания интерфейса с вкладками. Используйте их для создания областей с вкладками с помощью нашего [JavaScript плагина вкладок](#javascript-behavior).
 
 <Example code={`<ul class="nav nav-tabs">
     <li class="nav-item">
-      <a class="nav-link active" aria-current="page" href="#">Active</a>
+      <a class="nav-link active" aria-current="page" href="#">Активная</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+      <a class="nav-link disabled" aria-disabled="true">Отключено</a>
     </li>
   </ul>`} />
 
-### Pills
+### Пилюли
 
-Take that same HTML, but use `.nav-pills` instead:
+Возьмите тот же HTML, но используйте `.nav-pills` вместо этого:
 
 <Example code={`<ul class="nav nav-pills">
     <li class="nav-item">
-      <a class="nav-link active" aria-current="page" href="#">Active</a>
+      <a class="nav-link active" aria-current="page" href="#">Активная</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+      <a class="nav-link disabled" aria-disabled="true">Отключено</a>
     </li>
   </ul>`} />
 
-### Underline
+### Подчеркивание
 
-Take that same HTML, but use `.nav-underline` instead:
+Возьмите тот же HTML, но используйте `.nav-underline` вместо этого:
 
 <Example code={`<ul class="nav nav-underline">
     <li class="nav-item">
-      <a class="nav-link active" aria-current="page" href="#">Active</a>
+      <a class="nav-link active" aria-current="page" href="#">Активная</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+      <a class="nav-link disabled" aria-disabled="true">Отключено</a>
     </li>
   </ul>`} />
 
-### Fill and justify
+### Заполнение и выравнивание
 
-Force your `.nav`’s contents to extend the full available width with one of two modifier classes. To proportionately fill all available space with your `.nav-item`s, use `.nav-fill`. Notice that all horizontal space is occupied, but not every nav item has the same width.
+Принудительно заставьте содержимое вашей `.nav` расширяться на всю доступную ширину с помощью одного из двух модификаторов классов. Для пропорционального заполнения всего доступного пространства вашими `.nav-item`, используйте `.nav-fill`. Обратите внимание, что все горизонтальное пространство занято, но не каждый элемент навигации имеет одинаковую ширину.
 
 <Example code={`<ul class="nav nav-pills nav-fill">
     <li class="nav-item">
-      <a class="nav-link active" aria-current="page" href="#">Active</a>
+      <a class="nav-link active" aria-current="page" href="#">Активная</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Much longer nav link</a>
+      <a class="nav-link" href="#">Гораздо более длинная ссылка навигации</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+      <a class="nav-link disabled" aria-disabled="true">Отключено</a>
     </li>
   </ul>`} />
 
-When using a `<nav>`-based navigation, you can safely omit `.nav-item` as only `.nav-link` is required for styling `<a>` elements.
+При использовании навигации на основе `<nav>` вы можете безопасно опустить `.nav-item`, так как для стилизования элементов `<a>` требуется только `.nav-link`.
 
 <Example code={`<nav class="nav nav-pills nav-fill">
-    <a class="nav-link active" aria-current="page" href="#">Active</a>
-    <a class="nav-link" href="#">Much longer nav link</a>
-    <a class="nav-link" href="#">Link</a>
-    <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+    <a class="nav-link active" aria-current="page" href="#">Активная</a>
+    <a class="nav-link" href="#">Гораздо более длинная ссылка навигации</a>
+    <a class="nav-link" href="#">Ссылка</a>
+    <a class="nav-link disabled" aria-disabled="true">Отключено</a>
   </nav>`} />
 
-For equal-width elements, use `.nav-justified`. All horizontal space will be occupied by nav links, but unlike the `.nav-fill` above, every nav item will be the same width.
+Для элементов одинаковой ширины используйте `.nav-justified`. Все горизонтальное пространство будет занято ссылками навигации, но в отличие от `.nav-fill` выше, каждый элемент навигации будет иметь одинаковую ширину.
 
 <Example code={`<ul class="nav nav-pills nav-justified">
     <li class="nav-item">
-      <a class="nav-link active" aria-current="page" href="#">Active</a>
+      <a class="nav-link active" aria-current="page" href="#">Активная</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Much longer nav link</a>
+      <a class="nav-link" href="#">Гораздо более длинная ссылка навигации</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+      <a class="nav-link disabled" aria-disabled="true">Отключено</a>
     </li>
   </ul>`} />
 
-Similar to the `.nav-fill` example using a `<nav>`-based navigation.
+Аналогично примеру `.nav-fill` с использованием навигации на основе `<nav>`.
 
 <Example code={`<nav class="nav nav-pills nav-justified">
-    <a class="nav-link active" aria-current="page" href="#">Active</a>
-    <a class="nav-link" href="#">Much longer nav link</a>
-    <a class="nav-link" href="#">Link</a>
-    <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+    <a class="nav-link active" aria-current="page" href="#">Активная</a>
+    <a class="nav-link" href="#">Гораздо более длинная ссылка навигации</a>
+    <a class="nav-link" href="#">Ссылка</a>
+    <a class="nav-link disabled" aria-disabled="true">Отключено</a>
   </nav>`} />
 
-## Working with flex utilities
+## Работа с утилитами flex
 
-If you need responsive nav variations, consider using a series of [flexbox utilities]([[docsref:/utilities/flex]]). While more verbose, these utilities offer greater customization across responsive breakpoints. In the example below, our nav will be stacked on the lowest breakpoint, then adapt to a horizontal layout that fills the available width starting from the small breakpoint.
+Если вам нужны адаптивные вариации навигации, рассмотрите использование серии [утилит flexbox]([[docsref:/utilities/flex]]). Хотя они более многословны, эти утилиты предлагают большую настройку на всех адаптивных точках останова. В примере ниже наша навигация будет сложена на наименьшей точке останова, затем адаптируется к горизонтальному макету, который заполняет доступную ширину, начиная с малой точки останова.
 
 <Example code={`<nav class="nav nav-pills flex-column flex-sm-row">
-    <a class="flex-sm-fill text-sm-center nav-link active" aria-current="page" href="#">Active</a>
-    <a class="flex-sm-fill text-sm-center nav-link" href="#">Longer nav link</a>
-    <a class="flex-sm-fill text-sm-center nav-link" href="#">Link</a>
-    <a class="flex-sm-fill text-sm-center nav-link disabled" aria-disabled="true">Disabled</a>
+    <a class="flex-sm-fill text-sm-center nav-link active" aria-current="page" href="#">Активная</a>
+    <a class="flex-sm-fill text-sm-center nav-link" href="#">Более длинная ссылка навигации</a>
+    <a class="flex-sm-fill text-sm-center nav-link" href="#">Ссылка</a>
+    <a class="flex-sm-fill text-sm-center nav-link disabled" aria-disabled="true">Отключено</a>
   </nav>`} />
 
-## Regarding accessibility
+## О доступности
 
-If you’re using navs to provide a navigation bar, be sure to add a `role="navigation"` to the most logical parent container of the `<ul>`, or wrap a `<nav>` element around the whole navigation. Do not add the role to the `<ul>` itself, as this would prevent it from being announced as an actual list by assistive technologies.
+Если вы используете навигацию для создания панели навигации, обязательно добавьте атрибут `role="navigation"` к наиболее логичному родительскому контейнеру для `<ul>`, либо оберните всю навигацию в элемент `<nav>`. Не добавляйте этот атрибут непосредственно к самому `<ul>`, так как это помешает вспомогательным технологиям распознавать его как настоящий список.
 
-Note that navigation bars, even if visually styled as tabs with the `.nav-tabs` class, should **not** be given `role="tablist"`, `role="tab"` or `role="tabpanel"` attributes. These are only appropriate for dynamic tabbed interfaces, as described in the [ARIA Authoring Practices Guide tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabpanel/). See [JavaScript behavior](#javascript-behavior) for dynamic tabbed interfaces in this section for an example. The `aria-current` attribute is not necessary on dynamic tabbed interfaces since our JavaScript handles the selected state by adding `aria-selected="true"` on the active tab.
+Обратите внимание, что панели навигации, даже если они визуально стилизованы как вкладки с классом `.nav-tabs`, **не должны** получать атрибуты `role="tablist"`, `role="tab"` или `role="tabpanel"`. Они подходят только для динамических интерфейсов с вкладками, как описано в [руководстве по практикам создания ARIA, паттерн вкладок](https://www.w3.org/WAI/ARIA/apg/patterns/tabpanel/). См. [JavaScript поведение](#javascript-behavior) для динамических интерфейсов с вкладками в этом разделе для примера. Атрибут `aria-current` не нужен для динамических интерфейсов с вкладками, поскольку наш JavaScript обрабатывает выбранное состояние, добавляя `aria-selected="true"` на активную вкладку.
 
-## Using dropdowns
+## Использование выпадающих списков
 
-Add dropdown menus with a little extra HTML and the [dropdowns JavaScript plugin]([[docsref:/components/dropdowns#usage]]).
+Добавьте выпадающие меню с небольшим дополнительным HTML и [JavaScript плагином выпадающих списков]([[docsref:/components/dropdowns#usage]]).
 
-### Tabs with dropdowns
+### Вкладки с выпадающими списками
 
 <Example code={`<ul class="nav nav-tabs">
     <li class="nav-item">
-      <a class="nav-link active" aria-current="page" href="#">Active</a>
+      <a class="nav-link active" aria-current="page" href="#">Активная</a>
     </li>
     <li class="nav-item dropdown">
-      <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Dropdown</a>
+      <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Выпадающий список</a>
       <ul class="dropdown-menu">
-        <li><a class="dropdown-item" href="#">Action</a></li>
-        <li><a class="dropdown-item" href="#">Another action</a></li>
-        <li><a class="dropdown-item" href="#">Something else here</a></li>
+        <li><a class="dropdown-item" href="#">Действие</a></li>
+        <li><a class="dropdown-item" href="#">Другое действие</a></li>
+        <li><a class="dropdown-item" href="#">Что-то еще здесь</a></li>
         <li><hr class="dropdown-divider"></li>
-        <li><a class="dropdown-item" href="#">Separated link</a></li>
+        <li><a class="dropdown-item" href="#">Отделенная ссылка</a></li>
       </ul>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+      <a class="nav-link disabled" aria-disabled="true">Отключено</a>
     </li>
   </ul>`} />
 
-### Pills with dropdowns
+### Пилюли с выпадающими списками
 
 <Example code={`<ul class="nav nav-pills">
     <li class="nav-item">
-      <a class="nav-link active" aria-current="page" href="#">Active</a>
+      <a class="nav-link active" aria-current="page" href="#">Активная</a>
     </li>
     <li class="nav-item dropdown">
-      <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Dropdown</a>
+      <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Выпадающий список</a>
       <ul class="dropdown-menu">
-        <li><a class="dropdown-item" href="#">Action</a></li>
-        <li><a class="dropdown-item" href="#">Another action</a></li>
-        <li><a class="dropdown-item" href="#">Something else here</a></li>
+        <li><a class="dropdown-item" href="#">Действие</a></li>
+        <li><a class="dropdown-item" href="#">Другое действие</a></li>
+        <li><a class="dropdown-item" href="#">Что-то еще здесь</a></li>
         <li><hr class="dropdown-divider"></li>
-        <li><a class="dropdown-item" href="#">Separated link</a></li>
+        <li><a class="dropdown-item" href="#">Отделенная ссылка</a></li>
       </ul>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="#">Link</a>
+      <a class="nav-link" href="#">Ссылка</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+      <a class="nav-link disabled" aria-disabled="true">Отключено</a>
     </li>
   </ul>`} />
 
 ## CSS
 
-### Variables
+### Переменные
 
 <AddedIn version="5.2.0" />
 
-As part of Bootstrap’s evolving CSS variables approach, navs now use local CSS variables on `.nav`, `.nav-tabs`, and `.nav-pills` for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.
+Как часть развивающегося подхода Bootstrap к CSS переменным, навигация теперь использует локальные CSS переменные на `.nav`, `.nav-tabs` и `.nav-pills` для улучшенной настройки в реальном времени. Значения для CSS переменных устанавливаются через Sass, поэтому настройка Sass также поддерживается.
 
-On the `.nav` base class:
+На базовом классе `.nav`:
 
 <ScssDocs name="nav-css-vars" file="scss/_nav.scss" />
 
-On the `.nav-tabs` modifier class:
+На модификаторе класса `.nav-tabs`:
 
 <ScssDocs name="nav-tabs-css-vars" file="scss/_nav.scss" />
 
-On the `.nav-pills` modifier class:
+На модификаторе класса `.nav-pills`:
 
 <ScssDocs name="nav-pills-css-vars" file="scss/_nav.scss" />
 
 <AddedIn version="5.3.0" />
 
-On the `.nav-underline` modifier class:
+На модификаторе класса `.nav-underline`:
 
 <ScssDocs name="nav-underline-css-vars" file="scss/_nav.scss" />
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="nav-variables" file="scss/_variables.scss" />
 
-## JavaScript behavior
+## JavaScript поведение
 
-Use the tab JavaScript plugin—include it individually or through the compiled `bootstrap.js` file—to extend our navigational tabs and pills to create tabbable panes of local content.
+Используйте JavaScript плагин вкладок — включите его отдельно или через скомпилированный файл `bootstrap.js` — чтобы расширить наши навигационные вкладки и пилюли для создания областей с вкладками локального содержимого.
 
 <Example showMarkup={false} code={`
 <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
   <li class="nav-item" role="presentation">
-    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane" type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">Home</button>
+    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane" type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">Главная</button>
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">Profile</button>
+    <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">Профиль</button>
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-tab-pane" type="button" role="tab" aria-controls="contact-tab-pane" aria-selected="false">Contact</button>
+    <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-tab-pane" type="button" role="tab" aria-controls="contact-tab-pane" aria-selected="false">Контакты</button>
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="disabled-tab" data-bs-toggle="tab" data-bs-target="#disabled-tab-pane" type="button" role="tab" aria-controls="disabled-tab-pane" aria-selected="false" disabled>Disabled</button>
+    <button class="nav-link" id="disabled-tab" data-bs-toggle="tab" data-bs-target="#disabled-tab-pane" type="button" role="tab" aria-controls="disabled-tab-pane" aria-selected="false" disabled>Отключено</button>
   </li>
 </ul>
 <div class="tab-content" id="myTabContent">
   <div class="tab-pane fade show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
-    <p>This is some placeholder content the <strong>Home tab’s</strong> associated content. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling. You can use it with tabs, pills, and any other <code>.nav</code>-powered navigation.</p>
+    <p>Это пример содержимого, связанного с <strong>вкладкой Главная</strong>. Нажатие на другую вкладку переключит видимость этой для следующего раза. JavaScript вкладок меняет классы для управления видимостью и стилизацией содержимого. Вы можете использовать это с вкладками, пилюлями и любой другой навигацией на основе <code>.nav</code>.</p>
   </div>
   <div class="tab-pane fade" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
-    <p>This is some placeholder content the <strong>Profile tab’s</strong> associated content. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling. You can use it with tabs, pills, and any other <code>.nav</code>-powered navigation.</p>
+    <p>Это пример содержимого, связанного с <strong>вкладкой Профиль</strong>. Нажатие на другую вкладку переключит видимость этой для следующего раза. JavaScript вкладок меняет классы для управления видимостью и стилизацией содержимого. Вы можете использовать это с вкладками, пилюлями и любой другой навигацией на основе <code>.nav</code>.</p>
   </div>
   <div class="tab-pane fade" id="contact-tab-pane" role="tabpanel" aria-labelledby="contact-tab" tabindex="0">
-    <p>This is some placeholder content the <strong>Contact tab’s</strong> associated content. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling. You can use it with tabs, pills, and any other <code>.nav</code>-powered navigation.</p>
+    <p>Это пример содержимого, связанного с <strong>вкладкой Контакты</strong>. Нажатие на другую вкладку переключит видимость этой для следующего раза. JavaScript вкладок меняет классы для управления видимостью и стилизацией содержимого. Вы можете использовать это с вкладками, пилюлями и любой другой навигацией на основе <code>.nav</code>.</p>
   </div>
   <div class="tab-pane fade" id="disabled-tab-pane" role="tabpanel" aria-labelledby="disabled-tab" tabindex="0">
-    <p>This is some placeholder content the <strong>Disabled tab’s</strong> associated content.</p>
+    <p>Это пример содержимого, связанного с <strong>отключенной вкладкой</strong>.</p>
   </div>
 </div>
 `} />
@@ -359,16 +359,16 @@ Use the tab JavaScript plugin—include it individually or through the compiled 
 ```html
 <ul class="nav nav-tabs" id="myTab" role="tablist">
   <li class="nav-item" role="presentation">
-    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane" type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">Home</button>
+    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-tab-pane" type="button" role="tab" aria-controls="home-tab-pane" aria-selected="true">Главная</button>
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">Profile</button>
+    <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">Профиль</button>
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-tab-pane" type="button" role="tab" aria-controls="contact-tab-pane" aria-selected="false">Contact</button>
+    <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-tab-pane" type="button" role="tab" aria-controls="contact-tab-pane" aria-selected="false">Контакты</button>
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="disabled-tab" data-bs-toggle="tab" data-bs-target="#disabled-tab-pane" type="button" role="tab" aria-controls="disabled-tab-pane" aria-selected="false" disabled>Disabled</button>
+    <button class="nav-link" id="disabled-tab" data-bs-toggle="tab" data-bs-target="#disabled-tab-pane" type="button" role="tab" aria-controls="disabled-tab-pane" aria-selected="false" disabled>Отключено</button>
   </li>
 </ul>
 <div class="tab-content" id="myTabContent">
@@ -379,29 +379,29 @@ Use the tab JavaScript plugin—include it individually or through the compiled 
 </div>
 ```
 
-To help fit your needs, this works with `<ul>`-based markup, as shown above, or with any arbitrary “roll your own” markup. Note that if you’re using `<nav>`, you shouldn’t add `role="tablist"` directly to it, as this would override the element’s native role as a navigation landmark. Instead, switch to an alternative element (in the example below, a simple `<div>`) and wrap the `<nav>` around it.
+Чтобы помочь удовлетворить ваши потребности, это работает с разметкой на основе `<ul>`, как показано выше, или с любой произвольной разметкой "создай свою собственную". Обратите внимание, что если вы используете `<nav>`, вы не должны добавлять `role="tablist"` непосредственно к нему, так как это переопределит собственную роль элемента как ориентира навигации. Вместо этого переключитесь на альтернативный элемент (в примере ниже, простой `<div>`) и оберните `<nav>` вокруг него.
 
 <Example showMarkup={false} code={`
 <nav>
   <div class="nav nav-tabs mb-3" id="nav-tab" role="tablist">
-    <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Home</button>
-    <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Profile</button>
-    <button class="nav-link" id="nav-contact-tab" data-bs-toggle="tab" data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact" aria-selected="false">Contact</button>
-    <button class="nav-link" id="nav-disabled-tab" data-bs-toggle="tab" data-bs-target="#nav-disabled" type="button" role="tab" aria-controls="nav-disabled" aria-selected="false" disabled>Disabled</button>
+    <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Главная</button>
+    <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Профиль</button>
+    <button class="nav-link" id="nav-contact-tab" data-bs-toggle="tab" data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact" aria-selected="false">Контакты</button>
+    <button class="nav-link" id="nav-disabled-tab" data-bs-toggle="tab" data-bs-target="#nav-disabled" type="button" role="tab" aria-controls="nav-disabled" aria-selected="false" disabled>Отключено</button>
   </div>
 </nav>
 <div class="tab-content" id="nav-tabContent">
   <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab" tabindex="0">
-    <p>This is some placeholder content the <strong>Home tab’s</strong> associated content. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling. You can use it with tabs, pills, and any other <code>.nav</code>-powered navigation.</p>
+    <p>Это пример содержимого, связанного с <strong>вкладкой Главная</strong>. Нажатие на другую вкладку переключит видимость этой для следующего раза. JavaScript вкладок меняет классы для управления видимостью и стилизацией содержимого. Вы можете использовать это с вкладками, пилюлями и любой другой навигацией на основе <code>.nav</code>.</p>
   </div>
   <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab" tabindex="0">
-    <p>This is some placeholder content the <strong>Profile tab’s</strong> associated content. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling. You can use it with tabs, pills, and any other <code>.nav</code>-powered navigation.</p>
+    <p>Это пример содержимого, связанного с <strong>вкладкой Профиль</strong>. Нажатие на другую вкладку переключит видимость этой для следующего раза. JavaScript вкладок меняет классы для управления видимостью и стилизацией содержимого. Вы можете использовать это с вкладками, пилюлями и любой другой навигацией на основе <code>.nav</code>.</p>
   </div>
   <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab" tabindex="0">
-    <p>This is some placeholder content the <strong>Contact tab’s</strong> associated content. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling. You can use it with tabs, pills, and any other <code>.nav</code>-powered navigation.</p>
+    <p>Это пример содержимого, связанного с <strong>вкладкой Контакты</strong>. Нажатие на другую вкладку переключит видимость этой для следующего раза. JavaScript вкладок меняет классы для управления видимостью и стилизацией содержимого. Вы можете использовать это с вкладками, пилюлями и любой другой навигацией на основе <code>.nav</code>.</p>
   </div>
   <div class="tab-pane fade" id="nav-disabled" role="tabpanel" aria-labelledby="nav-disabled-tab" tabindex="0">
-    <p>This is some placeholder content the <strong>Disabled tab’s</strong> associated content.</p>
+    <p>Это пример содержимого, связанного с <strong>отключенной вкладкой</strong>.</p>
   </div>
 </div>
 `} />
@@ -409,10 +409,10 @@ To help fit your needs, this works with `<ul>`-based markup, as shown above, or 
 ```html
 <nav>
   <div class="nav nav-tabs" id="nav-tab" role="tablist">
-    <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Home</button>
-    <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Profile</button>
-    <button class="nav-link" id="nav-contact-tab" data-bs-toggle="tab" data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact" aria-selected="false">Contact</button>
-    <button class="nav-link" id="nav-disabled-tab" data-bs-toggle="tab" data-bs-target="#nav-disabled" type="button" role="tab" aria-controls="nav-disabled" aria-selected="false" disabled>Disabled</button>
+    <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Главная</button>
+    <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Профиль</button>
+    <button class="nav-link" id="nav-contact-tab" data-bs-toggle="tab" data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact" aria-selected="false">Контакты</button>
+    <button class="nav-link" id="nav-disabled-tab" data-bs-toggle="tab" data-bs-target="#nav-disabled" type="button" role="tab" aria-controls="nav-disabled" aria-selected="false" disabled>Отключено</button>
   </div>
 </nav>
 <div class="tab-content" id="nav-tabContent">
@@ -423,35 +423,35 @@ To help fit your needs, this works with `<ul>`-based markup, as shown above, or 
 </div>
 ```
 
-The tabs plugin also works with pills.
+Плагин вкладок также работает с пилюлями.
 
 <Example showMarkup={false} code={`
 <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
   <li class="nav-item" role="presentation">
-    <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Home</button>
+    <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Главная</button>
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Profile</button>
+    <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Профиль</button>
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">Contact</button>
+    <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">Контакты</button>
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="pills-disabled-tab" data-bs-toggle="pill" data-bs-target="#pills-disabled" type="button" role="tab" aria-controls="pills-disabled" aria-selected="false" disabled>Disabled</button>
+    <button class="nav-link" id="pills-disabled-tab" data-bs-toggle="pill" data-bs-target="#pills-disabled" type="button" role="tab" aria-controls="pills-disabled" aria-selected="false" disabled>Отключено</button>
   </li>
 </ul>
 <div class="tab-content" id="pills-tabContent">
   <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
-    <p>This is some placeholder content the <strong>Home tab’s</strong> associated content. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling. You can use it with tabs, pills, and any other <code>.nav</code>-powered navigation.</p>
+    <p>Это пример содержимого, связанного с <strong>вкладкой Главная</strong>. Нажатие на другую вкладку переключит видимость этой для следующего раза. JavaScript вкладок меняет классы для управления видимостью и стилизацией содержимого. Вы можете использовать это с вкладками, пилюлями и любой другой навигацией на основе <code>.nav</code>.</p>
   </div>
   <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
-    <p>This is some placeholder content the <strong>Profile tab’s</strong> associated content. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling. You can use it with tabs, pills, and any other <code>.nav</code>-powered navigation.</p>
+    <p>Это пример содержимого, связанного с <strong>вкладкой Профиль</strong>. Нажатие на другую вкладку переключит видимость этой для следующего раза. JavaScript вкладок меняет классы для управления видимостью и стилизацией содержимого. Вы можете использовать это с вкладками, пилюлями и любой другой навигацией на основе <code>.nav</code>.</p>
   </div>
   <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab" tabindex="0">
-    <p>This is some placeholder content the <strong>Contact tab’s</strong> associated content. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling. You can use it with tabs, pills, and any other <code>.nav</code>-powered navigation.</p>
+    <p>Это пример содержимого, связанного с <strong>вкладкой Контакты</strong>. Нажатие на другую вкладку переключит видимость этой для следующего раза. JavaScript вкладок меняет классы для управления видимостью и стилизацией содержимого. Вы можете использовать это с вкладками, пилюлями и любой другой навигацией на основе <code>.nav</code>.</p>
   </div>
   <div class="tab-pane fade" id="pills-disabled" role="tabpanel" aria-labelledby="pills-disabled-tab" tabindex="0">
-    <p>This is some placeholder content the <strong>Disabled tab’s</strong> associated content.</p>
+    <p>Это пример содержимого, связанного с <strong>отключенной вкладкой</strong>.</p>
   </div>
 </div>
 `} />
@@ -459,16 +459,16 @@ The tabs plugin also works with pills.
 ```html
 <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
   <li class="nav-item" role="presentation">
-    <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Home</button>
+    <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Главная</button>
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Profile</button>
+    <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Профиль</button>
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">Contact</button>
+    <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">Контакты</button>
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="pills-disabled-tab" data-bs-toggle="pill" data-bs-target="#pills-disabled" type="button" role="tab" aria-controls="pills-disabled" aria-selected="false" disabled>Disabled</button>
+    <button class="nav-link" id="pills-disabled-tab" data-bs-toggle="pill" data-bs-target="#pills-disabled" type="button" role="tab" aria-controls="pills-disabled" aria-selected="false" disabled>Отключено</button>
   </li>
 </ul>
 <div class="tab-content" id="pills-tabContent">
@@ -479,32 +479,32 @@ The tabs plugin also works with pills.
 </div>
 ```
 
-And with vertical pills. Ideally, for vertical tabs, you should also add `aria-orientation="vertical"` to the tab list container.
+А также с вертикальными пилюлями. В идеале для вертикальных вкладок вы также должны добавить `aria-orientation="vertical"` к контейнеру списка вкладок.
 
 <Example showMarkup={false} code={`
 <div class="d-flex align-items-start">
   <div class="nav flex-column nav-pills me-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
-    <button class="nav-link active" id="v-pills-home-tab" data-bs-toggle="pill" data-bs-target="#v-pills-home" type="button" role="tab" aria-controls="v-pills-home" aria-selected="true">Home</button>
-    <button class="nav-link" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="false">Profile</button>
-    <button class="nav-link" id="v-pills-disabled-tab" data-bs-toggle="pill" data-bs-target="#v-pills-disabled" type="button" role="tab" aria-controls="v-pills-disabled" aria-selected="false" disabled>Disabled</button>
-    <button class="nav-link" id="v-pills-messages-tab" data-bs-toggle="pill" data-bs-target="#v-pills-messages" type="button" role="tab" aria-controls="v-pills-messages" aria-selected="false">Messages</button>
-    <button class="nav-link" id="v-pills-settings-tab" data-bs-toggle="pill" data-bs-target="#v-pills-settings" type="button" role="tab" aria-controls="v-pills-settings" aria-selected="false">Settings</button>
+    <button class="nav-link active" id="v-pills-home-tab" data-bs-toggle="pill" data-bs-target="#v-pills-home" type="button" role="tab" aria-controls="v-pills-home" aria-selected="true">Главная</button>
+    <button class="nav-link" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="false">Профиль</button>
+    <button class="nav-link" id="v-pills-disabled-tab" data-bs-toggle="pill" data-bs-target="#v-pills-disabled" type="button" role="tab" aria-controls="v-pills-disabled" aria-selected="false" disabled>Отключено</button>
+    <button class="nav-link" id="v-pills-messages-tab" data-bs-toggle="pill" data-bs-target="#v-pills-messages" type="button" role="tab" aria-controls="v-pills-messages" aria-selected="false">Сообщения</button>
+    <button class="nav-link" id="v-pills-settings-tab" data-bs-toggle="pill" data-bs-target="#v-pills-settings" type="button" role="tab" aria-controls="v-pills-settings" aria-selected="false">Настройки</button>
   </div>
   <div class="tab-content" id="v-pills-tabContent">
     <div class="tab-pane fade show active" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab" tabindex="0">
-      <p>This is some placeholder content the <strong>Home tab’s</strong> associated content. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling. You can use it with tabs, pills, and any other <code>.nav</code>-powered navigation.</p>
+      <p>Это пример содержимого, связанного с <strong>вкладкой Главная</strong>. Нажатие на другую вкладку переключит видимость этой для следующего раза. JavaScript вкладок меняет классы для управления видимостью и стилизацией содержимого. Вы можете использовать это с вкладками, пилюлями и любой другой навигацией на основе <code>.nav</code>.</p>
     </div>
     <div class="tab-pane fade" id="v-pills-profile" role="tabpanel" aria-labelledby="v-pills-profile-tab" tabindex="0">
-      <p>This is some placeholder content the <strong>Profile tab’s</strong> associated content. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling. You can use it with tabs, pills, and any other <code>.nav</code>-powered navigation.</p>
+      <p>Это пример содержимого, связанного с <strong>вкладкой Профиль</strong>. Нажатие на другую вкладку переключит видимость этой для следующего раза. JavaScript вкладок меняет классы для управления видимостью и стилизацией содержимого. Вы можете использовать это с вкладками, пилюлями и любой другой навигацией на основе <code>.nav</code>.</p>
     </div>
     <div class="tab-pane fade" id="v-pills-disabled" role="tabpanel" aria-labelledby="v-pills-disabled-tab" tabindex="0">
-      <p>This is some placeholder content the <strong>Disabled tab’s</strong> associated content.</p>
+      <p>Это пример содержимого, связанного с <strong>отключенной вкладкой</strong>.</p>
     </div>
     <div class="tab-pane fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab" tabindex="0">
-      <p>This is some placeholder content the <strong>Messages tab’s</strong> associated content. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling. You can use it with tabs, pills, and any other <code>.nav</code>-powered navigation.</p>
+      <p>Это пример содержимого, связанного с <strong>вкладкой Сообщения</strong>. Нажатие на другую вкладку переключит видимость этой для следующего раза. JavaScript вкладок меняет классы для управления видимостью и стилизацией содержимого. Вы можете использовать это с вкладками, пилюлями и любой другой навигацией на основе <code>.nav</code>.</p>
     </div>
     <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="v-pills-settings-tab" tabindex="0">
-      <p>This is some placeholder content the <strong>Settings tab’s</strong> associated content. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling. You can use it with tabs, pills, and any other <code>.nav</code>-powered navigation.</p>
+      <p>Это пример содержимого, связанного с <strong>вкладкой Настройки</strong>. Нажатие на другую вкладку переключит видимость этой для следующего раза. JavaScript вкладок меняет классы для управления видимостью и стилизацией содержимого. Вы можете использовать это с вкладками, пилюлями и любой другой навигацией на основе <code>.nav</code>.</p>
     </div>
   </div>
 </div>
@@ -513,11 +513,11 @@ And with vertical pills. Ideally, for vertical tabs, you should also add `aria-o
 ```html
 <div class="d-flex align-items-start">
   <div class="nav flex-column nav-pills me-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
-    <button class="nav-link active" id="v-pills-home-tab" data-bs-toggle="pill" data-bs-target="#v-pills-home" type="button" role="tab" aria-controls="v-pills-home" aria-selected="true">Home</button>
-    <button class="nav-link" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="false">Profile</button>
-    <button class="nav-link" id="v-pills-disabled-tab" data-bs-toggle="pill" data-bs-target="#v-pills-disabled" type="button" role="tab" aria-controls="v-pills-disabled" aria-selected="false" disabled>Disabled</button>
-    <button class="nav-link" id="v-pills-messages-tab" data-bs-toggle="pill" data-bs-target="#v-pills-messages" type="button" role="tab" aria-controls="v-pills-messages" aria-selected="false">Messages</button>
-    <button class="nav-link" id="v-pills-settings-tab" data-bs-toggle="pill" data-bs-target="#v-pills-settings" type="button" role="tab" aria-controls="v-pills-settings" aria-selected="false">Settings</button>
+    <button class="nav-link active" id="v-pills-home-tab" data-bs-toggle="pill" data-bs-target="#v-pills-home" type="button" role="tab" aria-controls="v-pills-home" aria-selected="true">Главная</button>
+    <button class="nav-link" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="false">Профиль</button>
+    <button class="nav-link" id="v-pills-disabled-tab" data-bs-toggle="pill" data-bs-target="#v-pills-disabled" type="button" role="tab" aria-controls="v-pills-disabled" aria-selected="false" disabled>Отключено</button>
+    <button class="nav-link" id="v-pills-messages-tab" data-bs-toggle="pill" data-bs-target="#v-pills-messages" type="button" role="tab" aria-controls="v-pills-messages" aria-selected="false">Сообщения</button>
+    <button class="nav-link" id="v-pills-settings-tab" data-bs-toggle="pill" data-bs-target="#v-pills-settings" type="button" role="tab" aria-controls="v-pills-settings" aria-selected="false">Настройки</button>
   </div>
   <div class="tab-content" id="v-pills-tabContent">
     <div class="tab-pane fade show active" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab" tabindex="0">...</div>
@@ -529,42 +529,42 @@ And with vertical pills. Ideally, for vertical tabs, you should also add `aria-o
 </div>
 ```
 
-### Accessibility
+### Доступность
 
-Dynamic tabbed interfaces, as described in the [ARIA Authoring Practices Guide tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabpanel/), require `role="tablist"`, `role="tab"`, `role="tabpanel"`, and additional `aria-` attributes in order to convey their structure, functionality, and current state to users of assistive technologies (such as screen readers). As a best practice, we recommend using `<button>` elements for the tabs, as these are controls that trigger a dynamic change, rather than links that navigate to a new page or location.
+Динамические интерфейсы с вкладками, как описано в [руководстве по практикам создания ARIA, паттерн вкладок](https://www.w3.org/WAI/ARIA/apg/patterns/tabpanel/), требуют `role="tablist"`, `role="tab"`, `role="tabpanel"`, и дополнительные атрибуты `aria-` для передачи их структуры, функциональности и текущего состояния пользователям вспомогательных технологий (таких как программы чтения с экрана). В качестве лучшей практики мы рекомендуем использовать элементы `<button>` для вкладок, поскольку это элементы управления, которые запускают динамическое изменение, а не ссылки, которые ведут на новую страницу или местоположение.
 
-In line with the ARIA Authoring Practices pattern, only the currently active tab receives keyboard focus. When the JavaScript plugin is initialized, it will set `tabindex="-1"` on all inactive tab controls. Once the currently active tab has focus, the cursor keys activate the previous/next tab. The <kbd>Home</kbd> and <kbd>End</kbd> keys activate the first and last tabs, respectively. The plugin will change the [roving `tabindex`](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) accordingly. However, note that the JavaScript plugin does not distinguish between horizontal and vertical tab lists when it comes to cursor key interactions: regardless of the tab list’s orientation, both the up *and* left cursor go to the previous tab, and down *and* right cursor go to the next tab.
+В соответствии с паттерном ARIA Authoring Practices только текущая активная вкладка получает фокус клавиатуры. Когда JavaScript плагин инициализируется, он установит `tabindex="-1"` на всех неактивных элементах управления вкладками. Как только текущая активная вкладка получает фокус, клавиши курсора активируют предыдущую/следующую вкладку. Клавиши <kbd>Home</kbd> и <kbd>End</kbd> активируют первую и последнюю вкладки соответственно. Плагин изменит [перемещающийся `tabindex`](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) соответственно. Однако обратите внимание, что JavaScript плагин не различает горизонтальные и вертикальные списки вкладок, когда дело доходит до взаимодействий клавиш курсора: независимо от ориентации списка вкладок, и вверх *и* влево курсор переходят к предыдущей вкладке, а вниз *и* вправо курсор переходят к следующей вкладке.
 
 <Callout type="warning">
-In general, to facilitate keyboard navigation, it’s recommended to make the tab panels themselves focusable as well, unless the first element containing meaningful content inside the tab panel is already focusable. The JavaScript plugin does not try to handle this aspect—where appropriate, you’ll need to explicitly make your tab panels focusable by adding `tabindex="0"` in your markup.
+В общем, чтобы облегчить навигацию клавиатурой, рекомендуется также сделать сами панели вкладок фокусируемыми, если только первый элемент, содержащий значимое содержимое внутри панели вкладок, уже не является фокусируемым. JavaScript плагин не пытается обрабатывать этот аспект — где это уместно, вам нужно будет явно сделать ваши панели вкладок фокусируемыми, добавив `tabindex="0"` в вашу разметку.
 </Callout>
 
 <Callout type="danger">
-The tab JavaScript plugin **does not** support tabbed interfaces that contain dropdown menus, as these cause both usability and accessibility issues. From a usability perspective, the fact that the currently displayed tab’s trigger element is not immediately visible (as it’s inside the closed dropdown menu) can cause confusion. From an accessibility point of view, there is currently no sensible way to map this sort of construct to a standard WAI ARIA pattern, meaning that it cannot be easily made understandable to users of assistive technologies.
+JavaScript плагин вкладок **не** поддерживает интерфейсы с вкладками, которые содержат выпадающие меню, поскольку они вызывают проблемы удобства использования и доступности. С точки зрения удобства использования, тот факт, что элемент-триггер текущей отображаемой вкладки не виден сразу (поскольку он находится внутри закрытого выпадающего мен
 </Callout>
 
 ### Using data attributes
 
-You can activate a tab or pill navigation without writing any JavaScript by simply specifying `data-bs-toggle="tab"` or `data-bs-toggle="pill"` on an element. Use these data attributes on `.nav-tabs` or `.nav-pills`.
+Вы можете активировать навигацию вкладок или пилюль без написания JavaScript, просто указав `data-bs-toggle="tab"` или `data-bs-toggle="pill"` на элементе. Используйте эти атрибуты данных на `.nav-tabs` или `.nav-pills`.
 
 ```html
-<!-- Nav tabs -->
+<!-- Вкладки навигации -->
 <ul class="nav nav-tabs" id="myTab" role="tablist">
   <li class="nav-item" role="presentation">
-    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true">Home</button>
+    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true">Главная</button>
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="false">Profile</button>
+    <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="false">Профиль</button>
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="messages-tab" data-bs-toggle="tab" data-bs-target="#messages" type="button" role="tab" aria-controls="messages" aria-selected="false">Messages</button>
+    <button class="nav-link" id="messages-tab" data-bs-toggle="tab" data-bs-target="#messages" type="button" role="tab" aria-controls="messages" aria-selected="false">Сообщения</button>
   </li>
   <li class="nav-item" role="presentation">
-    <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings" type="button" role="tab" aria-controls="settings" aria-selected="false">Settings</button>
+    <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings" type="button" role="tab" aria-controls="settings" aria-selected="false">Настройки</button>
   </li>
 </ul>
 
-<!-- Tab panes -->
+<!-- Панели вкладок -->
 <div class="tab-content">
   <div class="tab-pane active" id="home" role="tabpanel" aria-labelledby="home-tab" tabindex="0">...</div>
   <div class="tab-pane" id="profile" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">...</div>
@@ -573,9 +573,9 @@ You can activate a tab or pill navigation without writing any JavaScript by simp
 </div>
 ```
 
-### Via JavaScript
+### Через JavaScript
 
-Enable tabbable tabs via JavaScript (each tab needs to be activated individually):
+Включите вкладки с возможность переключения через JavaScript (каждая вкладка должна быть активирована индивидуально):
 
 ```js
 const triggerTabList = document.querySelectorAll('#myTab button')
@@ -589,19 +589,19 @@ triggerTabList.forEach(triggerEl => {
 })
 ```
 
-You can activate individual tabs in several ways:
+Вы можете активировать отдельные вкладки несколькими способами:
 
 ```js
 const triggerEl = document.querySelector('#myTab button[data-bs-target="#profile"]')
-bootstrap.Tab.getInstance(triggerEl).show() // Select tab by name
+bootstrap.Tab.getInstance(triggerEl).show() // Выбрать вкладку по имени
 
 const triggerFirstTabEl = document.querySelector('#myTab li:first-child button')
-bootstrap.Tab.getInstance(triggerFirstTabEl).show() // Select first tab
+bootstrap.Tab.getInstance(triggerFirstTabEl).show() // Выбрать первую вкладку
 ```
 
-### Fade effect
+### Эффект затухания
 
-To make tabs fade in, add `.fade` to each `.tab-pane`. The first tab pane must also have `.show` to make the initial content visible.
+Чтобы сделать вкладки затухающими, добавьте `.fade` к каждой `.tab-pane`. Первая панель вкладки также должна иметь `.show`, чтобы сделать исходное содержимое видимым.
 
 ```html
 <div class="tab-content">
@@ -612,51 +612,51 @@ To make tabs fade in, add `.fade` to each `.tab-pane`. The first tab pane must a
 </div>
 ```
 
-### Methods
+### Методы
 
 <Callout name="danger-async-methods" type="danger" />
 
-Activates your content as a tab element.
+Активирует ваше содержимое как элемент вкладки.
 
-You can create a tab instance with the constructor, for example:
+Вы можете создать экземпляр вкладки с помощью конструктора, например:
 
 ```js
 const bsTab = new bootstrap.Tab('#myTab')
 ```
 
 <BsTable>
-| Method | Description |
+| Метод | Описание |
 | --- | --- |
-| `dispose` | Destroys an element’s tab. |
-| `getInstance` | Static method which allows you to get the tab instance associated with a DOM element, you can use it like this: `bootstrap.Tab.getInstance(element)`. |
-| `getOrCreateInstance` | Static method which returns a tab instance associated to a DOM element or create a new one in case it wasn’t initialized. You can use it like this: `bootstrap.Tab.getOrCreateInstance(element)`. |
-| `show` | Selects the given tab and shows its associated pane. Any other tab that was previously selected becomes unselected and its associated pane is hidden. **Returns to the caller before the tab pane has actually been shown** (i.e. before the `shown.bs.tab` event occurs). |
+| `dispose` | Уничтожает вкладку элемента. |
+| `getInstance` | Статический метод, который позволяет получить экземпляр вкладки, связанный с DOM-элементом, вы можете использовать его так: `bootstrap.Tab.getInstance(element)`. |
+| `getOrCreateInstance` | Статический метод, который возвращает экземпляр вкладки, связанный с DOM-элементом, или создает новый, если он не был инициализирован. Вы можете использовать его так: `bootstrap.Tab.getOrCreateInstance(element)`. |
+| `show` | Выбирает данную вкладку и отображает ее связанную панель. Любая другая вкладка, которая ранее была выбрана, становится невыбранной и ее связанная панель скрывается. **Возвращает вызывающему коду до того, как панель вкладки фактически будет показана** (т.е. до возникновения события `shown.bs.tab`). |
 </BsTable>
 
-### Events
+### События
 
-When showing a new tab, the events fire in the following order:
+При отображении новой вкладки, события срабатывают в следующем порядке:
 
-1. `hide.bs.tab` (on the current active tab)
-2. `show.bs.tab` (on the to-be-shown tab)
-3. `hidden.bs.tab` (on the previous active tab, the same one as for the `hide.bs.tab` event)
-4. `shown.bs.tab` (on the newly-active just-shown tab, the same one as for the `show.bs.tab` event)
+1. `hide.bs.tab` (на текущей активной вкладке)
+2. `show.bs.tab` (на только что отображаемой вкладке)
+3. `hidden.bs.tab` (на предыдущей активной вкладке, той же, что и для события `hide.bs.tab`)
+4. `shown.bs.tab` (на новой активной только что отображаемой вкладке, той же, что и для события `show.bs.tab`)
 
-If no tab was already active, then the `hide.bs.tab` and `hidden.bs.tab` events will not be fired.
+Если ни одна вкладка не была активной, то события `hide.bs.tab` и `hidden.bs.tab` не будут срабатывать.
 
 <BsTable>
-| Event type | Description |
+| Тип события | Описание |
 | --- | --- |
-| `hide.bs.tab` | This event fires when a new tab is to be shown (and thus the previous active tab is to be hidden). Use `event.target` and `event.relatedTarget` to target the current active tab and the new soon-to-be-active tab, respectively. |
-| `hidden.bs.tab` | This event fires after a new tab is shown (and thus the previous active tab is hidden). Use `event.target` and `event.relatedTarget` to target the previous active tab and the new active tab, respectively. |
-| `show.bs.tab` | This event fires on tab show, but before the new tab has been shown. Use `event.target` and `event.relatedTarget` to target the active tab and the previous active tab (if available) respectively. |
-| `shown.bs.tab` | This event fires on tab show after a tab has been shown. Use `event.target` and `event.relatedTarget` to target the active tab and the previous active tab (if available) respectively. |
+| `hide.bs.tab` | Это событие срабатывает, когда новая вкладка будет показана (и, следовательно, предыдущая активная вкладка будет скрыта). Используйте `event.target` и `event.relatedTarget` для выбора текущей активной вкладки и новой будущей активной вкладки, соответственно. |
+| `hidden.bs.tab` | Это событие срабатывает после того, как новая вкладка будет показана (и, следовательно, предыдущая активная вкладка будет скрыта). Используйте `event.target` и `event.relatedTarget` для выбора предыдущей активной вкладки и новой активной вкладки, соответственно. |
+| `show.bs.tab` | Это событие срабатывает при отображении вкладки, но до того, как новая вкладка будет показана. Используйте `event.target` и `event.relatedTarget` для выбора активной вкладки и предыдущей активной вкладки (если они доступны), соответственно. |
+| `shown.bs.tab` | Это событие срабатывает при отображении вкладки после того, как вкладка была показана. Используйте `event.target` и `event.relatedTarget` для выбора активной вкладки и предыдущей активной вкладки (если они доступны), соответственно. |
 </BsTable>
 
 ```js
 const tabEl = document.querySelector('button[data-bs-toggle="tab"]')
 tabEl.addEventListener('shown.bs.tab', event => {
-  event.target // newly activated tab
-  event.relatedTarget // previous active tab
+  event.target // новая активированная вкладка
+  event.relatedTarget // предыдущая активная вкладка
 })
 ```

@@ -1,61 +1,61 @@
 ---
-title: Breadcrumb
-description: Indicate the current page’s location within a navigational hierarchy that automatically adds separators via CSS.
+title: Хлебные крошки
+description: Указывайте текущее местоположение страницы в иерархии навигации, которая автоматически добавляет разделители через CSS.
 toc: true
 ---
 
-## Example
+## Пример
 
-Use an ordered or unordered list with linked list items to create a minimally styled breadcrumb. Use our utilities to add additional styles as desired.
+Используйте упорядоченный или неупорядоченный список со связанными элементами списка для создания минимально стилизованных хлебных крошек. Используйте наши утилиты для добавления дополнительных стилей по желанию.
 
 <Example code={`<nav aria-label="breadcrumb">
     <ol class="breadcrumb">
-      <li class="breadcrumb-item active" aria-current="page">Home</li>
+      <li class="breadcrumb-item active" aria-current="page">Главная</li>
     </ol>
   </nav>
 
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
-      <li class="breadcrumb-item"><a href="#">Home</a></li>
-      <li class="breadcrumb-item active" aria-current="page">Library</li>
+      <li class="breadcrumb-item"><a href="#">Главная</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Библиотека</li>
     </ol>
   </nav>
 
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
-      <li class="breadcrumb-item"><a href="#">Home</a></li>
-      <li class="breadcrumb-item"><a href="#">Library</a></li>
-      <li class="breadcrumb-item active" aria-current="page">Data</li>
+      <li class="breadcrumb-item"><a href="#">Главная</a></li>
+      <li class="breadcrumb-item"><a href="#">Библиотека</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Данные</li>
     </ol>
   </nav>`} />
 
-## Dividers
+## Разделители
 
-Dividers are automatically added in CSS through [`::before`](https://developer.mozilla.org/en-US/docs/Web/CSS/::before) and [`content`](https://developer.mozilla.org/en-US/docs/Web/CSS/content). They can be changed by modifying a local CSS custom property `--bs-breadcrumb-divider`, or through the `$breadcrumb-divider` Sass variable — and `$breadcrumb-divider-flipped` for its RTL counterpart, if needed. We default to our Sass variable, which is set as a fallback to the custom property. This way, you get a global divider that you can override without recompiling CSS at any time.
+Разделители автоматически добавляются в CSS через [`::before`](https://developer.mozilla.org/en-US/docs/Web/CSS/::before) и [`content`](https://developer.mozilla.org/en-US/docs/Web/CSS/content). Они могут быть изменены путем изменения локальной CSS пользовательской переменной `--bs-breadcrumb-divider`, или через переменную Sass `$breadcrumb-divider` — и `$breadcrumb-divider-flipped` для её RTL аналога, если необходимо. Мы по умолчанию используем нашу переменную Sass, которая установлена как резервная для пользовательской переменной. Таким образом, вы получаете глобальный разделитель, который вы можете переопределить без перекомпиляции CSS в любое время.
 
 <Example code={`<nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
     <ol class="breadcrumb">
-      <li class="breadcrumb-item"><a href="#">Home</a></li>
-      <li class="breadcrumb-item active" aria-current="page">Library</li>
+      <li class="breadcrumb-item"><a href="#">Главная</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Библиотека</li>
     </ol>
   </nav>`} />
 
-When modifying via Sass, the [quote](https://sass-lang.com/documentation/modules/string/#quote) function is required to generate the quotes around a string. For example, using `>` as the divider, you can use this:
+При изменении через Sass функция [quote](https://sass-lang.com/documentation/modules/string/#quote) требуется для генерации кавычек вокруг строки. Например, используя `>` как разделитель, вы можете использовать это:
 
 ```scss
 $breadcrumb-divider: quote(">");
 ```
 
-It’s also possible to use an **embedded SVG icon**. Apply it via our CSS custom property, or use the Sass variable.
+Также возможно использовать **встроенную SVG иконку**. Примените её через нашу CSS пользовательскую переменную, или используйте переменную Sass.
 
 <Callout>
-**Inlined SVG requires properly escaped characters.** Some reserved characters, such as `<`, `>` and `#`, must be URL-encoded or escaped. We do this with the `$breadcrumb-divider` variable using our [`escape-svg()` Sass function]([[docsref:/customize/sass#escape-svg]]). When customizing the CSS variable, you must handle this yourself. Read [Kevin Weber’s explanations on CodePen](https://codepen.io/kevinweber/pen/dXWoRw ) for more info.
+**Встроенный SVG требует правильно экранированных символов.** Некоторые зарезервированные символы, такие как `<`, `>` и `#`, должны быть URL-кодированы или экранированы. Мы делаем это с переменной `$breadcrumb-divider`, используя нашу [функцию Sass `escape-svg()`]([[docsref:/customize/sass#escape-svg]]). При настройке CSS переменной вы должны обрабатывать это самостоятельно. Прочитайте [объяснения Кевина Вебера на CodePen](https://codepen.io/kevinweber/pen/dXWoRw ) для получения дополнительной информации.
 </Callout>
 
 <Example code={`<nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E&#34;);" aria-label="breadcrumb">
     <ol class="breadcrumb">
-      <li class="breadcrumb-item"><a href="#">Home</a></li>
-      <li class="breadcrumb-item active" aria-current="page">Library</li>
+      <li class="breadcrumb-item"><a href="#">Главная</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Библиотека</li>
     </ol>
   </nav>`} />
 
@@ -63,12 +63,12 @@ It’s also possible to use an **embedded SVG icon**. Apply it via our CSS custo
 $breadcrumb-divider: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><path d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='#{$breadcrumb-divider-color}'/></svg>");
 ```
 
-You can also remove the divider setting `--bs-breadcrumb-divider: '';` (empty strings in CSS custom properties counts as a value), or setting the Sass variable to `$breadcrumb-divider: none;`.
+Вы также можете удалить разделитель, установив `--bs-breadcrumb-divider: '';` (пустые строки в CSS пользовательских переменных считаются значением), или установив переменную Sass в `$breadcrumb-divider: none;`.
 
 <Example code={`<nav style="--bs-breadcrumb-divider: '';" aria-label="breadcrumb">
     <ol class="breadcrumb">
-      <li class="breadcrumb-item"><a href="#">Home</a></li>
-      <li class="breadcrumb-item active" aria-current="page">Library</li>
+      <li class="breadcrumb-item"><a href="#">Главная</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Библиотека</li>
     </ol>
   </nav>`} />
 
@@ -77,22 +77,22 @@ You can also remove the divider setting `--bs-breadcrumb-divider: '';` (empty st
 $breadcrumb-divider: none;
 ```
 
-## Accessibility
+## Доступность
 
-Since breadcrumbs provide a navigation, it’s a good idea to add a meaningful label such as `aria-label="breadcrumb"` to describe the type of navigation provided in the `<nav>` element, as well as applying an `aria-current="page"` to the last item of the set to indicate that it represents the current page.
+Поскольку хлебные крошки предоставляют навигацию, хорошей идеей является добавление осмысленной метки, такой как `aria-label="breadcrumb"`, для описания типа навигации, предоставляемой в элементе `<nav>`, а также применение `aria-current="page"` к последнему элементу набора, чтобы указать, что он представляет текущую страницу.
 
-For more information, see the [ARIA Authoring Practices Guide breadcrumb pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/).
+Для получения дополнительной информации см. [Руководство по созданию ARIA, паттерн хлебных крошек](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/).
 
 ## CSS
 
-### Variables
+### Переменные
 
 <AddedIn version="5.2.0" />
 
-As part of Bootstrap’s evolving CSS variables approach, breadcrumbs now use local CSS variables on `.breadcrumb` for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.
+Как часть развивающегося подхода Bootstrap к CSS переменным, хлебные крошки теперь используют локальные CSS переменные на `.breadcrumb` для улучшенной настройки в реальном времени. Значения для CSS переменных устанавливаются через Sass, поэтому настройка Sass также поддерживается.
 
 <ScssDocs name="breadcrumb-css-vars" file="scss/_breadcrumb.scss" />
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="breadcrumb-variables" file="scss/_variables.scss" />

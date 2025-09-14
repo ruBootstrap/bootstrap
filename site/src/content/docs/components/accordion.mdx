@@ -1,206 +1,206 @@
 ---
-title: Accordion
-description: Build vertically collapsing accordions in combination with our Collapse JavaScript plugin.
+title: Аккордеон
+description: Создавайте вертикально сворачиваемые аккордеоны в сочетании с нашим JavaScript плагином Collapse.
 aliases:
  - "/components/"
  - "/docs/[[config:docs_version]]/components/"
 toc: true
 ---
 
-## How it works
+## Как это работает
 
-The accordion uses [collapse]([[docsref:/components/collapse]]) internally to make it collapsible.
+Аккордеон использует [collapse]([[docsref:/components/collapse]]) внутренне, чтобы сделать его сворачиваемым.
 
 <Callout name="info-prefersreducedmotion" />
 
-## Example
+## Пример
 
-Click the accordions below to expand/collapse the accordion content.
+Нажмите на аккордеоны ниже, чтобы развернуть/свернуть содержимое аккордеона.
 
-To render an accordion that’s expanded by default:
-- add the `.show` class on the `.accordion-collapse` element.
-- drop the `.collapsed` class from the `.accordion-button` element and set its `aria-expanded` attribute to `true`.
+Чтобы отобразить аккордеон, который развернут по умолчанию:
+- добавьте класс `.show` на элемент `.accordion-collapse`.
+- удалите класс `.collapsed` из элемента `.accordion-button` и установите его атрибут `aria-expanded` в `true`.
 
 <Example code={`<div class="accordion" id="accordionExample">
     <div class="accordion-item">
       <h2 class="accordion-header">
         <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-          Accordion Item #1
+          Элемент аккордеона #1
         </button>
       </h2>
       <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
         <div class="accordion-body">
-          <strong>This is the first item’s accordion body.</strong> It is shown by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+          <strong>Это тело первого элемента аккордеона.</strong> Оно отображается по умолчанию, пока плагин collapse не добавит соответствующие классы, которые мы используем для стилизации каждого элемента. Эти классы контролируют общий внешний вид, а также показ и скрытие через CSS переходы. Вы можете изменить любое из этого с помощью пользовательского CSS или переопределения наших переменных по умолчанию. Также стоит отметить, что практически любой HTML может быть внутри <code>.accordion-body</code>, хотя переход ограничивает переполнение.
         </div>
       </div>
     </div>
     <div class="accordion-item">
       <h2 class="accordion-header">
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-          Accordion Item #2
+          Элемент аккордеона #2
         </button>
       </h2>
       <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
         <div class="accordion-body">
-          <strong>This is the second item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+          <strong>Это тело второго элемента аккордеона.</strong> Оно скрыто по умолчанию, пока плагин collapse не добавит соответствующие классы, которые мы используем для стилизации каждого элемента. Эти классы контролируют общий внешний вид, а также показ и скрытие через CSS переходы. Вы можете изменить любое из этого с помощью пользовательского CSS или переопределения наших переменных по умолчанию. Также стоит отметить, что практически любой HTML может быть внутри <code>.accordion-body</code>, хотя переход ограничивает переполнение.
         </div>
       </div>
     </div>
     <div class="accordion-item">
       <h2 class="accordion-header">
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-          Accordion Item #3
+          Элемент аккордеона #3
         </button>
       </h2>
       <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
         <div class="accordion-body">
-          <strong>This is the third item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+          <strong>Это тело третьего элемента аккордеона.</strong> Оно скрыто по умолчанию, пока плагин collapse не добавит соответствующие классы, которые мы используем для стилизации каждого элемента. Эти классы контролируют общий внешний вид, а также показ и скрытие через CSS переходы. Вы можете изменить любое из этого с помощью пользовательского CSS или переопределения наших переменных по умолчанию. Также стоит отметить, что практически любой HTML может быть внутри <code>.accordion-body</code>, хотя переход ограничивает переполнение.
         </div>
       </div>
     </div>
   </div>`} />
 
-### Flush
+### Без границ
 
-Add `.accordion-flush` to remove some borders and rounded corners to render accordions edge-to-edge with their parent container.
+Добавьте `.accordion-flush`, чтобы удалить некоторые границы и скругленные углы для отображения аккордеонов от края до края с их родительским контейнером.
 
 <Example class="bg-body-secondary" code={`<div class="accordion accordion-flush" id="accordionFlushExample">
     <div class="accordion-item">
       <h2 class="accordion-header">
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
-          Accordion Item #1
+          Элемент аккордеона #1
         </button>
       </h2>
       <div id="flush-collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
-        <div class="accordion-body">Placeholder content for this accordion, which is intended to demonstrate the <code>.accordion-flush</code> class. This is the first item’s accordion body.</div>
+        <div class="accordion-body">Заполнитель содержимого для этого аккордеона, который предназначен для демонстрации класса <code>.accordion-flush</code>. Это тело первого элемента аккордеона.</div>
       </div>
     </div>
     <div class="accordion-item">
       <h2 class="accordion-header">
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
-          Accordion Item #2
+          Элемент аккордеона #2
         </button>
       </h2>
       <div id="flush-collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
-        <div class="accordion-body">Placeholder content for this accordion, which is intended to demonstrate the <code>.accordion-flush</code> class. This is the second item’s accordion body. Let’s imagine this being filled with some actual content.</div>
+        <div class="accordion-body">Заполнитель содержимого для этого аккордеона, который предназначен для демонстрации класса <code>.accordion-flush</code>. Это тело второго элемента аккордеона. Давайте представим, что это заполнено каким-то реальным содержимым.</div>
       </div>
     </div>
     <div class="accordion-item">
       <h2 class="accordion-header">
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
-          Accordion Item #3
+          Элемент аккордеона #3
         </button>
       </h2>
       <div id="flush-collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
-        <div class="accordion-body">Placeholder content for this accordion, which is intended to demonstrate the <code>.accordion-flush</code> class. This is the third item’s accordion body. Nothing more exciting happening here in terms of content, but just filling up the space to make it look, at least at first glance, a bit more representative of how this would look in a real-world application.</div>
+        <div class="accordion-body">Заполнитель содержимого для этого аккордеона, который предназначен для демонстрации класса <code>.accordion-flush</code>. Это тело третьего элемента аккордеона. Ничего более захватывающего не происходит здесь с точки зрения содержимого, но просто заполнение пространства, чтобы сделать его похожим, по крайней мере на первый взгляд, немного более репрезентативным того, как это будет выглядеть в реальном приложении.</div>
       </div>
     </div>
   </div>`} />
 
-### Always open
+### Всегда открытый
 
-Omit the `data-bs-parent` attribute on each `.accordion-collapse` to make accordion items stay open when another item is opened.
+Пропустите атрибут `data-bs-parent` на каждом `.accordion-collapse`, чтобы элементы аккордеона оставались открытыми, когда открывается другой элемент.
 
 <Example code={`<div class="accordion" id="accordionPanelsStayOpenExample">
     <div class="accordion-item">
       <h2 class="accordion-header">
         <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
-          Accordion Item #1
+          Элемент аккордеона #1
         </button>
       </h2>
       <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show">
         <div class="accordion-body">
-          <strong>This is the first item’s accordion body.</strong> It is shown by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+          <strong>Это тело первого элемента аккордеона.</strong> Оно отображается по умолчанию, пока плагин collapse не добавит соответствующие классы, которые мы используем для стилизации каждого элемента. Эти классы контролируют общий внешний вид, а также показ и скрытие через CSS переходы. Вы можете изменить любое из этого с помощью пользовательского CSS или переопределения наших переменных по умолчанию. Также стоит отметить, что практически любой HTML может быть внутри <code>.accordion-body</code>, хотя переход ограничивает переполнение.
         </div>
       </div>
     </div>
     <div class="accordion-item">
       <h2 class="accordion-header">
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="false" aria-controls="panelsStayOpen-collapseTwo">
-          Accordion Item #2
+          Элемент аккордеона #2
         </button>
       </h2>
       <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse">
         <div class="accordion-body">
-          <strong>This is the second item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+          <strong>Это тело второго элемента аккордеона.</strong> Оно скрыто по умолчанию, пока плагин collapse не добавит соответствующие классы, которые мы используем для стилизации каждого элемента. Эти классы контролируют общий внешний вид, а также показ и скрытие через CSS переходы. Вы можете изменить любое из этого с помощью пользовательского CSS или переопределения наших переменных по умолчанию. Также стоит отметить, что практически любой HTML может быть внутри <code>.accordion-body</code>, хотя переход ограничивает переполнение.
         </div>
       </div>
     </div>
     <div class="accordion-item">
       <h2 class="accordion-header">
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
-          Accordion Item #3
+          Элемент аккордеона #3
         </button>
       </h2>
       <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse">
         <div class="accordion-body">
-          <strong>This is the third item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+          <strong>Это тело третьего элемента аккордеона.</strong> Оно скрыто по умолчанию, пока плагин collapse не добавит соответствующие классы, которые мы используем для стилизации каждого элемента. Эти классы контролируют общий внешний вид, а также показ и скрытие через CSS переходы. Вы можете изменить любое из этого с помощью пользовательского CSS или переопределения наших переменных по умолчанию. Также стоит отметить, что практически любой HTML может быть внутри <code>.accordion-body</code>, хотя переход ограничивает переполнение.
         </div>
       </div>
     </div>
   </div>`} />
 
-## Accessibility
+## Доступность
 
-Please read the [collapse accessibility section]([[docsref:/components/collapse#accessibility]]) for more information.
+Пожалуйста, прочитайте [раздел о доступности collapse]([[docsref:/components/collapse#accessibility]]) для получения дополнительной информации.
 
 ## CSS
 
-### Variables
+### Переменные
 
 <AddedIn version="5.2.0" />
 
-As part of Bootstrap’s evolving CSS variables approach, accordions now use local CSS variables on `.accordion` for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.
+Как часть развивающегося подхода Bootstrap к CSS переменным, аккордеоны теперь используют локальные CSS переменные на `.accordion` для улучшенной настройки в реальном времени. Значения для CSS переменных устанавливаются через Sass, поэтому настройка Sass также поддерживается.
 
 <ScssDocs name="accordion-css-vars" file="scss/_accordion.scss" />
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="accordion-variables" file="scss/_variables.scss" />
 
-## Usage
+## Использование
 
-The collapse plugin utilizes a few classes to handle the heavy lifting:
+Плагин collapse использует несколько классов для обработки тяжелой работы:
 
-- `.collapse` hides the content
-- `.collapse.show` shows the content
-- `.collapsing` is added when the transition starts, and removed when it finishes
+- `.collapse` скрывает содержимое
+- `.collapse.show` показывает содержимое
+- `.collapsing` добавляется, когда начинается переход, и удаляется, когда он заканчивается
 
-These classes can be found in `_transitions.scss`.
+Эти классы можно найти в `_transitions.scss`.
 
-### Via data attributes
+### Через атрибуты данных
 
-Just add `data-bs-toggle="collapse"` and a `data-bs-target` to the element to automatically assign control of one or more collapsible elements. The `data-bs-target` attribute accepts a CSS selector to apply the collapse to. Be sure to add the class `collapse` to the collapsible element. If you’d like it to default open, add the additional class `show`.
+Просто добавьте `data-bs-toggle="collapse"` и `data-bs-target` к элементу, чтобы автоматически назначить контроль над одним или несколькими сворачиваемыми элементами. Атрибут `data-bs-target` принимает CSS селектор для применения collapse. Обязательно добавьте класс `collapse` к сворачиваемому элементу. Если вы хотите, чтобы он был открыт по умолчанию, добавьте дополнительный класс `show`.
 
-To add accordion group management to a collapsible area, add the data attribute `data-bs-parent="#selector"`.
+Чтобы добавить управление группой аккордеона к сворачиваемой области, добавьте атрибут данных `data-bs-parent="#selector"`.
 
-### Via JavaScript
+### Через JavaScript
 
-Enable manually with:
+Включите вручную с помощью:
 
 ```js
 const accordionCollapseElementList = document.querySelectorAll('#myAccordion .collapse')
 const accordionCollapseList = [...accordionCollapseElementList].map(accordionCollapseEl => new bootstrap.Collapse(accordionCollapseEl))
 ```
 
-### Options
+### Опции
 
 <JsDataAttributes />
 
 <BsTable>
-| Name | Type | Default | Description |
+| Имя | Тип | По умолчанию | Описание |
 | --- | --- | --- | --- |
-`parent` | selector, DOM element | `null` | If parent is provided, then all collapsible elements under the specified parent will be closed when this collapsible item is shown. (similar to traditional accordion behavior - this is dependent on the `card` class). The attribute has to be set on the target collapsible area. |
-`toggle` | boolean | `true` | Toggles the collapsible element on invocation. |
+`parent` | selector, DOM element | `null` | Если родитель предоставлен, то все сворачиваемые элементы под указанным родителем будут закрыты, когда этот сворачиваемый элемент показан. (аналогично традиционному поведению аккордеона - это зависит от класса `card`). Атрибут должен быть установлен на целевой сворачиваемой области. |
+`toggle` | boolean | `true` | Переключает сворачиваемый элемент при вызове. |
 </BsTable>
 
-### Methods
+### Методы
 
 <Callout name="danger-async-methods" type="danger" />
 
-Activates your content as a collapsible element. Accepts an optional options `object`.
+Активирует ваше содержимое как сворачиваемый элемент. Принимает необязательный объект опций.
 
-You can create a collapse instance with the constructor, for example:
+Вы можете создать экземпляр collapse с конструктором, например:
 
 ```js
 const bsCollapse = new bootstrap.Collapse('#myCollapse', {
@@ -209,32 +209,32 @@ const bsCollapse = new bootstrap.Collapse('#myCollapse', {
 ```
 
 <BsTable>
-| Method | Description |
+| Метод | Описание |
 | --- | --- |
-| `dispose` | Destroys an element’s collapse. (Removes stored data on the DOM element) |
-| `getInstance` | Static method which allows you to get the collapse instance associated to a DOM element, you can use it like this: `bootstrap.Collapse.getInstance(element)`. |
-| `getOrCreateInstance` | Static method which returns a collapse instance associated to a DOM element or create a new one in case it wasn’t initialized. You can use it like this: `bootstrap.Collapse.getOrCreateInstance(element)`. |
-| `hide` | Hides a collapsible element. **Returns to the caller before the collapsible element has actually been hidden** (e.g., before the `hidden.bs.collapse` event occurs). |
-| `show` | Shows a collapsible element. **Returns to the caller before the collapsible element has actually been shown** (e.g., before the `shown.bs.collapse` event occurs). |
-| `toggle` | Toggles a collapsible element to shown or hidden. **Returns to the caller before the collapsible element has actually been shown or hidden** (i.e. before the `shown.bs.collapse` or `hidden.bs.collapse` event occurs). |
+| `dispose` | Уничтожает collapse элемента. (Удаляет сохраненные данные на DOM элементе) |
+| `getInstance` | Статический метод, который позволяет получить экземпляр collapse, связанный с DOM элементом, вы можете использовать его так: `bootstrap.Collapse.getInstance(element)`. |
+| `getOrCreateInstance` | Статический метод, который возвращает экземпляр collapse, связанный с DOM элементом, или создает новый в случае, если он не был инициализирован. Вы можете использовать его так: `bootstrap.Collapse.getOrCreateInstance(element)`. |
+| `hide` | Скрывает сворачиваемый элемент. **Возвращается к вызывающему до того, как сворачиваемый элемент фактически был скрыт** (например, до того, как произошло событие `hidden.bs.collapse`). |
+| `show` | Показывает сворачиваемый элемент. **Возвращается к вызывающему до того, как сворачиваемый элемент фактически был показан** (например, до того, как произошло событие `shown.bs.collapse`). |
+| `toggle` | Переключает сворачиваемый элемент на показанный или скрытый. **Возвращается к вызывающему до того, как сворачиваемый элемент фактически был показан или скрыт** (т.е. до того, как произошло событие `shown.bs.collapse` или `hidden.bs.collapse`). |
 </BsTable>
 
-### Events
+### События
 
-Bootstrap’s collapse class exposes a few events for hooking into collapse functionality.
+Класс collapse Bootstrap предоставляет несколько событий для подключения к функциональности collapse.
 
 <BsTable>
-| Event type | Description |
+| Тип события | Описание |
 | --- | --- |
-| `hide.bs.collapse` | This event is fired immediately when the `hide` method has been called. |
-| `hidden.bs.collapse` | This event is fired when a collapse element has been hidden from the user (will wait for CSS transitions to complete). |
-| `show.bs.collapse` | This event fires immediately when the `show` instance method is called. |
-| `shown.bs.collapse` | This event is fired when a collapse element has been made visible to the user (will wait for CSS transitions to complete). |
+| `hide.bs.collapse` | Это событие срабатывает немедленно, когда был вызван метод `hide`. |
+| `hidden.bs.collapse` | Это событие срабатывает, когда сворачиваемый элемент был скрыт от пользователя (будет ждать завершения CSS переходов). |
+| `show.bs.collapse` | Это событие срабатывает немедленно, когда вызывается метод экземпляра `show`. |
+| `shown.bs.collapse` | Это событие срабатывает, когда сворачиваемый элемент был сделан видимым для пользователя (будет ждать завершения CSS переходов). |
 </BsTable>
 
 ```js
 const myCollapsible = document.getElementById('myCollapsible')
 myCollapsible.addEventListener('hidden.bs.collapse', event => {
-  // do something...
+  // сделать что-то...
 })
 ```

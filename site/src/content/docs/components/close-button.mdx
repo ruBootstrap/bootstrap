@@ -1,30 +1,30 @@
 ---
-title: Close button
-description: A generic close button for dismissing content like modals and alerts.
+title: Кнопка закрытия
+description: Универсальная кнопка закрытия для скрытия такого содержимого, как модальные окна и оповещения.
 toc: true
 ---
 
-## Example
+## Пример
 
-Provide an option to dismiss or close a component with `.btn-close`. Default styling is limited, but highly customizable. Modify the Sass variables to replace the default `background-image`. **Be sure to include text for screen readers**, as we’ve done with `aria-label`.
+Предоставьте опцию для закрытия содержимого с помощью универсальной кнопки закрытия. По умолчанию кнопка закрытия выровнена по правому краю и не имеет видимого текста, но сохраняет доступность для пользователей программ чтения с экрана.
 
-<Example code={`<button type="button" class="btn-close" aria-label="Close"></button>`} />
+<Example code={`<button type="button" class="btn-close" aria-label="Закрыть"></button>`} />
 
-## Disabled state
+## Отключенное состояние
 
-Disabled close buttons change their `opacity`. We’ve also applied `pointer-events: none` and `user-select: none` to preventing hover and active states from triggering.
+Отключённые кнопки закрытия изменяют свою `opacity`. Мы также применили `pointer-events: none` и `user-select: none`, чтобы предотвратить срабатывание состояний наведения и нажатия.
 
-<Example code={`<button type="button" class="btn-close" disabled aria-label="Close"></button>`} />
+<Example code={`<button type="button" class="btn-close" disabled aria-label="Закрыть"></button>`} />
 
-## Dark variant
+## Темная версия
 
 <DeprecatedIn version="5.3.0" />
 
 <Callout type="warning">
-**Heads up!** As of v5.3.0, the `.btn-close-white` class is deprecated. Instead, use `data-bs-theme="dark"` to change the color mode of the close button.
+**Обратите внимание!** Начиная с версии v5.3.0, класс `.btn-close-white` устарел. Вместо этого используйте `data-bs-theme="dark"`, чтобы изменить цветовую схему кнопки закрытия.
 </Callout>
 
-Add `data-bs-theme="dark"` to the `.btn-close`, or to its parent element, to invert the close button. This uses the `filter` property to invert the `background-image` without overriding its value.
+Добавьте `data-bs-theme="dark"` к `.btn-close` или к его родительскому элементу, чтобы инвертировать кнопку закрытия. Это использует свойство `filter` для инвертирования `background-image` без перезаписи его значения.
 
 <Example class="bg-dark" code={`<div data-bs-theme="dark">
     <button type="button" class="btn-close" aria-label="Close"></button>
@@ -33,14 +33,14 @@ Add `data-bs-theme="dark"` to the `.btn-close`, or to its parent element, to inv
 
 ## CSS
 
-### Variables
+### Переменные
 
 <AddedIn version="5.3.0" />
 
-As part of Bootstrap’s evolving CSS variables approach, close button now uses local CSS variables on `.btn-close` for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.
+Как часть развивающегося подхода Bootstrap к CSS переменным, кнопка закрытия теперь использует локальные CSS переменные на `.btn-close` для улучшенной настройки в реальном времени. Значения для CSS переменных устанавливаются через Sass, поэтому настройка Sass также поддерживается.
 
 <ScssDocs name="close-css-vars" file="scss/_close.scss" />
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="close-variables" file="scss/_variables.scss" />

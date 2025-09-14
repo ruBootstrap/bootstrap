@@ -1,26 +1,26 @@
 ---
-title: Scrollspy
-description: Automatically update Bootstrap navigation or list group components based on scroll position to indicate which link is currently active in the viewport.
+title: Отслеживание прокрутки (Scrollspy)
+description: Автоматически обновляйте компоненты навигации Bootstrap или группы списков на основе позиции прокрутки, чтобы указать, какая ссылка в данный момент активна в области просмотра.
 toc: true
 ---
 
-## How it works
+## Как это работает
 
-Scrollspy toggles the `.active` class on anchor (`<a>`) elements when the element with the `id` referenced by the anchor’s `href` is scrolled into view. Scrollspy is best used in conjunction with a Bootstrap [nav component]([[docsref:/components/navs-tabs]]) or [list group]([[docsref:/components/list-group]]), but it will also work with any anchor elements in the current page. Here’s how it works.
+Scrollspy переключает класс `.active` на элементах якорей (`<a>`) когда элемент с `id`, на который ссылается `href` якоря, прокручивается в поле зрения. Scrollspy лучше всего использовать в сочетании с Bootstrap [компонентом nav]([[docsref:/components/navs-tabs]]) или [группой списков]([[docsref:/components/list-group]]), но он также будет работать с любыми элементами якорей на текущей странице. Вот как это работает.
 
-- To start, scrollspy requires two things: a navigation, list group, or a simple set of links, plus a scrollable container. The scrollable container can be the `<body>` or a custom element with a set `height` and `overflow-y: scroll`.
+- Для начала scrollspy требует две вещи: навигацию, группу списков или простой набор ссылок, плюс прокручиваемый контейнер. Прокручиваемым контейнером может быть `<body>` или пользовательский элемент с установленным `height` и `overflow-y: scroll`.
 
-- On the scrollable container, add `data-bs-spy="scroll"` and `data-bs-target="#navId"` where `navId` is the unique `id` of the associated navigation. If there is no focusable element inside the element, be sure to also include a `tabindex="0"` to ensure keyboard access.
+- На прокручиваемый контейнер добавьте `data-bs-spy="scroll"` и `data-bs-target="#navId"`, где `navId` — это уникальный `id` связанной навигации. Если внутри элемента нет фокусируемого элемента, обязательно также включите `tabindex="0"` для обеспечения доступа с клавиатуры.
 
-- As you scroll the “spied” container, an `.active` class is added and removed from anchor links within the associated navigation. Links must have resolvable `id` targets, otherwise they’re ignored. For example, a `<a href="#home">home</a>` must correspond to something in the DOM like `<div id="home"></div>`
+- По мере прокрутки "отслеживаемого" контейнера класс `.active` добавляется и удаляется из ссылок якорей в связанной навигации. Ссылки должны иметь разрешимые цели `id`, иначе они игнорируются. Например, `<a href="#home">home</a>` должен соответствовать чему-то в DOM, например `<div id="home"></div>`
 
-- Target elements that are not visible will be ignored. See the [Non-visible elements](#non-visible-elements) section below.
+- Целевые элементы, которые не видны, будут проигнорированы. См. раздел [Невидимые элементы](#non-visible-elements) ниже.
 
-## Examples
+## Примеры
 
-### Navbar
+### Навигационная панель
 
-Scroll the area below the navbar and watch the active class change. Open the dropdown menu and watch the dropdown items be highlighted as well.
+Прокрутите область ниже навигационной панели и наблюдайте, как изменяется активный класс. Откройте выпадающее меню и наблюдайте, как элементы выпадающего списка также подсвечиваются.
 
 <Example showMarkup={false} code={`<nav id="navbar-example2" class="navbar bg-body-tertiary px-3 mb-3 rounded-2">
     <a class="navbar-brand" href="#">Navbar</a>
@@ -90,9 +90,9 @@ Scroll the area below the navbar and watch the active class change. Open the dro
 </div>
 ```
 
-### Nested nav
+### Вложенная навигация
 
-Scrollspy also works with nested `.nav`s. If a nested `.nav` is `.active`, its parents will also be `.active`. Scroll the area next to the navbar and watch the active class change.
+Scrollspy также работает с вложенными `.nav`. Если вложенный `.nav` является `.active`, его родители также будут `.active`. Прокрутите область рядом с навигационной панелью и наблюдайте, как изменяется активный класс.
 
 <Example showMarkup={false} code={`
 <div class="row">
@@ -210,9 +210,9 @@ Scrollspy also works with nested `.nav`s. If a nested `.nav` is `.active`, its p
 </div>
 ```
 
-### List group
+### Группа списков
 
-Scrollspy also works with `.list-group`s. Scroll the area next to the list group and watch the active class change.
+Scrollspy также работает с `.list-group`. Прокрутите область рядом с группой списков и наблюдайте, как изменяется активный класс.
 
 <Example showMarkup={false} code={`
 <div class="row">
@@ -264,9 +264,9 @@ Scrollspy also works with `.list-group`s. Scroll the area next to the list group
 </div>
 ```
 
-### Simple anchors
+### Простые якоря
 
-Scrollspy is not limited to nav components and list groups, so it will work on any `<a>` anchor elements in the current document. Scroll the area and watch the `.active` class change.
+Scrollspy не ограничивается компонентами nav и группами списков, поэтому он будет работать с любыми элементами якорей `<a>` в текущем документе. Прокрутите область и наблюдайте, как изменяется класс `.active`.
 
 <Example showMarkup={false} code={`
 <div class="row">
@@ -324,9 +324,9 @@ Scrollspy is not limited to nav components and list groups, so it will work on a
 </div>
 ```
 
-## Non-visible elements
+## Невидимые элементы
 
-Target elements that aren’t visible will be ignored and their corresponding nav items won’t receive an `.active` class. Scrollspy instances initialized in a non-visible wrapper will ignore all target elements. Use the `refresh` method to check for observable elements once the wrapper becomes visible.
+Целевые элементы, которые не видны, будут проигнорированы, и соответствующие им элементы навигации не получат класс `.active`. Экземпляры Scrollspy, инициализированные в невидимой обертке, будут игнорировать все целевые элементы. Используйте метод `refresh` для проверки наблюдаемых элементов, как только обертка станет видимой.
 
 ```js
 document.querySelectorAll('#nav-tab>[data-bs-toggle="tab"]').forEach(el => {
@@ -338,11 +338,11 @@ document.querySelectorAll('#nav-tab>[data-bs-toggle="tab"]').forEach(el => {
 })
 ```
 
-## Usage
+## Использование
 
-### Via data attributes
+### Через атрибуты data
 
-To easily add scrollspy behavior to your topbar navigation, add `data-bs-spy="scroll"` to the element you want to spy on (most typically this would be the `<body>`). Then add the `data-bs-target` attribute with the `id` or class name of the parent element of any Bootstrap `.nav` component.
+Чтобы легко добавить поведение scrollspy к вашей верхней навигации, добавьте `data-bs-spy="scroll"` к элементу, за которым вы хотите следить (чаще всего это будет `<body>`). Затем добавьте атрибут `data-bs-target` с `id` или именем класса родительского элемента любого компонента Bootstrap `.nav`.
 
 ```html
 <body data-bs-spy="scroll" data-bs-target="#navbar-example">
@@ -356,7 +356,7 @@ To easily add scrollspy behavior to your topbar navigation, add `data-bs-spy="sc
 </body>
 ```
 
-### Via JavaScript
+### Через JavaScript
 
 ```js
 const scrollSpy = new bootstrap.ScrollSpy(document.body, {
@@ -364,39 +364,39 @@ const scrollSpy = new bootstrap.ScrollSpy(document.body, {
 })
 ```
 
-### Options
+### Опции
 
 <JsDataAttributes />
 
 <BsTable>
-| Name | Type | Default | Description |
+| Название | Тип | По умолчанию | Описание |
 | --- | --- | --- | --- |
-| `rootMargin` | string | `0px 0px -25%` | Intersection Observer [rootMargin](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/rootMargin) valid units, when calculating scroll position. |
-| `smoothScroll` | boolean | `false` | Enables smooth scrolling when a user clicks on a link that refers to ScrollSpy observables. |
-| `target` | string, DOM element | `null` | Specifies element to apply Scrollspy plugin. |
-| `threshold` | array | `[0.1, 0.5, 1]` | `IntersectionObserver` [threshold](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/IntersectionObserver#threshold) valid input, when calculating scroll position. |
+| `rootMargin` | string | `0px 0px -25%` | Intersection Observer [rootMargin](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/rootMargin) допустимые единицы при вычислении позиции прокрутки. |
+| `smoothScroll` | boolean | `false` | Включает плавную прокрутку, когда пользователь нажимает на ссылку, которая ссылается на наблюдаемые элементы ScrollSpy. |
+| `target` | string, DOM element | `null` | Указывает элемент для применения плагина Scrollspy. |
+| `threshold` | array | `[0.1, 0.5, 1]` | `IntersectionObserver` [threshold](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/IntersectionObserver#threshold) допустимый ввод при вычислении позиции прокрутки. |
 
 </BsTable>
 
 <Callout type="warning">
-**Deprecated Options**
+**Устаревшие опции**
 
-Up until v5.1.3 we were using `offset` & `method` options, which are now deprecated and replaced by `rootMargin`.
-To keep backwards compatibility, we will continue to parse a given `offset` to `rootMargin`, but this feature will be removed in **v6**.
+До v5.1.3 мы использовали опции `offset` и `method`, которые теперь устарели и заменены на `rootMargin`.
+Для поддержания обратной совместимости мы продолжим парсить данный `offset` в `rootMargin`, но эта функция будет удалена в **v6**.
 </Callout>
 
-### Methods
+### Методы
 
 <BsTable>
-| Method | Description |
+| Метод | Описание |
 | --- | --- |
-| `dispose` | Destroys an element’s scrollspy. (Removes stored data on the DOM element) |
-| `getInstance` | *Static* method to get the scrollspy instance associated with a DOM element. |
-| `getOrCreateInstance` | *Static* method to get the scrollspy instance associated with a DOM element, or to create a new one in case it wasn’t initialized. |
-| `refresh` | When adding or removing elements in the DOM, you’ll need to call the refresh method. |
+| `dispose` | Уничтожает scrollspy элемента. (Удаляет сохраненные данные на DOM элементе) |
+| `getInstance` | *Статический* метод для получения экземпляра scrollspy, связанного с DOM элементом. |
+| `getOrCreateInstance` | *Статический* метод для получения экземпляра scrollspy, связанного с DOM элементом, или создания нового в случае, если он не был инициализирован. |
+| `refresh` | При добавлении или удалении элементов в DOM вам нужно будет вызвать метод refresh. |
 </BsTable>
 
-Here’s an example using the refresh method:
+Вот пример использования метода refresh:
 
 ```js
 const dataSpyList = document.querySelectorAll('[data-bs-spy="scroll"]')
@@ -405,12 +405,12 @@ dataSpyList.forEach(dataSpyEl => {
 })
 ```
 
-### Events
+### События
 
 <BsTable>
-| Event | Description |
+| Событие | Описание |
 | --- | --- |
-| `activate.bs.scrollspy` | This event fires on the scroll element whenever an anchor is activated by the scrollspy. |
+| `activate.bs.scrollspy` | Это событие запускается на элементе прокрутки всякий раз, когда якорь активируется scrollspy. |
 </BsTable>
 
 ```js

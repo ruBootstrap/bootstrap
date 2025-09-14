@@ -1,27 +1,27 @@
 ---
-title: Toasts
-description: Push notifications to your visitors with a toast, a lightweight and easily customizable alert message.
+title: Тосты
+description: Отправляйте уведомления вашим посетителям с помощью тоста — легкого и легко настраиваемого сообщения-предупреждения.
 toc: true
 ---
 
-Toasts are lightweight notifications designed to mimic the push notifications that have been popularized by mobile and desktop operating systems. They’re built with flexbox, so they’re easy to align and position.
+Тосты — это легкие уведомления, разработанные для имитации push-уведомлений, которые стали популярными в мобильных и настольных операционных системах. Они построены с помощью flexbox, поэтому их легко выравнивать и позиционировать.
 
-## Overview
+## Обзор
 
-Things to know when using the toast plugin:
+Что нужно знать при использовании плагина тостов:
 
-- Toasts are opt-in for performance reasons, so **you must initialize them yourself**.
-- Toasts will automatically hide if you do not specify `autohide: false`.
+- Тосты являются опциональными по соображениям производительности, поэтому **вы должны инициализировать их самостоятельно**.
+- Тосты будут автоматически скрываться, если вы не укажете `autohide: false`.
 
 <Callout name="info-prefersreducedmotion" />
 
-## Examples
+## Примеры
 
-### Basic
+### Основной
 
-To encourage extensible and predictable toasts, we recommend a header and body. Toast headers use `display: flex`, allowing easy alignment of content thanks to our margin and flexbox utilities.
+Чтобы поощрить расширяемые и предсказуемые тосты, мы рекомендуем заголовок и тело. Заголовки тостов используют `display: flex`, что позволяет легко выравнивать содержимое благодаря нашим утилитам отступов и flexbox.
 
-Toasts are as flexible as you need and have very little required markup. At a minimum, we require a single element to contain your “toasted” content and strongly encourage a dismiss button.
+Тосты настолько гибкие, насколько вам нужно, и имеют очень мало обязательной разметки. Как минимум, мы требуем один элемент для содержания вашего "поджаренного" содержимого и настоятельно рекомендуем кнопку закрытия.
 
 <Example code={`<div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
     <div class="toast-header">
@@ -36,12 +36,12 @@ Toasts are as flexible as you need and have very little required markup. At a mi
   </div>`} />
 
 <Callout type="warning">
-Previously, our scripts dynamically added the `.hide` class to completely hide a toast (with `display:none`, rather than just with `opacity:0`). This is now not necessary anymore. However, for backwards compatibility, our script will continue to toggle the class (even though there is no practical need for it) until the next major version.
+Ранее наши скрипты динамически добавляли класс `.hide` для полного скрытия тоста (с `display:none`, а не только с `opacity:0`). Сейчас это больше не нужно. Однако для обратной совместимости наш скрипт будет продолжать переключать класс (хотя в этом нет практической необходимости) до следующей основной версии.
 </Callout>
 
-### Live example
+### Живой пример
 
-Click the button below to show a toast (positioned with our utilities in the lower right corner) that has been hidden by default.
+Нажмите кнопку ниже, чтобы показать тост (расположенный с помощью наших утилит в правом нижнем углу), который по умолчанию скрыт.
 
 <div class="toast-container position-fixed bottom-0 end-0 p-3">
   <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
@@ -79,13 +79,13 @@ Click the button below to show a toast (positioned with our utilities in the low
 </div>
 ```
 
-We use the following JavaScript to trigger our live toast demo:
+Мы используем следующий JavaScript для запуска нашего живого демо тоста:
 
 <JsDocs name="live-toast" file="site/src/assets/partials/snippets.js" />
 
-### Translucent
+### Полупрозрачность
 
-Toasts are slightly translucent to blend in with what’s below them.
+Тосты слегка полупрозрачны, чтобы сливаться с тем, что находится под ними.
 
 <Example class="bg-dark" code={`<div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
     <div class="toast-header">
@@ -99,9 +99,9 @@ Toasts are slightly translucent to blend in with what’s below them.
     </div>
   </div>`} />
 
-### Stacking
+### Наложение
 
-You can stack toasts by wrapping them in a toast container, which will vertically add some spacing.
+Вы можете накладывать тосты, обернув их в контейнер тостов, который добавит вертикальный интервал.
 
 <Example code={`<div class="toast-container position-static">
     <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
@@ -129,9 +129,9 @@ You can stack toasts by wrapping them in a toast container, which will verticall
     </div>
   </div>`} />
 
-### Custom content
+### Пользовательское содержимое
 
-Customize your toasts by removing sub-components, tweaking them with [utilities]([[docsref:/utilities/api]]), or by adding your own markup. Here we’ve created a simpler toast by removing the default `.toast-header`, adding a custom hide icon from [Bootstrap Icons]([[config:icons]]), and using some [flexbox utilities]([[docsref:/utilities/flex]]) to adjust the layout.
+Настройте свои тосты, удалив подкомпоненты, настроив их с помощью [утилит]([[docsref:/utilities/api]]) или добавив собственную разметку. Здесь мы создали более простой тост, удалив стандартный `.toast-header`, добавив пользовательскую иконку скрытия из [Bootstrap Icons]([[config:icons]]) и используя некоторые [утилиты flexbox]([[docsref:/utilities/flex]]) для настройки макета.
 
 <Example code={`<div class="toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true">
     <div class="d-flex">
@@ -142,7 +142,7 @@ Customize your toasts by removing sub-components, tweaking them with [utilities]
     </div>
   </div>`} />
 
-Alternatively, you can also add additional controls and components to toasts.
+В качестве альтернативы вы также можете добавить дополнительные элементы управления и компоненты к тостам.
 
 <Example code={`<div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
     <div class="toast-body">
@@ -154,9 +154,9 @@ Alternatively, you can also add additional controls and components to toasts.
     </div>
   </div>`} />
 
-### Color schemes
+### Цветовые схемы
 
-Building on the above example, you can create different toast color schemes with our [color]([[docsref:/utilities/colors]]) and [background]([[docsref:/utilities/background]]) utilities. Here we’ve added `.text-bg-primary` to the `.toast`, and then added `.btn-close-white` to our close button. For a crisp edge, we remove the default border with `.border-0`.
+Основываясь на приведенном выше примере, вы можете создать различные цветовые схемы тостов с помощью наших утилит [цвета]([[docsref:/utilities/colors]]) и [фона]([[docsref:/utilities/background]]). Здесь мы добавили `.text-bg-primary` к `.toast`, а затем добавили `.btn-close-white` к нашей кнопке закрытия. Для четкого края мы удаляем границу по умолчанию с помощью `.border-0`.
 
 <Example code={`<div class="toast align-items-center text-bg-primary border-0" role="alert" aria-live="assertive" aria-atomic="true">
     <div class="d-flex">
@@ -167,9 +167,9 @@ Building on the above example, you can create different toast color schemes with
     </div>
   </div>`} />
 
-## Placement
+## Размещение
 
-Place toasts with custom CSS as you need them. The top right is often used for notifications, as is the top middle. If you’re only ever going to show one toast at a time, put the positioning styles right on the `.toast`.
+Размещайте тосты с помощью пользовательского CSS по мере необходимости. Верхний правый угол часто используется для уведомлений, как и верхний центр. Если вы собираетесь показывать только один тост за раз, поместите стили позиционирования прямо на `.toast`.
 
 <Example addStackblitzJs code={`<form>
     <div class="mb-3">
@@ -203,7 +203,7 @@ Place toasts with custom CSS as you need them. The top right is often used for n
     </div>
   </div>`} />
 
-For systems that generate more notifications, consider using a wrapping element so they can easily stack.
+Для систем, которые генерируют больше уведомлений, рассмотрите возможность использования элемента-обертки, чтобы они могли легко накладываться.
 
 <Example class="bd-example-toasts p-0" code={`<div aria-live="polite" aria-atomic="true" class="position-relative">
     <!-- Position it: -->
@@ -239,7 +239,7 @@ For systems that generate more notifications, consider using a wrapping element 
     </div>
   </div>`} />
 
-You can also get fancy with flexbox utilities to align toasts horizontally and/or vertically.
+Вы также можете использовать утилиты flexbox для выравнивания тостов по горизонтали и/или вертикали.
 
 <Example class="bd-example-toasts d-flex" code={`<!-- Flexbox container for aligning the toasts -->
   <div aria-live="polite" aria-atomic="true" class="d-flex justify-content-center align-items-center w-100">
@@ -258,15 +258,15 @@ You can also get fancy with flexbox utilities to align toasts horizontally and/o
     </div>
   </div>`} />
 
-## Accessibility
+## Доступность
 
-Toasts are intended to be small interruptions to your visitors or users, so to help those with screen readers and similar assistive technologies, you should wrap your toasts in an [`aria-live` region](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions). Changes to live regions (such as injecting/updating a toast component) are automatically announced by screen readers without needing to move the user’s focus or otherwise interrupt the user. Additionally, include `aria-atomic="true"` to ensure that the entire toast is always announced as a single (atomic) unit, rather than just announcing what was changed (which could lead to problems if you only update part of the toast’s content, or if displaying the same toast content at a later point in time). If the information needed is important for the process, e.g. for a list of errors in a form, then use the [alert component]([[docsref:/components/alerts]]) instead of toast.
+Тосты предназначены для небольших прерываний ваших посетителей или пользователей, поэтому чтобы помочь тем, кто использует программы чтения с экрана и аналогичные вспомогательные технологии, вы должны обернуть свои тосты в [`aria-live` регион](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions). Изменения в живых регионах (такие как внедрение/обновление компонента тоста) автоматически объявляются программами чтения с экрана без необходимости перемещения фокуса пользователя или иного прерывания пользователя. Дополнительно включите `aria-atomic="true"`, чтобы гарантировать, что весь тост всегда объявляется как единое (атомарное) целое, а не только то, что было изменено (что может привести к проблемам, если вы обновляете только часть содержимого тоста или если отображаете то же содержимое тоста в более поздний момент времени). Если необходимая информация важна для процесса, например, для списка ошибок в форме, тогда используйте [компонент предупреждения]([[docsref:/components/alerts]]) вместо тоста.
 
-Note that the live region needs to be present in the markup *before* the toast is generated or updated. If you dynamically generate both at the same time and inject them into the page, they will generally not be announced by assistive technologies.
+Обратите внимание, что живой регион должен присутствовать в разметке *до* того, как тост будет сгенерирован или обновлен. Если вы динамически генерируете оба одновременно и внедряете их на страницу, они обычно не будут объявлены вспомогательными технологиями.
 
-You also need to adapt the `role` and `aria-live` level depending on the content. If it’s an important message like an error, use `role="alert" aria-live="assertive"`, otherwise use `role="status" aria-live="polite"` attributes.
+Вам также нужно адаптировать уровень `role` и `aria-live` в зависимости от содержимого. Если это важное сообщение, такое как ошибка, используйте `role="alert" aria-live="assertive"`, в противном случае используйте атрибуты `role="status" aria-live="polite"`.
 
-As the content you’re displaying changes, be sure to update the [`delay` timeout](#options) so that users have enough time to read the toast.
+По мере изменения отображаемого содержимого обязательно обновляйте [тайм-аут `delay`](#options), чтобы у пользователей было достаточно времени для прочтения тоста.
 
 ```html
 <div class="toast" role="alert" aria-live="polite" aria-atomic="true" data-bs-delay="10000">
@@ -274,7 +274,7 @@ As the content you’re displaying changes, be sure to update the [`delay` timeo
 </div>
 ```
 
-When using `autohide: false`, you must add a close button to allow users to dismiss the toast.
+При использовании `autohide: false` вы должны добавить кнопку закрытия, чтобы позволить пользователям закрыть тост.
 
 <Example code={`<div role="alert" aria-live="assertive" aria-atomic="true" class="toast" data-bs-autohide="false">
     <div class="toast-header">
@@ -288,71 +288,71 @@ When using `autohide: false`, you must add a close button to allow users to dism
     </div>
   </div>`} />
 
-While technically it’s possible to add focusable/actionable controls (such as additional buttons or links) in your toast, you should avoid doing this for autohiding toasts. Even if you give the toast a long [`delay` timeout](#options), keyboard and assistive technology users may find it difficult to reach the toast in time to take action (since toasts don’t receive focus when they are displayed). If you absolutely must have further controls, we recommend using a toast with `autohide: false`.
+Хотя технически возможно добавить фокусируемые/активные элементы управления (такие как дополнительные кнопки или ссылки) в ваш тост, вам следует избегать этого для автоскрывающихся тостов. Даже если вы дадите тосту длинный [тайм-аут `delay`](#options), пользователи клавиатуры и вспомогательных технологий могут найти трудным добраться до тоста вовремя, чтобы предпринять действие (поскольку тосты не получают фокус при отображении). Если вам абсолютно необходимы дальнейшие элементы управления, мы рекомендуем использовать тост с `autohide: false`.
 
 ## CSS
 
-### Variables
+### Переменные
 
 <AddedIn version="5.2.0" />
 
-As part of Bootstrap’s evolving CSS variables approach, toasts now use local CSS variables on `.toast` for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.
+В рамках развивающегося подхода Bootstrap к CSS переменным, тосты теперь используют локальные CSS переменные на `.toast` для расширенной настройки в реальном времени. Значения для CSS переменных устанавливаются через Sass, поэтому настройка Sass также все еще поддерживается.
 
 <ScssDocs name="toast-css-vars" file="scss/_toasts.scss" />
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="toast-variables" file="scss/_variables.scss" />
 
-## Usage
+## Использование
 
-Initialize toasts via JavaScript:
+Инициализируйте тосты через JavaScript:
 
 ```js
 const toastElList = document.querySelectorAll('.toast')
 const toastList = [...toastElList].map(toastEl => new bootstrap.Toast(toastEl, option))
 ```
 
-### Triggers
+### Триггеры
 
 <JsDismiss name="toast" />
 
-### Options
+### Опции
 
 <JsDataAttributes />
 
 <BsTable>
-| Name | Type | Default | Description |
+| Название | Тип | По умолчанию | Описание |
 | --- | --- | --- | --- |
-| `animation` | boolean | `true` | Apply a CSS fade transition to the toast. |
-| `autohide` | boolean | `true` | Automatically hide the toast after the delay. |
-| `delay` | number | `5000` | Delay in milliseconds before hiding the toast. |
+| `animation` | boolean | `true` | Применить CSS переход исчезновения к тосту. |
+| `autohide` | boolean | `true` | Автоматически скрыть тост после задержки. |
+| `delay` | number | `5000` | Задержка в миллисекундах перед скрытием тоста. |
 </BsTable>
 
-### Methods
+### Методы
 
 <Callout name="danger-async-methods" type="danger" />
 
 <BsTable>
-| Method | Description |
+| Метод | Описание |
 | --- | --- |
-| `dispose` | Hides an element’s toast. Your toast will remain on the DOM but won’t show anymore. |
-| `getInstance` | *Static* method which allows you to get the toast instance associated with a DOM element. <br/> For example: `const myToastEl = document.getElementById('myToastEl')` `const myToast = bootstrap.Toast.getInstance(myToastEl)` Returns a Bootstrap toast instance. |
-| `getOrCreateInstance` | *Static* method which allows you to get the toast instance associated with a DOM element, or create a new one, in case it wasn’t initialized. <br/>`const myToastEl = document.getElementById('myToastEl')` `const myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)` Returns a Bootstrap toast instance. |
-| `hide` | Hides an element’s toast. **Returns to the caller before the toast has actually been hidden** (i.e. before the `hidden.bs.toast` event occurs). You have to manually call this method if you made `autohide` to `false`. |
-| `isShown` | Returns a boolean according to toast’s visibility state. |
-| `show` | Reveals an element’s toast. **Returns to the caller before the toast has actually been shown** (i.e. before the `shown.bs.toast` event occurs). You have to manually call this method, instead your toast won’t show. |
+| `dispose` | Скрывает тост элемента. Ваш тост останется в DOM, но больше не будет отображаться. |
+| `getInstance` | *Статический* метод, который позволяет получить экземпляр тоста, связанный с DOM элементом. <br/> Например: `const myToastEl = document.getElementById('myToastEl')` `const myToast = bootstrap.Toast.getInstance(myToastEl)` Возвращает экземпляр тоста Bootstrap. |
+| `getOrCreateInstance` | *Статический* метод, который позволяет получить экземпляр тоста, связанный с DOM элементом, или создать новый, в случае если он не был инициализирован. <br/>`const myToastEl = document.getElementById('myToastEl')` `const myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)` Возвращает экземпляр тоста Bootstrap. |
+| `hide` | Скрывает тост элемента. **Возвращается к вызывающему до того, как тост фактически был скрыт** (т.е. до того, как произойдет событие `hidden.bs.toast`). Вы должны вручную вызвать этот метод, если установили `autohide` в `false`. |
+| `isShown` | Возвращает булево значение в соответствии с состоянием видимости тоста. |
+| `show` | Показывает тост элемента. **Возвращается к вызывающему до того, как тост фактически был показан** (т.е. до того, как произойдет событие `shown.bs.toast`). Вы должны вручную вызвать этот метод, иначе ваш тост не покажется. |
 </BsTable>
 
-### Events
+### События
 
 <BsTable>
-| Event | Description |
+| Событие | Описание |
 | --- | --- |
-| `hide.bs.toast` | This event is fired immediately when the `hide` instance method has been called. |
-| `hidden.bs.toast` | This event is fired when the toast has finished being hidden from the user. |
-| `show.bs.toast` | This event fires immediately when the `show` instance method is called. |
-| `shown.bs.toast` | This event is fired when the toast has been made visible to the user. |
+| `hide.bs.toast` | Это событие запускается немедленно, когда был вызван метод экземпляра `hide`. |
+| `hidden.bs.toast` | Это событие запускается, когда тост закончил скрываться от пользователя. |
+| `show.bs.toast` | Это событие запускается немедленно, когда вызывается метод экземпляра `show`. |
+| `shown.bs.toast` | Это событие запускается, когда тост стал видимым для пользователя. |
 </BsTable>
 
 ```js

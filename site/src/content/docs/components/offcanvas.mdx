@@ -1,27 +1,27 @@
 ---
 title: Offcanvas
-description: Build hidden sidebars into your project for navigation, shopping carts, and more with a few classes and our JavaScript plugin.
+description: Создавайте скрытые боковые панели в вашем проекте для навигации, корзин покупок и многого другого с помощью нескольких классов и нашего JavaScript плагина.
 toc: true
 ---
 
-## How it works
+## Как это работает
 
-Offcanvas is a sidebar component that can be toggled via JavaScript to appear from the left, right, top, or bottom edge of the viewport. Buttons or anchors are used as triggers that are attached to specific elements you toggle, and `data` attributes are used to invoke our JavaScript.
+Offcanvas — это компонент боковой панели, который можно переключать с помощью JavaScript, чтобы он появлялся с левого, правого, верхнего или нижнего края области просмотра. Кнопки или ссылки используются в качестве триггеров, которые прикрепляются к конкретным элементам, которые вы переключаете, а атрибуты `data` используются для вызова нашего JavaScript.
 
-- Offcanvas shares some of the same JavaScript code as modals. Conceptually, they are quite similar, but they are separate plugins.
-- Similarly, some [source Sass](#sass-variables) variables for offcanvas’s styles and dimensions are inherited from the modal’s variables.
-- When shown, offcanvas includes a default backdrop that can be clicked to hide the offcanvas.
-- Similar to modals, only one offcanvas can be shown at a time.
+- Offcanvas использует некоторый из того же JavaScript кода, что и модальные окна. Концептуально они довольно похожи, но это отдельные плагины.
+- Аналогично, некоторые [исходные Sass](#sass-variables) переменные для стилей и размеров offcanvas наследуются от переменных модального окна.
+- При отображении offcanvas включает фон по умолчанию, на который можно нажать, чтобы скрыть offcanvas.
+- Подобно модальным окнам, одновременно может отображаться только один offcanvas.
 
-**Heads up!** Given how CSS handles animations, you cannot use `margin` or `translate` on an `.offcanvas` element. Instead, use the class as an independent wrapping element.
+**Внимание!** Учитывая то, как CSS обрабатывает анимации, вы не можете использовать `margin` или `translate` для элемента `.offcanvas`. Вместо этого используйте класс как независимый оборачивающий элемент.
 
 <Callout name="info-prefersreducedmotion" />
 
-## Examples
+## Примеры
 
-### Offcanvas components
+### Компоненты Offcanvas
 
-Below is an offcanvas example that is shown by default (via `.show` on `.offcanvas`). Offcanvas includes support for a header with a close button and an optional body class for some initial `padding`. We suggest that you include offcanvas headers with dismiss actions whenever possible, or provide an explicit dismiss action.
+Ниже приведен пример offcanvas, который отображается по умолчанию (через `.show` на `.offcanvas`). Offcanvas включает поддержку заголовка с кнопкой закрытия и дополнительный класс body для некоторого начального `padding`. Мы рекомендуем включать заголовки offcanvas с действиями закрытия, когда это возможно, или предоставлять явное действие закрытия.
 
 <Example class="bd-example-offcanvas p-0 bg-body-tertiary overflow-hidden" code={`<div class="offcanvas offcanvas-start show" tabindex="-1" id="offcanvas" aria-labelledby="offcanvasLabel">
     <div class="offcanvas-header">
@@ -33,14 +33,14 @@ Below is an offcanvas example that is shown by default (via `.show` on `.offcanv
     </div>
   </div>`} />
 
-### Live demo
+### Живая демонстрация
 
-Use the buttons below to show and hide an offcanvas element via JavaScript that toggles the `.show` class on an element with the `.offcanvas` class.
+Используйте кнопки ниже, чтобы показать и скрыть элемент offcanvas через JavaScript, который переключает класс `.show` на элементе с классом `.offcanvas`.
 
-- `.offcanvas` hides content (default)
-- `.offcanvas.show` shows content
+- `.offcanvas` скрывает содержимое (по умолчанию)
+- `.offcanvas.show` показывает содержимое
 
-You can use a link with the `href` attribute, or a button with the `data-bs-target` attribute. In both cases, the `data-bs-toggle="offcanvas"` is required.
+Вы можете использовать ссылку с атрибутом `href` или кнопку с атрибутом `data-bs-target`. В обоих случаях требуется `data-bs-toggle="offcanvas"`.
 
 <Example code={`<a class="btn btn-primary" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
     Link with href
@@ -71,9 +71,9 @@ You can use a link with the `href` attribute, or a button with the `data-bs-targ
     </div>
   </div>`} />
 
-### Body scrolling
+### Прокрутка body
 
-Scrolling the `<body>` element is disabled when an offcanvas and its backdrop are visible. Use the `data-bs-scroll` attribute to enable `<body>` scrolling.
+Прокрутка элемента `<body>` отключена, когда offcanvas и его фон видны. Используйте атрибут `data-bs-scroll`, чтобы включить прокрутку `<body>`.
 
 <Example code={`<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">Enable body scrolling</button>
 
@@ -87,9 +87,9 @@ Scrolling the `<body>` element is disabled when an offcanvas and its backdrop ar
     </div>
   </div>`} />
 
-### Body scrolling and backdrop
+### Прокрутка body и фон
 
-You can also enable `<body>` scrolling with a visible backdrop.
+Вы также можете включить прокрутку `<body>` с видимым фоном.
 
 <Example code={`<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">Enable both scrolling & backdrop</button>
 
@@ -103,9 +103,9 @@ You can also enable `<body>` scrolling with a visible backdrop.
     </div>
   </div>`} />
 
-### Static backdrop
+### Статический фон
 
-When backdrop is set to static, the offcanvas will not close when clicking outside of it.
+Когда фон установлен как статический, offcanvas не будет закрываться при нажатии вне его.
 
 <Example code={`<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#staticBackdrop" aria-controls="staticBackdrop">
     Toggle static offcanvas
@@ -123,14 +123,14 @@ When backdrop is set to static, the offcanvas will not close when clicking outsi
     </div>
   </div>`} />
 
-## Dark offcanvas
+## Темный offcanvas
 
 <DeprecatedIn version="5.3.0" /> <AddedIn version="5.2.0" />
 
-Change the appearance of offcanvases with utilities to better match them to different contexts like dark navbars. Here we add `.text-bg-dark` to the `.offcanvas` and `.btn-close-white` to `.btn-close` for proper styling with a dark offcanvas. If you have dropdowns within, consider also adding `.dropdown-menu-dark` to `.dropdown-menu`.
+Измените внешний вид offcanvas с помощью утилит, чтобы лучше соответствовать различным контекстам, таким как темные навигационные панели. Здесь мы добавляем `.text-bg-dark` к `.offcanvas` и `.btn-close-white` к `.btn-close` для правильного стиля с темным offcanvas. Если у вас есть выпадающие списки внутри, рассмотрите также добавление `.dropdown-menu-dark` к `.dropdown-menu`.
 
 <Callout type="warning">
-**Heads up!** Dark variants for components were deprecated in v5.3.0 with the introduction of color modes. Instead of manually adding classes mentioned above, set `data-bs-theme="dark"` on the root element, a parent wrapper, or the component itself.
+**Внимание!** Темные варианты для компонентов были объявлены устаревшими в v5.3.0 с введением цветовых режимов. Вместо ручного добавления классов, упомянутых выше, установите `data-bs-theme="dark"` на корневом элементе, родительской обертке или самом компоненте.
 </Callout>
 
 <Example class="bd-example-offcanvas p-0 bg-body-secondary overflow-hidden" code={`<div class="offcanvas offcanvas-start show text-bg-dark" tabindex="-1" id="offcanvasDark" aria-labelledby="offcanvasDarkLabel">
@@ -143,11 +143,11 @@ Change the appearance of offcanvases with utilities to better match them to diff
     </div>
   </div>`} />
 
-## Responsive
+## Адаптивность
 
 <AddedIn version="5.2.0" />
 
-Responsive offcanvas classes hide content outside the viewport from a specified breakpoint and down. Above that breakpoint, the contents within will behave as usual. For example, `.offcanvas-lg` hides content in an offcanvas below the `lg` breakpoint, but shows the content above the `lg` breakpoint. Responsive offcanvas classes are available for each breakpoint.
+Адаптивные классы offcanvas скрывают содержимое за пределами области просмотра от указанной контрольной точки и ниже. Выше этой контрольной точки содержимое внутри будет вести себя как обычно. Например, `.offcanvas-lg` скрывает содержимое в offcanvas ниже контрольной точки `lg`, но показывает содержимое выше контрольной точки `lg`. Адаптивные классы offcanvas доступны для каждой контрольной точки.
 
 - `.offcanvas`
 - `.offcanvas-sm`
@@ -156,7 +156,7 @@ Responsive offcanvas classes hide content outside the viewport from a specified 
 - `.offcanvas-xl`
 - `.offcanvas-xxl`
 
-To make a responsive offcanvas, replace the `.offcanvas` base class with a responsive variant and ensure your close button has an explicit `data-bs-target`.
+Чтобы сделать адаптивный offcanvas, замените базовый класс `.offcanvas` на адаптивный вариант и убедитесь, что ваша кнопка закрытия имеет явный `data-bs-target`.
 
 <Example code={`<button class="btn btn-primary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasResponsive" aria-controls="offcanvasResponsive">Toggle offcanvas</button>
 
@@ -172,16 +172,16 @@ To make a responsive offcanvas, replace the `.offcanvas` base class with a respo
     </div>
   </div>`} />
 
-## Placement
+## Размещение
 
-There’s no default placement for offcanvas components, so you must add one of the modifier classes below.
+Для компонентов offcanvas нет размещения по умолчанию, поэтому вы должны добавить один из модификаторных классов ниже.
 
-- `.offcanvas-start` places offcanvas on the left of the viewport (shown above)
-- `.offcanvas-end` places offcanvas on the right of the viewport
-- `.offcanvas-top` places offcanvas on the top of the viewport
-- `.offcanvas-bottom` places offcanvas on the bottom of the viewport
+- `.offcanvas-start` размещает offcanvas слева от области просмотра (показано выше)
+- `.offcanvas-end` размещает offcanvas справа от области просмотра
+- `.offcanvas-top` размещает offcanvas сверху области просмотра
+- `.offcanvas-bottom` размещает offcanvas снизу области просмотра
 
-Try the top, right, and bottom examples out below.
+Попробуйте примеры сверху, справа и снизу ниже.
 
 <Example code={`<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasTop" aria-controls="offcanvasTop">Toggle top offcanvas</button>
 
@@ -219,107 +219,107 @@ Try the top, right, and bottom examples out below.
     </div>
   </div>`} />
 
-## Accessibility
+## Доступность
 
-Since the offcanvas panel is conceptually a modal dialog, be sure to add `aria-labelledby="..."`—referencing the offcanvas title—to `.offcanvas`. Note that you don’t need to add `role="dialog"` since we already add it via JavaScript.
+Поскольку панель offcanvas концептуально является модальным диалогом, обязательно добавьте `aria-labelledby="..."` — ссылающийся на заголовок offcanvas — к `.offcanvas`. Обратите внимание, что вам не нужно добавлять `role="dialog"`, поскольку мы уже добавляем это через JavaScript.
 
 ## CSS
 
-### Variables
+### Переменные
 
 <AddedIn version="5.2.0" />
 
-As part of Bootstrap’s evolving CSS variables approach, offcanvas now uses local CSS variables on `.offcanvas` for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.
+В рамках развивающегося подхода Bootstrap к CSS переменным, offcanvas теперь использует локальные CSS переменные на `.offcanvas` для улучшенной настройки в реальном времени. Значения для CSS переменных устанавливаются через Sass, поэтому настройка Sass также поддерживается.
 
 <ScssDocs name="offcanvas-css-vars" file="scss/_offcanvas.scss" />
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="offcanvas-variables" file="scss/_variables.scss" />
 
-## Usage
+## Использование
 
-The offcanvas plugin utilizes a few classes and attributes to handle the heavy lifting:
+Плагин offcanvas использует несколько классов и атрибутов для выполнения основной работы:
 
-- `.offcanvas` hides the content
-- `.offcanvas.show` shows the content
-- `.offcanvas-start` hides the offcanvas on the left
-- `.offcanvas-end` hides the offcanvas on the right
-- `.offcanvas-top` hides the offcanvas on the top
-- `.offcanvas-bottom` hides the offcanvas on the bottom
+- `.offcanvas` скрывает содержимое
+- `.offcanvas.show` показывает содержимое
+- `.offcanvas-start` скрывает offcanvas слева
+- `.offcanvas-end` скрывает offcanvas справа
+- `.offcanvas-top` скрывает offcanvas сверху
+- `.offcanvas-bottom` скрывает offcanvas снизу
 
-Add a dismiss button with the `data-bs-dismiss="offcanvas"` attribute, which triggers the JavaScript functionality. Be sure to use the `<button>` element with it for proper behavior across all devices.
+Добавьте кнопку закрытия с атрибутом `data-bs-dismiss="offcanvas"`, который запускает функциональность JavaScript. Обязательно используйте с ней элемент `<button>` для правильного поведения на всех устройствах.
 
-### Via data attributes
+### Через атрибуты data
 
-#### Toggle
+#### Переключение
 
-Add `data-bs-toggle="offcanvas"` and a `data-bs-target` or `href` to the element to automatically assign control of one offcanvas element. The `data-bs-target` attribute accepts a CSS selector to apply the offcanvas to. Be sure to add the class `offcanvas` to the offcanvas element. If you’d like it to default open, add the additional class `show`.
+Добавьте `data-bs-toggle="offcanvas"` и `data-bs-target` или `href` к элементу, чтобы автоматически назначить управление одним элементом offcanvas. Атрибут `data-bs-target` принимает CSS селектор для применения offcanvas. Обязательно добавьте класс `offcanvas` к элементу offcanvas. Если вы хотите, чтобы он был открыт по умолчанию, добавьте дополнительный класс `show`.
 
-#### Dismiss
+#### Закрытие
 
 <JsDismiss name="offcanvas" />
 
 <Callout type="warning">
-While both ways to dismiss an offcanvas are supported, keep in mind that dismissing from outside an offcanvas does not match the [ARIA Authoring Practices Guide dialog (modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialogmodal/). Do this at your own risk.
+Хотя оба способа закрытия offcanvas поддерживаются, имейте в виду, что закрытие извне offcanvas не соответствует [шаблону диалога (модального окна) ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/patterns/dialogmodal/). Делайте это на свой страх и риск.
 </Callout>
 
-### Via JavaScript
+### Через JavaScript
 
-Enable manually with:
+Включить вручную с помощью:
 
 ```js
 const offcanvasElementList = document.querySelectorAll('.offcanvas')
 const offcanvasList = [...offcanvasElementList].map(offcanvasEl => new bootstrap.Offcanvas(offcanvasEl))
 ```
 
-### Options
+### Опции
 
 <JsDataAttributes />
 
 <BsTable>
-| Name | Type | Default | Description |
+| Название | Тип | По умолчанию | Описание |
 | --- | --- | --- | --- |
-| `backdrop` | boolean or the string `static` | `true` | Apply a backdrop on body while offcanvas is open. Alternatively, specify `static` for a backdrop which doesn’t close the offcanvas when clicked. |
-| `keyboard` | boolean | `true` | Closes the offcanvas when escape key is pressed. |
-| `scroll` | boolean | `false` | Allow body scrolling while offcanvas is open. |
+| `backdrop` | boolean или строка `static` | `true` | Применить фон к body, пока offcanvas открыт. Альтернативно, укажите `static` для фона, который не закрывает offcanvas при нажатии. |
+| `keyboard` | boolean | `true` | Закрывает offcanvas при нажатии клавиши escape. |
+| `scroll` | boolean | `false` | Разрешить прокрутку body, пока offcanvas открыт. |
 </BsTable>
 
-### Methods
+### Методы
 
 <Callout name="danger-async-methods" type="danger" />
 
-Activates your content as an offcanvas element. Accepts an optional options `object`.
+Активирует ваше содержимое как элемент offcanvas. Принимает необязательный `object` опций.
 
-You can create an offcanvas instance with the constructor, for example:
+Вы можете создать экземпляр offcanvas с помощью конструктора, например:
 
 ```js
 const bsOffcanvas = new bootstrap.Offcanvas('#myOffcanvas')
 ```
 
 <BsTable>
-| Method | Description |
+| Метод | Описание |
 | --- | --- |
-| `dispose` | Destroys an element’s offcanvas. |
-| `getInstance` | *Static* method which allows you to get the offcanvas instance associated with a DOM element. |
-| `getOrCreateInstance` | *Static* method which allows you to get the offcanvas instance associated with a DOM element, or create a new one in case it wasn’t initialized. |
-| `hide` | Hides an offcanvas element. **Returns to the caller before the offcanvas element has actually been hidden** (i.e. before the `hidden.bs.offcanvas` event occurs). |
-| `show` | Shows an offcanvas element. **Returns to the caller before the offcanvas element has actually been shown** (i.e. before the `shown.bs.offcanvas` event occurs). |
-| `toggle` | Toggles an offcanvas element to shown or hidden. **Returns to the caller before the offcanvas element has actually been shown or hidden** (i.e. before the `shown.bs.offcanvas` or `hidden.bs.offcanvas` event occurs). |
+| `dispose` | Уничтожает offcanvas элемента. |
+| `getInstance` | *Статический* метод, который позволяет получить экземпляр offcanvas, связанный с DOM элементом. |
+| `getOrCreateInstance` | *Статический* метод, который позволяет получить экземпляр offcanvas, связанный с DOM элементом, или создать новый в случае, если он не был инициализирован. |
+| `hide` | Скрывает элемент offcanvas. **Возвращается к вызывающему до того, как элемент offcanvas фактически скрыт** (т.е. до возникновения события `hidden.bs.offcanvas`). |
+| `show` | Показывает элемент offcanvas. **Возвращается к вызывающему до того, как элемент offcanvas фактически показан** (т.е. до возникновения события `shown.bs.offcanvas`). |
+| `toggle` | Переключает элемент offcanvas между показанным или скрытым. **Возвращается к вызывающему до того, как элемент offcanvas фактически показан или скрыт** (т.е. до возникновения события `shown.bs.offcanvas` или `hidden.bs.offcanvas`). |
 </BsTable>
 
-### Events
+### События
 
-Bootstrap’s offcanvas class exposes a few events for hooking into offcanvas functionality.
+Класс offcanvas Bootstrap предоставляет несколько событий для подключения к функциональности offcanvas.
 
 <BsTable>
-| Event type | Description |
+| Тип события | Описание |
 | --- | --- |
-| `hide.bs.offcanvas` | This event is fired immediately when the `hide` method has been called. |
-| `hidden.bs.offcanvas` | This event is fired when an offcanvas element has been hidden from the user (will wait for CSS transitions to complete). |
-| `hidePrevented.bs.offcanvas` | This event is fired when the offcanvas is shown, its backdrop is `static` and a click outside of the offcanvas is performed. The event is also fired when the escape key is pressed and the `keyboard` option is set to `false`. |
-| `show.bs.offcanvas` | This event fires immediately when the `show` instance method is called. |
-| `shown.bs.offcanvas` | This event is fired when an offcanvas element has been made visible to the user (will wait for CSS transitions to complete). |
+| `hide.bs.offcanvas` | Это событие запускается немедленно, когда был вызван метод `hide`. |
+| `hidden.bs.offcanvas` | Это событие запускается, когда элемент offcanvas был скрыт от пользователя (будет ждать завершения CSS переходов). |
+| `hidePrevented.bs.offcanvas` | Это событие запускается, когда offcanvas показан, его фон является `static` и выполняется нажатие вне offcanvas. Событие также запускается, когда нажата клавиша escape и опция `keyboard` установлена в `false`. |
+| `show.bs.offcanvas` | Это событие запускается немедленно, когда вызывается метод экземпляра `show`. |
+| `shown.bs.offcanvas` | Это событие запускается, когда элемент offcanvas стал видимым для пользователя (будет ждать завершения CSS переходов). |
 </BsTable>
 
 ```js

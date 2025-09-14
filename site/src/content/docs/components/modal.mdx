@@ -1,19 +1,19 @@
 ---
-title: Modal
-description: Use Bootstrap’s JavaScript modal plugin to add dialogs to your site for lightboxes, user notifications, or completely custom content.
+title: Модальное окно
+description: Используйте JavaScript плагин модальных окон Bootstrap для добавления диалоговых окон на ваш сайт для лайтбоксов, уведомлений пользователей или полностью пользовательского контента.
 toc: true
 ---
 
-## How it works
+## Как это работает
 
-Before getting started with Bootstrap’s modal component, be sure to read the following as our menu options have recently changed.
+Перед началом работы с компонентом модальных окон Bootstrap обязательно прочитайте следующее, так как наши опции меню недавно изменились.
 
-- Modals are built with HTML, CSS, and JavaScript. They’re positioned over everything else in the document and remove scroll from the `<body>` so that modal content scrolls instead.
-- Clicking on the modal “backdrop” will automatically close the modal.
-- Bootstrap only supports one modal window at a time. Nested modals aren’t supported as we believe them to be poor user experiences.
-- Modals use `position: fixed`, which can sometimes be a bit particular about its rendering. Whenever possible, place your modal HTML in a top-level position to avoid potential interference from other elements. You’ll likely run into issues when nesting a `.modal` within another fixed element.
-- Once again, due to `position: fixed`, there are some caveats with using modals on mobile devices. [See our browser support docs]([[docsref:/getting-started/browsers-devices#modals-and-dropdowns-on-mobile]]) for details.
-- Due to how HTML5 defines its semantics, [the `autofocus` HTML attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-autofocus) has no effect in Bootstrap modals. To achieve the same effect, use some custom JavaScript:
+- Модальные окна создаются с помощью HTML, CSS и JavaScript. Они позиционируются поверх всего остального в документе и убирают прокрутку из `<body>`, чтобы прокручивался контент модального окна вместо этого.
+- Клик по "фону" модального окна автоматически закроет его.
+- Bootstrap поддерживает только одно модальное окно одновременно. Вложенные модальные окна не поддерживаются, так как мы считаем их плохим пользовательским опытом.
+- Модальные окна используют `position: fixed`, что иногда может быть немного капризным в рендеринге. По возможности размещайте HTML модального окна на верхнем уровне, чтобы избежать потенциальных помех от других элементов. Вы, скорее всего, столкнетесь с проблемами при вложении `.modal` внутрь другого фиксированного элемента.
+- Еще раз, из-за `position: fixed`, есть некоторые особенности при использовании модальных окон на мобильных устройствах. [См. нашу документацию по поддержке браузеров]([[docsref:/getting-started/browsers-devices#modals-and-dropdowns-on-mobile]]) для подробностей.
+- Из-за того, как HTML5 определяет свою семантику, [HTML атрибут `autofocus`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-autofocus) не имеет эффекта в модальных окнах Bootstrap. Для достижения того же эффекта используйте некоторый пользовательский JavaScript:
 
 ```js
 const myModal = document.getElementById('myModal')
@@ -26,28 +26,28 @@ myModal.addEventListener('shown.bs.modal', () => {
 
 <Callout name="info-prefersreducedmotion" />
 
-Keep reading for demos and usage guidelines.
+Продолжайте читать для демонстраций и руководств по использованию.
 
-## Examples
+## Примеры
 
-### Modal components
+### Компоненты модальных окон
 
-Below is a _static_ modal example (meaning its `position` and `display` have been overridden). Included are the modal header, modal body (required for `padding`), and modal footer (optional). We ask that you include modal headers with dismiss actions whenever possible, or provide another explicit dismiss action.
+Ниже приведен пример _статического_ модального окна (т.е. его `position` и `display` переопределены). Включены заголовок модального окна, тело модального окна (требуется для `padding`), и футер модального окна (опциональный). Мы просим вас включать заголовки модальных окон с действиями отмены, когда это возможно, или предоставлять другое явные действия отмены.
 
 <div class="bd-example bg-body-tertiary">
   <div class="modal position-static d-block" tabindex="-1">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">Modal title</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <h5 class="modal-title">Заголовок модального окна</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
         </div>
         <div class="modal-body">
-          <p>Modal body text goes here.</p>
+          <p>Текст тела модального окна идет здесь.</p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary">Save changes</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+          <button type="button" class="btn btn-primary">Сохранить изменения</button>
         </div>
       </div>
     </div>
@@ -59,15 +59,15 @@ Below is a _static_ modal example (meaning its `position` and `display` have bee
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">Modal title</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h5 class="modal-title">Заголовок модального окна</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
-        <p>Modal body text goes here.</p>
+        <p>Текст тела модального окна идет здесь.</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Save changes</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+        <button type="button" class="btn btn-primary">Сохранить изменения</button>
       </div>
     </div>
   </div>
@@ -75,77 +75,77 @@ Below is a _static_ modal example (meaning its `position` and `display` have bee
 ```
 
 <Callout>
-In the above static example, we use `<h5>`, to avoid issues with the heading hierarchy in the documentation page. Structurally, however, a modal dialog represents its own separate document/context, so the `.modal-title` should ideally be an `<h1>`. If necessary, you can use the [font size utilities]([[docsref:/utilities/text#font-size]]) to control the heading’s appearance. All the following live examples use this approach.
+В приведенном выше статическом примере мы используем `<h5>`, чтобы избежать проблем с иерархией заголовков в документации страницы. Структурно, модальное окно представляет собой отдельный документ/контекст, поэтому `.modal-title` должен быть идеально `<h1>`. Если это необходимо, вы можете использовать [утилиты размера шрифта]([[docsref:/utilities/text#font-size]]) для контроля внешнего вида заголовка. Все следующие живые примеры используют этот подход.
 </Callout>
 
-### Live demo
+### Живой пример
 
-Toggle a working modal demo by clicking the button below. It will slide down and fade in from the top of the page.
+Переключите демонстрационный живой пример модального окна, нажав кнопку ниже. Он будет скользить вниз и появляться из верхней части страницы.
 
 <div class="modal fade" id="exampleModalLive" tabindex="-1" aria-labelledby="exampleModalLiveLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-5" id="exampleModalLiveLabel">Modal title</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-5" id="exampleModalLiveLabel">Заголовок модального окна</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
-        <p>Woo-hoo, you’re reading this text in a modal!</p>
+        <p>Вы читаете этот текст в модальном окне!</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Save changes</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+        <button type="button" class="btn btn-primary">Сохранить изменения</button>
       </div>
     </div>
   </div>
 </div>
 
 <Example showMarkup={false} code={`
-<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalLive">Launch demo modal</button>
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalLive">Запустить демо модального окна</button>
 `} />
 
 ```html
-<!-- Button trigger modal -->
+<!-- Кнопка запуска модального окна -->
 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-  Launch demo modal
+  Запустить демо модального окна
 </button>
 
-<!-- Modal -->
+<!-- Модальное окно -->
 <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Заголовок модального окна</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
         ...
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Save changes</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+        <button type="button" class="btn btn-primary">Сохранить изменения</button>
       </div>
     </div>
   </div>
 </div>
 ```
 
-### Static backdrop
+### Статический фон
 
-When backdrop is set to static, the modal will not close when clicking outside of it. Click the button below to try it.
+Когда фон установлен в статический, модальное окно не закроется при клике вне него. Нажмите кнопку ниже, чтобы попробовать.
 
 <div class="modal fade" id="staticBackdropLive" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLiveLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-5" id="staticBackdropLiveLabel">Modal title</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-5" id="staticBackdropLiveLabel">Заголовок модального окна</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
         <p>I will not close if you click outside of me. Don’t even try to press escape key.</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
         <button type="button" class="btn btn-primary">Understood</button>
       </div>
     </div>
@@ -153,111 +153,111 @@ When backdrop is set to static, the modal will not close when clicking outside o
 </div>
 
 <Example showMarkup={false} code={`
-<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdropLive">Launch static backdrop modal</button>
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdropLive">Запустить модальное окно со статическим фоном</button>
 `} />
 
 ```html
-<!-- Button trigger modal -->
+<!-- Кнопка запуска модального окна -->
 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
-  Launch static backdrop modal
+  Запустить модальное окно со статическим фоном
 </button>
 
-<!-- Modal -->
+<!-- Модальное окно -->
 <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-5" id="staticBackdropLabel">Modal title</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-5" id="staticBackdropLabel">Заголовок модального окна</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
         ...
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Understood</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+        <button type="button" class="btn btn-primary">Понятно</button>
       </div>
     </div>
   </div>
 </div>
 ```
 
-### Scrolling long content
+### Прокручивание длинного контента
 
-When modals become too long for the user’s viewport or device, they scroll independent of the page itself. Try the demo below to see what we mean.
+Когда модальные окна становятся слишком длинными для просмотра пользователем или устройства, они прокручиваются независимо от страницы. Попробуйте демо ниже, чтобы увидеть, о чем мы говорим.
 
 <div class="modal fade" id="exampleModalLong" tabindex="-1" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-5" id="exampleModalLongTitle">Modal title</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-5" id="exampleModalLongTitle">Заголовок модального окна</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body" style="min-height: 100vh">
-        <p>This is some placeholder content to show the scrolling behavior for modals. Instead of repeating the text in the modal, we use an inline style to set a minimum height, thereby extending the length of the overall modal and demonstrating the overflow scrolling. When content becomes longer than the height of the viewport, scrolling will move the modal as needed.</p>
+        <p>Это некоторый заполняющий контент для демонстрации поведения прокрутки модальных окон. Вместо повторения текста в модальном окне, мы используем встроенный стиль для установки минимальной высоты, тем самым увеличивая длину всего модального окна и демонстрируя прокрутку переполнения. Когда контент становится длиннее высоты области просмотра, прокрутка будет перемещать модальное окно по мере необходимости.</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Save changes</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+        <button type="button" class="btn btn-primary">Сохранить изменения</button>
       </div>
     </div>
   </div>
 </div>
 
 <Example showMarkup={false} code={`
-<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalLong">Launch demo modal</button>
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalLong">Запустить демо модального окна</button>
 `} />
 
-You can also create a scrollable modal that allows scrolling the modal body by adding `.modal-dialog-scrollable` to `.modal-dialog`.
+Вы также можете создать прокручиваемое модальное окно, добавив `.modal-dialog-scrollable` к `.modal-dialog`.
 
 <div class="modal fade" id="exampleModalScrollable" tabindex="-1" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-5" id="exampleModalScrollableTitle">Modal title</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-5" id="exampleModalScrollableTitle">Заголовок модального окна</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
-        <p>This is some placeholder content to show the scrolling behavior for modals. We use repeated line breaks to demonstrate how content can exceed minimum inner height, thereby showing inner scrolling. When content becomes longer than the predefined max-height of modal, content will be cropped and scrollable within the modal.</p>
+        <p>Это некоторый заполняющий контент для демонстрации поведения прокрутки модальных окон. Мы используем повторяющиеся переносы строк для демонстрации того, как контент может превышать минимальную внутреннюю высоту, тем самым показывая внутреннюю прокрутку. Когда контент становится длиннее предопределенной максимальной высоты модального окна, контент будет обрезан и прокручиваемым внутри модального окна.</p>
         <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
-        <p>This content should appear at the bottom after you scroll.</p>
+        <p>Этот контент должен появиться внизу после прокрутки.</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Save changes</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+        <button type="button" class="btn btn-primary">Сохранить изменения</button>
       </div>
     </div>
   </div>
 </div>
 
 <Example showMarkup={false} code={`
-<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalScrollable">Launch demo modal</button>
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalScrollable">Запустить демо модального окна</button>
 `} />
 
 ```html
-<!-- Scrollable modal -->
+<!-- Прокручиваемое модальное окно -->
 <div class="modal-dialog modal-dialog-scrollable">
   ...
 </div>
 ```
 
-### Vertically centered
+### Вертикальное центрирование
 
-Add `.modal-dialog-centered` to `.modal-dialog` to vertically center the modal.
+Добавьте `.modal-dialog-centered` к `.modal-dialog`, чтобы вертикально центрировать модальное окно.
 
 <Example showMarkup={false} code={`<div class="modal fade" id="exampleModalCenter" tabindex="-1" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h1 class="modal-title fs-5" id="exampleModalCenterTitle">Modal title</h1>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <h1 class="modal-title fs-5" id="exampleModalCenterTitle">Заголовок модального окна</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
         </div>
         <div class="modal-body">
-          <p>This is a vertically centered modal.</p>
+          <p>Это вертикально центрированное модальное окно.</p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary">Save changes</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+          <button type="button" class="btn btn-primary">Сохранить изменения</button>
         </div>
       </div>
     </div>
@@ -267,85 +267,85 @@ Add `.modal-dialog-centered` to `.modal-dialog` to vertically center the modal.
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header">
-          <h1 class="modal-title fs-5" id="exampleModalCenteredScrollableTitle">Modal title</h1>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <h1 class="modal-title fs-5" id="exampleModalCenteredScrollableTitle">Заголовок модального окна</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
         </div>
         <div class="modal-body">
-          <p>This is some placeholder content to show a vertically centered modal. We’ve added some extra copy here to show how vertically centering the modal works when combined with scrollable modals. We also use some repeated line breaks to quickly extend the height of the content, thereby triggering the scrolling. When content becomes longer than the predefined max-height of modal, content will be cropped and scrollable within the modal.</p>
+          <p>Это некоторый заполняющий контент для демонстрации вертикально центрированного модального окна. Мы добавили некоторое дополнительное копирование здесь, чтобы показать, как вертикальное центрирование модального окна работает при комбинации с прокручиваемыми модальными окнами. Мы также используем некоторое повторяющееся перенос строк, чтобы быстро увеличить высоту контента, тем самым вызывая прокрутку. Когда контент становится длиннее предопределенной максимальной высоты модального окна, контент будет обрезан и прокручиваемым внутри модального окна.</p>
           <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
-          <p>Just like that.</p>
+          <p>Вот так.</p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary">Save changes</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+          <button type="button" class="btn btn-primary">Сохранить изменения</button>
         </div>
       </div>
     </div>
   </div>
 
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalCenter">Vertically centered modal</button>
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalCenteredScrollable">Vertically centered scrollable modal</button>`} />
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalCenter">Вертикально центрированное модальное окно</button>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalCenteredScrollable">Вертикально центрированное прокручиваемое модальное окно</button>`} />
 
 ```html
-<!-- Vertically centered modal -->
+<!-- Вертикально центрированное модальное окно -->
 <div class="modal-dialog modal-dialog-centered">
   ...
 </div>
 
-<!-- Vertically centered scrollable modal -->
+<!-- Вертикально центрированное прокручиваемое модальное окно -->
 <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
   ...
 </div>
 ```
 
-### Tooltips and popovers
+### Всплывающие подсказки и всплывающие окна
 
-[Tooltips]([[docsref:/components/tooltips]]) and [popovers]([[docsref:/components/popovers]]) can be placed within modals as needed. When modals are closed, any tooltips and popovers within are also automatically dismissed.
+[Подсказки]([[docsref:/components/tooltips]]) и [всплывающие окна]([[docsref:/components/popovers]]) могут быть размещены внутри модальных окон по мере необходимости. Когда модальные окна закрываются, любые подсказки и всплывающие окна внутри также автоматически закрываются.
 
 <Example showMarkup={false} code={`<div class="modal fade" id="exampleModalPopovers" tabindex="-1" aria-labelledby="exampleModalPopoversLabel" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
-          <h1 class="modal-title fs-5" id="exampleModalPopoversLabel">Modal title</h1>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <h1 class="modal-title fs-5" id="exampleModalPopoversLabel">Заголовок модального окна</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
         </div>
         <div class="modal-body">
-          <h2 class="fs-5">Popover in a modal</h2>
-          <p>This <button class="btn btn-secondary" data-bs-toggle="popover" title="Popover title" data-bs-content="Popover body content is set in this attribute." data-bs-container="#exampleModalPopovers">button</button> triggers a popover on click.</p>
+          <h2 class="fs-5">Всплывающее окно в модальном окне</h2>
+          <p>Эта <button class="btn btn-secondary" data-bs-toggle="popover" title="Заголовок всплывающего окна" data-bs-content="Содержимое всплывающего окна установлено в этом атрибуте." data-bs-container="#exampleModalPopovers">кнопка</button> запускает всплывающее окно при клике.</p>
           <hr>
-          <h2 class="fs-5">Tooltips in a modal</h2>
-          <p><a href="#" data-bs-toggle="tooltip" title="Tooltip" data-bs-container="#exampleModalPopovers">This link</a> and <a href="#" data-bs-toggle="tooltip" title="Tooltip" data-bs-container="#exampleModalPopovers">that link</a> have tooltips on hover.</p>
+          <h2 class="fs-5">Подсказки в модальном окне</h2>
+          <p><a href="#" data-bs-toggle="tooltip" title="Подсказка" data-bs-container="#exampleModalPopovers">Эта ссылка</a> и <a href="#" data-bs-toggle="tooltip" title="Подсказка" data-bs-container="#exampleModalPopovers">та ссылка</a> имеют подсказки при наведении.</p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary">Save changes</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+          <button type="button" class="btn btn-primary">Сохранить изменения</button>
         </div>
       </div>
     </div>
   </div>
 
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalPopovers">Launch demo modal</button>`} />
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalPopovers">Запустить демо модального окна</button>`} />
 
 ```html
 <div class="modal-body">
-  <h2 class="fs-5">Popover in a modal</h2>
-  <p>This <button class="btn btn-secondary" data-bs-toggle="popover" title="Popover title" data-bs-content="Popover body content is set in this attribute.">button</button> triggers a popover on click.</p>
+  <h2 class="fs-5">Всплывающее окно в модальном окне</h2>
+  <p>Эта <button class="btn btn-secondary" data-bs-toggle="popover" title="Заголовок всплывающего окна" data-bs-content="Содержимое всплывающего окна установлено в этом атрибуте.">кнопка</button> запускает всплывающее окно при клике.</p>
   <hr>
-  <h2 class="fs-5">Tooltips in a modal</h2>
-  <p><a href="#" data-bs-toggle="tooltip" title="Tooltip">This link</a> and <a href="#" data-bs-toggle="tooltip" title="Tooltip">that link</a> have tooltips on hover.</p>
+  <h2 class="fs-5">Подсказки в модальном окне</h2>
+  <p><a href="#" data-bs-toggle="tooltip" title="Подсказка">Эта ссылка</a> и <a href="#" data-bs-toggle="tooltip" title="Подсказка">та ссылка</a> имеют подсказки при наведении.</p>
 </div>
 ```
 
-### Using the grid
+### Использование сетки
 
-Utilize the Bootstrap grid system within a modal by nesting `.container-fluid` within the `.modal-body`. Then, use the normal grid system classes as you would anywhere else.
+Используйте систему сетки Bootstrap внутри модального окна, вложив `.container-fluid` внутрь `.modal-body`. Затем, используйте обычные классы системы сетки, как и везде.
 
 <div class="modal fade" id="gridSystemModal" tabindex="-1" aria-labelledby="gridModalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-5" id="gridModalLabel">Grids in modals</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-5" id="gridModalLabel">Сетки в модальных окнах</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
         <div class="container-fluid bd-example-row">
@@ -362,13 +362,13 @@ Utilize the Bootstrap grid system within a modal by nesting `.container-fluid` w
           </div>
           <div class="row">
             <div class="col-sm-9">
-              Level 1: .col-sm-9
+              Уровень 1: .col-sm-9
               <div class="row">
                 <div class="col-8 col-sm-6">
-                  Level 2: .col-8 .col-sm-6
+                  Уровень 2: .col-8 .col-sm-6
                 </div>
                 <div class="col-4 col-sm-6">
-                  Level 2: .col-4 .col-sm-6
+                  Уровень 2: .col-4 .col-sm-6
                 </div>
               </div>
             </div>
@@ -376,15 +376,15 @@ Utilize the Bootstrap grid system within a modal by nesting `.container-fluid` w
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Save changes</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+        <button type="button" class="btn btn-primary">Сохранить изменения</button>
       </div>
     </div>
   </div>
 </div>
 
 <Example showMarkup={false} code={`
-<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#gridSystemModal">Launch demo modal</button>
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#gridSystemModal">Запустить демо модального окна</button>
 `} />
 
 ```html
@@ -403,13 +403,13 @@ Utilize the Bootstrap grid system within a modal by nesting `.container-fluid` w
     </div>
     <div class="row">
       <div class="col-sm-9">
-        Level 1: .col-sm-9
+        Уровень 1: .col-sm-9
         <div class="row">
           <div class="col-8 col-sm-6">
-            Level 2: .col-8 .col-sm-6
+            Уровень 2: .col-8 .col-sm-6
           </div>
           <div class="col-4 col-sm-6">
-            Level 2: .col-4 .col-sm-6
+            Уровень 2: .col-4 .col-sm-6
           </div>
         </div>
       </div>
@@ -418,38 +418,38 @@ Utilize the Bootstrap grid system within a modal by nesting `.container-fluid` w
 </div>
 ```
 
-### Varying modal content
+### Изменение содержимого
 
-Have a bunch of buttons that all trigger the same modal with slightly different contents? Use `event.relatedTarget` and [HTML `data-bs-*` attributes](https://developer.mozilla.org/en-US/docs/Learn/HTML/Howto/Use_data_attributes) to vary the contents of the modal depending on which button was clicked.
+Есть много кнопок, которые всегда запускают одно и то же модальное окно с немного разным содержимым? Используйте `event.relatedTarget` и [HTML атрибуты `data-bs-*`](https://developer.mozilla.org/en-US/docs/Learn/HTML/Howto/Use_data_attributes) для изменения содержимого модального окна в зависимости от того, какая кнопка была нажата.
 
-Below is a live demo followed by example HTML and JavaScript. For more information, [read the modal events docs](#events) for details on `relatedTarget`.
+Ниже приведен живой пример, за которым следует пример HTML и JavaScript. Для получения дополнительной информации, [прочитайте документацию по событиям модального окна](#события) для деталей по `relatedTarget`.
 
-<Example addStackblitzJs code={`<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@mdo">Open modal for @mdo</button>
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@fat">Open modal for @fat</button>
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@getbootstrap">Open modal for @getbootstrap</button>
+<Example addStackblitzJs code={`<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@mdo">Открыть модальное окно для @mdo</button>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@fat">Открыть модальное окно для @fat</button>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@getbootstrap">Открыть модальное окно для @getbootstrap</button>
 
   <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
-          <h1 class="modal-title fs-5" id="exampleModalLabel">New message</h1>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Новое сообщение</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
         </div>
         <div class="modal-body">
           <form>
             <div class="mb-3">
-              <label for="recipient-name" class="col-form-label">Recipient:</label>
+              <label for="recipient-name" class="col-form-label">Получатель:</label>
               <input type="text" class="form-control" id="recipient-name">
             </div>
             <div class="mb-3">
-              <label for="message-text" class="col-form-label">Message:</label>
+              <label for="message-text" class="col-form-label">Сообщение:</label>
               <textarea class="form-control" id="message-text"></textarea>
             </div>
           </form>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary">Send message</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+          <button type="button" class="btn btn-primary">Отправить сообщение</button>
         </div>
       </div>
     </div>
@@ -457,22 +457,22 @@ Below is a live demo followed by example HTML and JavaScript. For more informati
 
 <JsDocs name="varying-modal-content" file="site/src/assets/partials/snippets.js" />
 
-### Toggle between modals
+### Переключение между модальными окнами
 
-Toggle between multiple modals with some clever placement of the `data-bs-target` and `data-bs-toggle` attributes. For example, you could toggle a password reset modal from within an already open sign in modal. **Please note multiple modals cannot be open at the same time**—this method simply toggles between two separate modals.
+Переключайтесь между несколькими модальными окнами с помощью нескольких атрибутов `data-bs-target` и `data-bs-toggle`. Например, вы можете переключить модальное окно сброса пароля из уже открытого модального окна входа. **Обратите внимание, что несколько модальных окон не могут быть открыты одновременно**—этот метод просто переключается между двумя отдельными модальными окнами.
 
 <Example code={`<div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h1 class="modal-title fs-5" id="exampleModalToggleLabel">Modal 1</h1>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <h1 class="modal-title fs-5" id="exampleModalToggleLabel">Модальное окно 1</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
         </div>
         <div class="modal-body">
-          Show a second modal and hide this one with the button below.
+          Показать второе модальное окно и скрыть это с помощью кнопки ниже.
         </div>
         <div class="modal-footer">
-          <button class="btn btn-primary" data-bs-target="#exampleModalToggle2" data-bs-toggle="modal">Open second modal</button>
+          <button class="btn btn-primary" data-bs-target="#exampleModalToggle2" data-bs-toggle="modal">Открыть второе модальное окно</button>
         </div>
       </div>
     </div>
@@ -481,29 +481,29 @@ Toggle between multiple modals with some clever placement of the `data-bs-target
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h1 class="modal-title fs-5" id="exampleModalToggleLabel2">Modal 2</h1>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <h1 class="modal-title fs-5" id="exampleModalToggleLabel2">Модальное окно 2</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
         </div>
         <div class="modal-body">
-          Hide this modal and show the first with the button below.
+          Скрыть это модальное окно и показать первое с помощью кнопки ниже.
         </div>
         <div class="modal-footer">
-          <button class="btn btn-primary" data-bs-target="#exampleModalToggle" data-bs-toggle="modal">Back to first</button>
+          <button class="btn btn-primary" data-bs-target="#exampleModalToggle" data-bs-toggle="modal">Назад к первому</button>
         </div>
       </div>
     </div>
   </div>
-  <button class="btn btn-primary" data-bs-target="#exampleModalToggle" data-bs-toggle="modal">Open first modal</button>`} />
+  <button class="btn btn-primary" data-bs-target="#exampleModalToggle" data-bs-toggle="modal">Открыть первое модальное окно</button>`} />
 
-### Change animation
+### Изменение анимации
 
-The `$modal-fade-transform` variable determines the transform state of `.modal-dialog` before the modal fade-in animation, the `$modal-show-transform` variable determines the transform of `.modal-dialog` at the end of the modal fade-in animation.
+Переменная `$modal-fade-transform` определяет состояние трансформации `.modal-dialog` перед анимацией появления модального окна, переменная `$modal-show-transform` определяет трансформацию `.modal-dialog` в конце анимации появления модального окна.
 
-If you want for example a zoom-in animation, you can set `$modal-fade-transform: scale(.8)`.
+Если вы хотите, например, анимацию увеличения, вы можете установить `$modal-fade-transform: scale(.8)`.
 
-### Remove animation
+### Удаление анимации
 
-For modals that simply appear rather than fade in to view, remove the `.fade` class from your modal markup.
+Для модальных окон, которые просто появляются, а не появляются, удалите класс `.fade` из вашего HTML-кода модального окна.
 
 ```html
 <div class="modal" tabindex="-1" aria-labelledby="..." aria-hidden="true">
@@ -511,36 +511,36 @@ For modals that simply appear rather than fade in to view, remove the `.fade` cl
 </div>
 ```
 
-### Dynamic heights
+### Динамическая высота
 
-If the height of a modal changes while it is open, you should call `myModal.handleUpdate()` to readjust the modal’s position in case a scrollbar appears.
+Если высота модального окна изменяется во время его открытия, вы должны вызвать `myModal.handleUpdate()` для перезаписи положения модального окна в случае появления полосы прокрутки.
 
-### Accessibility
+### Доступность
 
-Be sure to add `aria-labelledby="..."`, referencing the modal title, to `.modal`. Additionally, you may give a description of your modal dialog with `aria-describedby` on `.modal`. Note that you don’t need to add `role="dialog"` since we already add it via JavaScript.
+Убедитесь, что добавляете `aria-labelledby="..."`, ссылаясь на заголовок модального окна, к `.modal`. Кроме того, вы можете дать описание вашего модального диалогового окна с помощью `aria-describedby` на `.modal`. Обратите внимание, что вам не нужно добавлять `role="dialog"`, так как мы уже добавляем его через JavaScript.
 
-### Embedding YouTube videos
+### Встраивание YouTube видео
 
-Embedding YouTube videos in modals requires additional JavaScript not in Bootstrap to automatically stop playback and more. [See this helpful Stack Overflow post](https://stackoverflow.com/questions/18622508/bootstrap-3-and-youtube-in-modal) for more information.
+Встраивание YouTube видео в модальные окна требует дополнительного JavaScript, не входящего в Bootstrap, для автоматического остановки воспроизведения и более. [См. этот полезный пост Stack Overflow](https://stackoverflow.com/questions/18622508/bootstrap-3-and-youtube-in-modal) для получения дополнительной информации.
 
-## Optional sizes
+## Опциональные размеры
 
-Modals have three optional sizes, available via modifier classes to be placed on a `.modal-dialog`. These sizes kick in at certain breakpoints to avoid horizontal scrollbars on narrower viewports.
+Модальные окна имеют три опциональных размера, доступных через модификаторы классов, размещаемые на `.modal-dialog`. Эти размеры активируются на определенных точках перехода для избегания горизонтальных полос прокрутки на узких экранах.
 
 <BsTable>
-| Size | Class | Modal max-width
+| Размер | Класс | Максимальная ширина модального окна
 | --- | --- | --- |
-| Small | `.modal-sm` | `300px` |
-| Default | <span class="text-body-secondary">None</span> | `500px` |
-| Large | `.modal-lg` | `800px` |
-| Extra large | `.modal-xl` | `1140px` |
+| Маленький | `.modal-sm` | `300px` |
+| По умолчанию | <span class="text-body-secondary">None</span> | `500px` |
+| Большой | `.modal-lg` | `800px` |
+| Очень большой | `.modal-xl` | `1140px` |
 </BsTable>
 
-Our default modal without modifier class constitutes the “medium” size modal.
+Нашем модальном окне по умолчанию без модификатора класса приходится на "средний" размер модального окна.
 
-<Example showMarkup={false} code={`<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalXl">Extra large modal</button>
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalLg">Large modal</button>
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalSm">Small modal</button>`} />
+<Example showMarkup={false} code={`<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalXl">Очень большое модальное окно</button>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalLg">Большое модальное окно</button>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalSm">Маленькое модальное окно</button>`} />
 
 ```html
 <div class="modal-dialog modal-xl">...</div>
@@ -552,8 +552,8 @@ Our default modal without modifier class constitutes the “medium” size modal
   <div class="modal-dialog modal-xl">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-4" id="exampleModalXlLabel">Extra large modal</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-4" id="exampleModalXlLabel">Очень большое модальное окно</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
         ...
@@ -566,8 +566,8 @@ Our default modal without modifier class constitutes the “medium” size modal
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-4" id="exampleModalLgLabel">Large modal</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-4" id="exampleModalLgLabel">Большое модальное окно</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
         ...
@@ -580,8 +580,8 @@ Our default modal without modifier class constitutes the “medium” size modal
   <div class="modal-dialog modal-sm">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-4" id="exampleModalSmLabel">Small modal</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-4" id="exampleModalSmLabel">Маленькое модальное окно</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
         ...
@@ -590,14 +590,14 @@ Our default modal without modifier class constitutes the “medium” size modal
   </div>
 </div>
 
-## Fullscreen Modal
+## Модальное окно в полноэкранном режиме
 
-Another override is the option to pop up a modal that covers the user viewport, available via modifier classes that are placed on a `.modal-dialog`.
+Еще один переопределение — это возможность открытия модального окна, которое покрывает пользовательский вид, доступное через модификаторы классов, размещаемые на `.modal-dialog`.
 
 <BsTable>
-| Class | Availability |
+| Класс | Доступность |
 | --- | --- |
-| `.modal-fullscreen` | Always |
+| `.modal-fullscreen` | Всегда |
 | `.modal-fullscreen-sm-down` | `576px` |
 | `.modal-fullscreen-md-down` | `768px` |
 | `.modal-fullscreen-lg-down` | `992px` |
@@ -605,12 +605,12 @@ Another override is the option to pop up a modal that covers the user viewport, 
 | `.modal-fullscreen-xxl-down` | `1400px` |
 </BsTable>
 
-<Example showMarkup={false} code={`<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalFullscreen">Full screen</button>
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalFullscreenSm">Full screen below sm</button>
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalFullscreenMd">Full screen below md</button>
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalFullscreenLg">Full screen below lg</button>
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalFullscreenXl">Full screen below xl</button>
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalFullscreenXxl">Full screen below xxl</button>`} />
+<Example showMarkup={false} code={`<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalFullscreen">Полный экран</button>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalFullscreenSm">Полный экран ниже sm</button>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalFullscreenMd">Полный экран ниже md</button>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalFullscreenLg">Полный экран ниже lg</button>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalFullscreenXl">Полный экран ниже xl</button>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalFullscreenXxl">Полный экран ниже xxl</button>`} />
 
 ```html
 <!-- Full screen modal -->
@@ -623,14 +623,14 @@ Another override is the option to pop up a modal that covers the user viewport, 
   <div class="modal-dialog modal-fullscreen">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-4" id="exampleModalFullscreenLabel">Full screen modal</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-4" id="exampleModalFullscreenLabel">Модальное окно в полноэкранном режиме</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
         ...
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
       </div>
     </div>
   </div>
@@ -640,14 +640,14 @@ Another override is the option to pop up a modal that covers the user viewport, 
   <div class="modal-dialog modal-fullscreen-sm-down">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-4" id="exampleModalFullscreenSmLabel">Full screen below sm</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-4" id="exampleModalFullscreenSmLabel">Полный экран ниже sm</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
         ...
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
       </div>
     </div>
   </div>
@@ -657,14 +657,14 @@ Another override is the option to pop up a modal that covers the user viewport, 
   <div class="modal-dialog modal-fullscreen-md-down">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-4" id="exampleModalFullscreenMdLabel">Full screen below md</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-4" id="exampleModalFullscreenMdLabel">Полный экран ниже md</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
         ...
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
       </div>
     </div>
   </div>
@@ -674,14 +674,14 @@ Another override is the option to pop up a modal that covers the user viewport, 
   <div class="modal-dialog modal-fullscreen-lg-down">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-4" id="exampleModalFullscreenLgLabel">Full screen below lg</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-4" id="exampleModalFullscreenLgLabel">Полный экран ниже lg</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
         ...
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
       </div>
     </div>
   </div>
@@ -691,14 +691,14 @@ Another override is the option to pop up a modal that covers the user viewport, 
   <div class="modal-dialog modal-fullscreen-xl-down">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-4" id="exampleModalFullscreenXlLabel">Full screen below xl</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-4" id="exampleModalFullscreenXlLabel">Полный экран ниже xl</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
         ...
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
       </div>
     </div>
   </div>
@@ -708,14 +708,14 @@ Another override is the option to pop up a modal that covers the user viewport, 
   <div class="modal-dialog modal-fullscreen-xxl-down">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-4" id="exampleModalFullscreenXxlLabel">Full screen below xxl</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title fs-4" id="exampleModalFullscreenXxlLabel">Полный экран ниже xxl</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
       </div>
       <div class="modal-body">
         ...
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
       </div>
     </div>
   </div>
@@ -723,77 +723,77 @@ Another override is the option to pop up a modal that covers the user viewport, 
 
 ## CSS
 
-### Variables
+### Переменные
 
 <AddedIn version="5.2.0" />
 
-As part of Bootstrap’s evolving CSS variables approach, modals now use local CSS variables on `.modal` and `.modal-backdrop` for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.
+В рамках эволюционного подхода к переменным CSS Bootstrap, модальные окна теперь используют локальные переменные CSS на `.modal` и `.modal-backdrop` для улучшенной настройки в реальном времени. Значения для переменных CSS устанавливаются через Sass, поэтому настройка Sass все еще поддерживается, тоже.
 
 <ScssDocs name="modal-css-vars" file="scss/_modal.scss" />
 
 <ScssDocs name="modal-backdrop-css-vars" file="scss/_modal.scss" />
 
-### Sass variables
+### Переменные Sass
 
 <ScssDocs name="modal-variables" file="scss/_variables.scss" />
 
 ### Sass loops
 
-[Responsive fullscreen modals](#fullscreen-modal) are generated via the `$breakpoints` map and a loop in `scss/_modal.scss`.
+[Отзывчивые модальные окна в полноэкранном режиме](#модальное-окно-в-полноэкранном-режиме) генерируются через карту `$breakpoints` и цикл в `scss/_modal.scss`.
 
 <ScssDocs name="modal-fullscreen-loop" file="scss/_modal.scss" />
 
-## Usage
+## Использование
 
-The modal plugin toggles your hidden content on demand, via data attributes or JavaScript. It also overrides default scrolling behavior and generates a `.modal-backdrop` to provide a click area for dismissing shown modals when clicking outside the modal.
+Плагин модального окна переключает ваше скрытое содержимое по требованию, через атрибуты данных или JavaScript. Он также переопределяет поведение прокрутки по умолчанию и генерирует `.modal-backdrop` для предоставления области для закрытия показанных модальных окон при клике вне модального окна.
 
-### Via data attributes
+### Через атрибуты данных
 
-#### Toggle
+#### Переключение
 
-Activate a modal without writing JavaScript. Set `data-bs-toggle="modal"` on a controller element, like a button, along with a `data-bs-target="#foo"` or `href="#foo"` to target a specific modal to toggle.
+Активируйте модальное окно без написания JavaScript. Установите `data-bs-toggle="modal"` на элементе управления, например, кнопку, вместе с `data-bs-target="#foo"` или `href="#foo"` для указания конкретного модального окна для переключения.
 
 ```html
-<button type="button" data-bs-toggle="modal" data-bs-target="#myModal">Launch modal</button>
+<button type="button" data-bs-toggle="modal" data-bs-target="#myModal">Запустить модальное окно</button>
 ```
 
-#### Dismiss
+#### Отмена
 
 <JsDismiss name="modal" />
 
 <Callout type="warning">
-While both ways to dismiss a modal are supported, keep in mind that dismissing from outside a modal does not match the [ARIA Authoring Practices Guide dialog (modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialogmodal/). Do this at your own risk.
+Хотя оба способа закрытия модального окна поддерживаются, помните, что закрытие из вне модального окна не соответствует [паттерну диалогового окна (модального окна) ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/patterns/dialogmodal/). Делайте это на свой страх и риск.
 </Callout>
 
-### Via JavaScript
+### Через JavaScript
 
-Create a modal with a single line of JavaScript:
+Создайте модальное окно с одной строкой JavaScript:
 
 ```js
 const myModal = new bootstrap.Modal(document.getElementById('myModal'), options)
-// or
+// или
 const myModalAlternative = new bootstrap.Modal('#myModal', options)
 ```
 
-### Options
+### Опции
 
 <JsDataAttributes />
 
 <BsTable>
-| Name | Type | Default | Description |
+| Имя | Тип | По умолчанию | Описание |
 | --- | --- | --- | --- |
-| `backdrop` | boolean, `’static'` | `true` | Includes a modal-backdrop element. Alternatively, specify `static` for a backdrop which doesn’t close the modal when clicked. |
-| `focus` | boolean | `true` | Puts the focus on the modal when initialized. |
-| `keyboard` | boolean | `true` | Closes the modal when escape key is pressed. |
+| `backdrop` | boolean, `’static'` | `true` | Включает элемент `modal-backdrop`. В качестве альтернативы, укажите `static`, чтобы сделать фон, который не закрывает модальное окно при нажатии. |
+| `focus` | boolean | `true` | Устанавливает фокус на модальное окно при инициализации. |
+| `keyboard` | boolean | `true` | Закрывает модальное окно при нажатии клавиши Escape. |
 </BsTable>
 
-### Methods
+### Методы
 
 <Callout name="danger-async-methods" type="danger" />
 
-#### Passing options
+#### Передача опций
 
-Activates your content as a modal. Accepts an optional options `object`.
+Активирует ваше содержимое как модальное окно. Принимает необязательный объект опций.
 
 ```js
 const myModal = new bootstrap.Modal('#myModal', {
@@ -802,34 +802,34 @@ const myModal = new bootstrap.Modal('#myModal', {
 ```
 
 <BsTable>
-| Method | Description |
+| Метод | Описание |
 | --- | --- |
-| `dispose` | Destroys an element’s modal. (Removes stored data on the DOM element) |
-| `getInstance` | _Static_ method which allows you to get the modal instance associated with a DOM element. |
-| `getOrCreateInstance` | _Static_ method which allows you to get the modal instance associated with a DOM element, or create a new one in case it wasn’t initialized. |
-| `handleUpdate` | Manually readjust the modal’s position if the height of a modal changes while it is open (i.e. in case a scrollbar appears). |
-| `hide` | Manually hides a modal. **Returns to the caller before the modal has actually been hidden** (i.e. before the `hidden.bs.modal` event occurs). |
-| `show` | Manually opens a modal. **Returns to the caller before the modal has actually been shown** (i.e. before the `shown.bs.modal` event occurs). Also, you can pass a DOM element as an argument that can be received in the modal events (as the `relatedTarget` property). (i.e. `const modalToggle = document.getElementById('toggleMyModal'); myModal.show(modalToggle)`. |
-| `toggle` | Manually toggles a modal. **Returns to the caller before the modal has actually been shown or hidden** (i.e. before the `shown.bs.modal` or `hidden.bs.modal` event occurs). |
+| `dispose` | Уничтожает модальное окно элемента. (Удаляет хранимую информацию на DOM-элементе) |
+| `getInstance` | _Статический_ метод, который позволяет получить экземпляр модального окна, связанный с DOM-элементом. |
+| `getOrCreateInstance` | _Статический_ метод, который позволяет получить экземпляр модального окна, связанный с DOM-элементом, или создать новый, если он не был инициализирован. |
+| `handleUpdate` | Ручное перечисление положения модального окна, если высота модального окна изменяется во время его открытия (т.е. в случае появления полосы прокрутки). |
+| `hide` | Ручное скрытие модального окна. **Возвращает вызывающему объекту до того, как модальное окно фактически скрыто** (т.е. до события `hidden.bs.modal`). |
+| `show` | Ручное открытие модального окна. **Возвращает вызывающему объекту до того, как модальное окно фактически открыто** (т.е. до события `shown.bs.modal`). Также вы можете передать DOM-элемент в качестве аргумента, который может быть получен в событиях модального окна (как свойство `relatedTarget`). (т.е. `const modalToggle = document.getElementById('toggleMyModal'); myModal.show(modalToggle)`. |
+| `toggle` | Ручное переключение модального окна. **Возвращает вызывающему объекту до того, как модальное окно фактически показано или скрыто** (т.е. до события `shown.bs.modal` или `hidden.bs.modal`). |
 </BsTable>
 
-### Events
+### События
 
-Bootstrap’s modal class exposes a few events for hooking into modal functionality. All modal events are fired at the modal itself (i.e. at the `<div class="modal">`).
+Класс Bootstrap модального окна предоставляет несколько событий для прикрепления к функциональности модального окна. Все события модального окна срабатывают на самом `<div class="modal">`.
 
 <BsTable>
-| Event | Description |
+| Событие | Описание |
 | --- | --- |
-| `hide.bs.modal` | This event is fired immediately when the `hide` instance method has been called. Can be prevented by calling `event.preventDefault()`. See [JavaScript events documentation]([[docsref:/getting-started/javascript#events]]) for more details on event prevention. |
-| `hidden.bs.modal` | This event is fired when the modal has finished being hidden from the user (will wait for CSS transitions to complete). |
-| `hidePrevented.bs.modal` | This event is fired when the modal is shown, its backdrop is `static` and a click outside of the modal is performed. The event is also fired when the escape key is pressed and the `keyboard` option is set to `false`. |
-| `show.bs.modal` | This event fires immediately when the `show` instance method is called. If caused by a click, the clicked element is available as the `relatedTarget` property of the event. |
-| `shown.bs.modal` | This event is fired when the modal has been made visible to the user (will wait for CSS transitions to complete). If caused by a click, the clicked element is available as the `relatedTarget` property of the event. |
+| `hide.bs.modal` | Это событие срабатывает сразу после вызова метода `hide` экземпляра. Можно предотвратить, вызвав `event.preventDefault()`. См. [документацию по событиям JavaScript]([[docsref:/getting-started/javascript#events]]) для получения дополнительной информации о предотвращении событий. |
+| `hidden.bs.modal` | Это событие срабатывает, когда модальное окно полностью скрыто от пользователя (будет ждать завершения переходов CSS). |
+| `hidePrevented.bs.modal` | Это событие срабатывает, когда модальное окно показывается, его фон `static` и выполняется клик вне модального окна. Событие также срабатывает, когда нажимается клавиша Escape и опция `keyboard` установлена в `false`. |
+| `show.bs.modal` | Это событие срабатывает сразу после вызова метода `show` экземпляра. Если вызвано по клику, кликнутый элемент доступен как свойство `relatedTarget` события. |
+| `shown.bs.modal` | Это событие срабатывает, когда модальное окно сделано видимым для пользователя (будет ждать завершения переходов CSS). Если вызвано по клику, кликнутый элемент доступен как свойство `relatedTarget` события. |
 </BsTable>
 
 ```js
 const myModalEl = document.getElementById('myModal')
 myModalEl.addEventListener('hidden.bs.modal', event => {
-  // do something...
+  // сделать что-то...
 })
 ```

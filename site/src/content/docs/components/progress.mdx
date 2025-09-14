@@ -1,24 +1,24 @@
 ---
-title: Progress
-description: Documentation and examples for using Bootstrap custom progress bars featuring support for stacked bars, animated backgrounds, and text labels.
+title: Прогресс
+description: Документация и примеры использования пользовательских индикаторов прогресса Bootstrap с поддержкой многослойных полос, анимированных фонов и текстовых меток.
 toc: true
 ---
 
 <Callout>
-**New markup in v5.3.0 —** We’ve deprecated the previous HTML structure for progress bars and replaced it with a more accessible one. The previous structure will continue to work until v6. [See what’s changed in our migration guide.]([[docsref:/migration#improved-markup-for-progress-bars]])
+**Новая разметка в v5.3.0 —** Мы объявили устаревшей предыдущую HTML структуру для индикаторов прогресса и заменили её на более доступную. Предыдущая структура будет продолжать работать до v6. [Посмотрите, что изменилось в нашем руководстве по миграции.]([[docsref:/migration#improved-markup-for-progress-bars]])
 </Callout>
 
-## How it works
+## Как это работает
 
-Progress components are built with two HTML elements, some CSS to set the width, and a few attributes. We don’t use [the HTML5 `<progress>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress), ensuring you can stack progress bars, animate them, and place text labels over them.
+Компоненты прогресса построены с двумя HTML элементами, некоторым CSS для установки ширины и несколькими атрибутами. Мы не используем [HTML5 элемент `<progress>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress), гарантируя, что вы можете складывать индикаторы прогресса, анимировать их и размещать текстовые метки поверх них.
 
-- We use the `.progress` as a wrapper to indicate the max value of the progress bar.
-- The `.progress` wrapper also requires a `role="progressbar"` and `aria` attributes to make it accessible, including an accessible name (using `aria-label`, `aria-labelledby`, or similar).
-- We use the inner `.progress-bar` purely for the visual bar and label.
-- The `.progress-bar` requires an inline style, utility class, or custom CSS to set its width.
-- We provide a special `.progress-stacked` class to create multiple/stacked progress bars.
+- Мы используем `.progress` как обертку для указания максимального значения индикатора прогресса.
+- Обертка `.progress` также требует `role="progressbar"` и `aria` атрибуты, чтобы сделать её доступной, включая доступное имя (используя `aria-label`, `aria-labelledby` или аналогичные).
+- Мы используем внутренний `.progress-bar` исключительно для визуальной полосы и метки.
+- `.progress-bar` требует встроенного стиля, утилитарного класса или пользовательского CSS для установки его ширины.
+- Мы предоставляем специальный класс `.progress-stacked` для создания множественных/многослойных индикаторов прогресса.
 
-Put that all together, and you have the following examples.
+Собрав все это вместе, вы получите следующие примеры.
 
 <Example code={`<div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
     <div class="progress-bar" style="width: 0%"></div>
@@ -36,19 +36,19 @@ Put that all together, and you have the following examples.
     <div class="progress-bar" style="width: 100%"></div>
   </div>`} />
 
-## Bar sizing
+## Размер полосы
 
-### Width
+### Ширина
 
-Bootstrap provides a handful of [utilities for setting width]([[docsref:/utilities/sizing]]). Depending on your needs, these may help with quickly configuring the width of the `.progress-bar`.
+Bootstrap предоставляет множество [утилит для установки ширины]([[docsref:/utilities/sizing]]). В зависимости от ваших потребностей, они могут помочь с быстрой настройкой ширины `.progress-bar`.
 
 <Example code={`<div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
     <div class="progress-bar w-75"></div>
   </div>`} />
 
-### Height
+### Высота
 
-You only set a `height` value on the `.progress` container, so if you change that value, the inner `.progress-bar` will automatically resize accordingly.
+Вы устанавливаете значение `height` только на контейнере `.progress`, поэтому если вы измените это значение, внутренний `.progress-bar` автоматически изменит размер соответственно.
 
 <Example code={`<div class="progress" role="progressbar" aria-label="Example 1px high" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="height: 1px">
     <div class="progress-bar" style="width: 25%"></div>
@@ -57,27 +57,27 @@ You only set a `height` value on the `.progress` container, so if you change tha
     <div class="progress-bar" style="width: 25%"></div>
   </div>`} />
 
-## Labels
+## Метки
 
-Add labels to your progress bars by placing text within the `.progress-bar`.
+Добавьте метки к вашим индикаторам прогресса, разместив текст внутри `.progress-bar`.
 
 <Example code={`<div class="progress" role="progressbar" aria-label="Example with label" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
     <div class="progress-bar" style="width: 25%">25%</div>
   </div>`} />
 
-### Long labels
+### Длинные метки
 
-Note that by default, the content inside the `.progress-bar` is controlled with `overflow: hidden`, so it doesn’t bleed out of the bar. If your progress bar is shorter than its label, the content will be capped and may become unreadable. To change this behavior, you can use `.overflow-visible` from the [overflow utilities]([[docsref:/utilities/overflow]]).
+Обратите внимание, что по умолчанию содержимое внутри `.progress-bar` контролируется с помощью `overflow: hidden`, поэтому оно не выходит за пределы полосы. Если ваш индикатор прогресса короче своей метки, содержимое будет обрезано и может стать нечитаемым. Чтобы изменить это поведение, вы можете использовать `.overflow-visible` из [утилит overflow]([[docsref:/utilities/overflow]]).
 
 <Callout type="warning">
-Labels longer than the progress bar within may not be fully accessible using this method because it relies on the text color having the correct contrast ratio with both the `.progress` and `.progress-bar` background colors. Use caution when implementing this example.
+Метки длиннее, чем индикатор прогресса, могут быть не полностью доступными при использовании этого метода, поскольку он полагается на то, что цвет текста имеет правильное соотношение контрастности как с фоновыми цветами `.progress`, так и `.progress-bar`. Будьте осторожны при реализации этого примера.
 
-If the text can overlap the progress bar, we often recommend displaying the label outside of the progress bar for better accessibility.
+Если текст может перекрывать индикатор прогресса, мы часто рекомендуем отображать метку вне индикатора прогресса для лучшей доступности.
 </Callout>
 
-## Backgrounds
+## Фоны
 
-Use background utility classes to change the appearance of individual progress bars.
+Используйте утилитарные классы фона для изменения внешнего вида отдельных индикаторов прогресса.
 
 <Example code={`<div class="progress" role="progressbar" aria-label="Success example" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
     <div class="progress-bar bg-success" style="width: 25%"></div>
@@ -94,7 +94,7 @@ Use background utility classes to change the appearance of individual progress b
 
 <Callout name="warning-color-assistive-technologies" />
 
-If you’re adding labels to progress bars with a custom background color, make sure to also set an appropriate [text color]([[docsref:/utilities/colors#colors]]), so the labels remain readable and have sufficient contrast. We recommend using the [color and background]([[docsref:/helpers/color-background]]) helper classes.
+Если вы добавляете метки к индикаторам прогресса с пользовательским цветом фона, убедитесь, что также установили подходящий [цвет текста]([[docsref:/utilities/colors#colors]]), чтобы метки оставались читаемыми и имели достаточный контраст. Мы рекомендуем использовать вспомогательные классы [цвета и фона]([[docsref:/helpers/color-background]]).
 
 <Example code={`<div class="progress" role="progressbar" aria-label="Success example" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
     <div class="progress-bar text-bg-success" style="width: 25%">25%</div>
@@ -109,9 +109,9 @@ If you’re adding labels to progress bars with a custom background color, make 
     <div class="progress-bar text-bg-danger" style="width: 100%">100%</div>
   </div>`} />
 
-## Multiple bars
+## Множественные полосы
 
-You can include multiple progress components inside a container with `.progress-stacked` to create a single stacked progress bar. Note that in this case, the styling to set the visual width of the progress bar *must* be applied to the `.progress` elements, rather than the `.progress-bar`s.
+Вы можете включить несколько компонентов прогресса внутри контейнера с `.progress-stacked`, чтобы создать единый многослойный индикатор прогресса. Обратите внимание, что в этом случае стилизация для установки визуальной ширины индикатора прогресса *должна* применяться к элементам `.progress`, а не к `.progress-bar`.
 
 <Example code={`<div class="progress-stacked">
     <div class="progress" role="progressbar" aria-label="Segment one" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100" style="width: 15%">
@@ -125,9 +125,9 @@ You can include multiple progress components inside a container with `.progress-
     </div>
   </div>`} />
 
-## Striped
+## Полосатые
 
-Add `.progress-bar-striped` to any `.progress-bar` to apply a stripe via CSS gradient over the progress bar’s background color.
+Добавьте `.progress-bar-striped` к любому `.progress-bar`, чтобы применить полоски через CSS градиент поверх фонового цвета индикатора прогресса.
 
 <Example code={`<div class="progress" role="progressbar" aria-label="Default striped example" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
     <div class="progress-bar progress-bar-striped" style="width: 10%"></div>
@@ -145,9 +145,9 @@ Add `.progress-bar-striped` to any `.progress-bar` to apply a stripe via CSS gra
     <div class="progress-bar progress-bar-striped bg-danger" style="width: 100%"></div>
   </div>`} />
 
-## Animated stripes
+## Анимированные полоски
 
-The striped gradient can also be animated. Add `.progress-bar-animated` to `.progress-bar` to animate the stripes right to left via CSS3 animations.
+Полосатый градиент также может быть анимирован. Добавьте `.progress-bar-animated` к `.progress-bar`, чтобы анимировать полоски справа налево через CSS3 анимации.
 
 <Example code={`<div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
     <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
@@ -155,20 +155,20 @@ The striped gradient can also be animated. Add `.progress-bar-animated` to `.pro
 
 ## CSS
 
-### Variables
+### Переменные
 
 <AddedIn version="5.2.0" />
 
-As part of Bootstrap’s evolving CSS variables approach, progress bars now use local CSS variables on `.progress` for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.
+В рамках развивающегося подхода Bootstrap к CSS переменным, индикаторы прогресса теперь используют локальные CSS переменные на `.progress` для улучшенной настройки в реальном времени. Значения для CSS переменных устанавливаются через Sass, поэтому настройка Sass также поддерживается.
 
 <ScssDocs name="progress-css-vars" file="scss/_progress.scss" />
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="progress-variables" file="scss/_variables.scss" />
 
-### Keyframes
+### Ключевые кадры
 
-Used for creating the CSS animations for `.progress-bar-animated`. Included in `scss/_progress-bar.scss`.
+Используется для создания CSS анимаций для `.progress-bar-animated`. Включено в `scss/_progress-bar.scss`.
 
 <ScssDocs name="progress-keyframes" file="scss/_progress.scss" />

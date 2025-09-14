@@ -1,163 +1,163 @@
 ---
-title: Cards
-description: Bootstrap’s cards provide a flexible and extensible content container with multiple variants and options.
+title: Карточки
+description: Карточки Bootstrap предоставляют гибкий и расширяемый контейнер содержимого с множественными вариантами и опциями.
 toc: true
 ---
 
 import { getData } from '@libs/data'
 
-## About
+## О карточках
 
-A **card** is a flexible and extensible content container. It includes options for headers and footers, a wide variety of content, contextual background colors, and powerful display options. If you’re familiar with Bootstrap 3, cards replace our old panels, wells, and thumbnails. Similar functionality to those components is available as modifier classes for cards.
+**Карточка** - это гибкий и расширяемый контейнер содержимого. Она включает опции для заголовков и подвалов, широкое разнообразие содержимого, контекстные цвета фона и мощные опции отображения. Если вы знакомы с Bootstrap 3, карточки заменяют наши старые панели, колодцы и миниатюры. Аналогичная функциональность этим компонентам доступна как модификаторные классы для карточек.
 
-## Example
+## Пример
 
-Cards are built with as little markup and styles as possible, but still manage to deliver a ton of control and customization. Built with flexbox, they offer easy alignment and mix well with other Bootstrap components. They have no `margin` by default, so use [spacing utilities]([[docsref:/utilities/spacing]]) as needed.
+Карточки построены с минимальной разметкой и стилями, но все же умудряются предоставить тонну контроля и настройки. Построенные с flexbox, они предлагают легкое выравнивание и хорошо смешиваются с другими компонентами Bootstrap. У них нет `margin` по умолчанию, поэтому используйте [утилиты отступов]([[docsref:/utilities/spacing]]) по мере необходимости.
 
-Below is an example of a basic card with mixed content and a fixed width. Cards have no fixed width to start, so they’ll naturally fill the full width of its parent element. This is easily customized with our various [sizing options](#sizing).
+ Ниже приведен пример базовой карточки со смешанным содержимым и фиксированной шириной. Карточки не имеют фиксированной ширины для начала, поэтому они естественно заполняют полную ширину своего родительского элемента. Это легко настраивается с помощью наших различных [опций размеров](#sizing).
 
 <Example code={`<div class="card" style="width: 18rem;">
-    <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
+    <Placeholder width="100%" height="180" class="card-img-top" text="Колпачок изображения" />
     <div class="card-body">
-      <h5 class="card-title">Card title</h5>
-      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <h5 class="card-title">Заголовок карточки</h5>
+      <p class="card-text">Немного быстрого примера текста для построения на заголовке карточки и составления основной части содержимого карточки.</p>
+      <a href="#" class="btn btn-primary">Куда-то пойти</a>
     </div>
   </div>`} />
 
-## Content types
+## Типы содержимого
 
-Cards support a wide variety of content, including images, text, list groups, links, and more. Below are examples of what’s supported.
+Карточки поддерживают широкое разнообразие содержимого, включая изображения, текст, группы списков, ссылки и многое другое. Ниже приведены примеры того, что поддерживается.
 
-### Body
+### Тело
 
-The building block of a card is the `.card-body`. Use it whenever you need a padded section within a card.
+Строительным блоком карточки является `.card-body`. Используйте его всякий раз, когда вам нужен отступный раздел внутри карточки.
 
 <Example code={`<div class="card">
     <div class="card-body">
-      This is some text within a card body.
+      Это некоторый текст внутри тела карточки.
     </div>
   </div>`} />
 
-### Titles, text, and links
+### Заголовки, текст и ссылки
 
-Card titles are used by adding `.card-title` to a `<h*>` tag. In the same way, links are added and placed next to each other by adding `.card-link` to an `<a>` tag.
+Заголовки карточек используются путем добавления `.card-title` к тегу `<h*>`. Точно так же ссылки добавляются и размещаются рядом друг с другом путем добавления `.card-link` к тегу `<a>`.
 
-Subtitles are used by adding a `.card-subtitle` to a `<h*>` tag. If the `.card-title` and the `.card-subtitle` items are placed in a `.card-body` item, the card title and subtitle are aligned nicely.
+Подзаголовки используются путем добавления `.card-subtitle` к тегу `<h*>`. Если элементы `.card-title` и `.card-subtitle` размещены в элементе `.card-body`, заголовок и подзаголовок карточки красиво выровнены.
 
 <Example code={`<div class="card" style="width: 18rem;">
     <div class="card-body">
-      <h5 class="card-title">Card title</h5>
-      <h6 class="card-subtitle mb-2 text-body-secondary">Card subtitle</h6>
-      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-      <a href="#" class="card-link">Card link</a>
-      <a href="#" class="card-link">Another link</a>
+      <h5 class="card-title">Заголовок карточки</h5>
+      <h6 class="card-subtitle mb-2 text-body-secondary">Подзаголовок карточки</h6>
+      <p class="card-text">Немного быстрого примера текста для построения на заголовке карточки и составления основной части содержимого карточки.</p>
+      <a href="#" class="card-link">Ссылка карточки</a>
+      <a href="#" class="card-link">Другая ссылка</a>
     </div>
   </div>`} />
 
-### Images
+### Изображения
 
-`.card-img-top` and `.card-img-bottom` respectively set the top and bottom corners rounded to match the card’s borders. With `.card-text`, text can be added to the card. Text within `.card-text` can also be styled with the standard HTML tags.
+`.card-img-top` и `.card-img-bottom` соответственно устанавливают верхние и нижние углы скругленными, чтобы соответствовать границам карточки. С `.card-text` можно добавить текст к карточке. Текст внутри `.card-text` также можно стилизовать стандартными HTML тегами.
 
 <Example code={`<div class="card" style="width: 18rem;">
-    <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
+    <Placeholder width="100%" height="180" class="card-img-top" text="Колпачок изображения" />
     <div class="card-body">
-      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+      <p class="card-text">Немного быстрого примера текста для построения на заголовке карточки и составления основной части содержимого карточки.</p>
     </div>
   </div>`} />
 
-### List groups
+### Группы списков
 
-Create lists of content in a card with a flush list group.
+Создавайте списки содержимого в карточке с помощью группы списков без отступов.
 
 <Example code={`<div class="card" style="width: 18rem;">
     <ul class="list-group list-group-flush">
-      <li class="list-group-item">An item</li>
-      <li class="list-group-item">A second item</li>
-      <li class="list-group-item">A third item</li>
+      <li class="list-group-item">Элемент</li>
+      <li class="list-group-item">Второй элемент</li>
+      <li class="list-group-item">Третий элемент</li>
     </ul>
   </div>`} />
 
 <Example code={`<div class="card" style="width: 18rem;">
     <div class="card-header">
-      Featured
+      Рекомендуемое
     </div>
     <ul class="list-group list-group-flush">
-      <li class="list-group-item">An item</li>
-      <li class="list-group-item">A second item</li>
-      <li class="list-group-item">A third item</li>
+      <li class="list-group-item">Элемент</li>
+      <li class="list-group-item">Второй элемент</li>
+      <li class="list-group-item">Третий элемент</li>
     </ul>
   </div>`} />
 
 <Example code={`<div class="card" style="width: 18rem;">
     <ul class="list-group list-group-flush">
-      <li class="list-group-item">An item</li>
-      <li class="list-group-item">A second item</li>
-      <li class="list-group-item">A third item</li>
+      <li class="list-group-item">Элемент</li>
+      <li class="list-group-item">Второй элемент</li>
+      <li class="list-group-item">Третий элемент</li>
     </ul>
     <div class="card-footer">
-      Card footer
+      Подвал карточки
     </div>
   </div>`} />
 
-### Kitchen sink
+### Кухонная мойка
 
-Mix and match multiple content types to create the card you need, or throw everything in there. Shown below are image styles, blocks, text styles, and a list group—all wrapped in a fixed-width card.
+Смешивайте и сочетайте множественные типы содержимого для создания карточки, которая вам нужна, или бросайте все туда. Показано ниже стили изображений, блоки, стили текста и группа списков — все обернуто в карточку фиксированной ширины.
 
 <Example code={`<div class="card" style="width: 18rem;">
-    <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
+    <Placeholder width="100%" height="180" class="card-img-top" text="Колпачок изображения" />
     <div class="card-body">
-      <h5 class="card-title">Card title</h5>
-      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+      <h5 class="card-title">Заголовок карточки</h5>
+      <p class="card-text">Немного быстрого примера текста для построения на заголовке карточки и составления основной части содержимого карточки.</p>
     </div>
     <ul class="list-group list-group-flush">
-      <li class="list-group-item">An item</li>
-      <li class="list-group-item">A second item</li>
-      <li class="list-group-item">A third item</li>
+      <li class="list-group-item">Элемент</li>
+      <li class="list-group-item">Второй элемент</li>
+      <li class="list-group-item">Третий элемент</li>
     </ul>
     <div class="card-body">
-      <a href="#" class="card-link">Card link</a>
-      <a href="#" class="card-link">Another link</a>
+      <a href="#" class="card-link">Ссылка карточки</a>
+      <a href="#" class="card-link">Другая ссылка</a>
     </div>
   </div>`} />
 
-### Header and footer
+### Заголовок и подвал
 
-Add an optional header and/or footer within a card.
+Добавьте необязательный заголовок и/или подвал внутри карточки.
 
 <Example code={`<div class="card">
     <div class="card-header">
-      Featured
+      Рекомендуемое
     </div>
     <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
-      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <h5 class="card-title">Особое обращение к заголовку</h5>
+      <p class="card-text">С поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
+      <a href="#" class="btn btn-primary">Куда-то пойти</a>
     </div>
   </div>`} />
 
-Card headers can be styled by adding `.card-header` to `<h*>` elements.
+Заголовки карточек можно стилизовать, добавив `.card-header` к элементам `<h*>`.
 
 <Example code={`<div class="card">
-    <h5 class="card-header">Featured</h5>
+    <h5 class="card-header">Рекомендуемое</h5>
     <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
-      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <h5 class="card-title">Особое обращение к заголовку</h5>
+      <p class="card-text">С поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
+      <a href="#" class="btn btn-primary">Куда-то пойти</a>
     </div>
   </div>`} />
 
 <Example code={`<div class="card">
     <div class="card-header">
-      Quote
+      Цитата
     </div>
     <div class="card-body">
       <figure>
         <blockquote class="blockquote">
-          <p>A well-known quote, contained in a blockquote element.</p>
+          <p>Известная цитата, содержащаяся в элементе blockquote.</p>
         </blockquote>
         <figcaption class="blockquote-footer">
-          Someone famous in <cite title="Source Title">Source Title</cite>
+          Кто-то известный в <cite title="Название источника">Название источника</cite>
         </figcaption>
       </figure>
     </div>
@@ -165,129 +165,129 @@ Card headers can be styled by adding `.card-header` to `<h*>` elements.
 
 <Example code={`<div class="card text-center">
     <div class="card-header">
-      Featured
+      Рекомендуемое
     </div>
     <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
-      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <h5 class="card-title">Особое обращение к заголовку</h5>
+      <p class="card-text">С поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
+      <a href="#" class="btn btn-primary">Куда-то пойти</a>
     </div>
     <div class="card-footer text-body-secondary">
-      2 days ago
+      2 дня назад
     </div>
   </div>`} />
 
-## Sizing
+## Размеры
 
-Cards assume no specific `width` to start, so they’ll be 100% wide unless otherwise stated. You can change this as needed with custom CSS, grid classes, grid Sass mixins, or utilities.
+Карточки не предполагают конкретную `width` для начала, поэтому они будут 100% ширины, если не указано иное. Вы можете изменить это по мере необходимости с помощью пользовательского CSS, классов сетки, Sass миксинов сетки или утилит.
 
-### Using grid markup
+### Используя разметку сетки
 
-Using the grid, wrap cards in columns and rows as needed.
+Используя сетку, оберните карточки в столбцы и строки по мере необходимости.
 
 <Example code={`<div class="row">
     <div class="col-sm-6 mb-3 mb-sm-0">
       <div class="card">
         <div class="card-body">
-          <h5 class="card-title">Special title treatment</h5>
-          <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-          <a href="#" class="btn btn-primary">Go somewhere</a>
+          <h5 class="card-title">Особое обращение к заголовку</h5>
+          <p class="card-text">С поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
+          <a href="#" class="btn btn-primary">Куда-то пойти</a>
         </div>
       </div>
     </div>
     <div class="col-sm-6">
       <div class="card">
         <div class="card-body">
-          <h5 class="card-title">Special title treatment</h5>
-          <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-          <a href="#" class="btn btn-primary">Go somewhere</a>
+          <h5 class="card-title">Особое обращение к заголовку</h5>
+          <p class="card-text">С поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
+          <a href="#" class="btn btn-primary">Куда-то пойти</a>
         </div>
       </div>
     </div>
   </div>`} />
 
-### Using utilities
+### Используя утилиты
 
-Use our handful of [available sizing utilities]([[docsref:/utilities/sizing]]) to quickly set a card’s width.
+Используйте нашу горстку [доступных утилит размеров]([[docsref:/utilities/sizing]]) для быстрой установки ширины карточки.
 
 <Example code={`<div class="card w-75 mb-3">
     <div class="card-body">
-      <h5 class="card-title">Card title</h5>
-      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Button</a>
+      <h5 class="card-title">Заголовок карточки</h5>
+      <p class="card-text">С поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
+      <a href="#" class="btn btn-primary">Кнопка</a>
     </div>
   </div>
 
   <div class="card w-50">
     <div class="card-body">
-      <h5 class="card-title">Card title</h5>
-      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Button</a>
+      <h5 class="card-title">Заголовок карточки</h5>
+      <p class="card-text">С поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
+      <a href="#" class="btn btn-primary">Кнопка</a>
     </div>
   </div>`} />
 
-### Using custom CSS
+### Используя пользовательский CSS
 
-Use custom CSS in your stylesheets or as inline styles to set a width.
+Используйте пользовательский CSS в ваших таблицах стилей или как встроенные стили для установки ширины.
 
 <Example code={`<div class="card" style="width: 18rem;">
     <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
-      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <h5 class="card-title">Особое обращение к заголовку</h5>
+      <p class="card-text">С поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
+      <a href="#" class="btn btn-primary">Куда-то пойти</a>
     </div>
   </div>`} />
 
-## Text alignment
+## Выравнивание текста
 
-You can quickly change the text alignment of any card—in its entirety or specific parts—with our [text align classes]([[docsref:/utilities/text#text-alignment]]).
+Вы можете быстро изменить выравнивание текста любой карточки — полностью или в определенных частях — с помощью наших [классов выравнивания текста]([[docsref:/utilities/text#text-alignment]]).
 
 <Example code={`<div class="card mb-3" style="width: 18rem;">
     <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
-      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <h5 class="card-title">Особое обращение к заголовку</h5>
+      <p class="card-text">С поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
+      <a href="#" class="btn btn-primary">Куда-то пойти</a>
     </div>
   </div>
 
   <div class="card text-center mb-3" style="width: 18rem;">
     <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
-      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <h5 class="card-title">Особое обращение к заголовку</h5>
+      <p class="card-text">С поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
+      <a href="#" class="btn btn-primary">Куда-то пойти</a>
     </div>
   </div>
 
   <div class="card text-end" style="width: 18rem;">
     <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
-      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <h5 class="card-title">Особое обращение к заголовку</h5>
+      <p class="card-text">С поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
+      <a href="#" class="btn btn-primary">Куда-то пойти</a>
     </div>
   </div>`} />
 
-## Navigation
+## Навигация
 
-Add some navigation to a card’s header (or block) with Bootstrap’s [nav components]([[docsref:/components/navs-tabs]]).
+Добавьте некоторую навигацию к заголовку карточки (или блоку) с помощью [компонентов навигации]([[docsref:/components/navs-tabs]]) Bootstrap.
 
 <Example code={`<div class="card text-center">
     <div class="card-header">
       <ul class="nav nav-tabs card-header-tabs">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="true" href="#">Active</a>
+          <a class="nav-link active" aria-current="true" href="#">Активная</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#">Link</a>
+          <a class="nav-link" href="#">Ссылка</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+          <a class="nav-link disabled" aria-disabled="true">Отключена</a>
         </li>
       </ul>
     </div>
     <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
-      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <h5 class="card-title">Особое обращение к заголовку</h5>
+      <p class="card-text">С поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
+      <a href="#" class="btn btn-primary">Куда-то пойти</a>
     </div>
   </div>`} />
 
@@ -295,379 +295,379 @@ Add some navigation to a card’s header (or block) with Bootstrap’s [nav comp
     <div class="card-header">
       <ul class="nav nav-pills card-header-pills">
         <li class="nav-item">
-          <a class="nav-link active" href="#">Active</a>
+          <a class="nav-link active" href="#">Активная</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#">Link</a>
+          <a class="nav-link" href="#">Ссылка</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+          <a class="nav-link disabled" aria-disabled="true">Отключена</a>
         </li>
       </ul>
     </div>
     <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
-      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <h5 class="card-title">Особое обращение к заголовку</h5>
+      <p class="card-text">С поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
+      <a href="#" class="btn btn-primary">Куда-то пойти</a>
     </div>
   </div>`} />
 
-## Images
+## Изображения
 
-Cards include a few options for working with images. Choose from appending “image caps” at either end of a card, overlaying images with card content, or simply embedding the image in a card.
+Карточки включают несколько опций для работы с изображениями. Выбирайте из добавления "колпачков изображений" на любом конце карточки, наложения изображений с содержимым карточки или простого встраивания изображения в карточку.
 
-### Image caps
+### Колпачки изображений
 
-Similar to headers and footers, cards can include top and bottom “image caps”—images at the top or bottom of a card.
+Аналогично заголовкам и подвалам, карточки могут включать верхние и нижние "колпачки изображений" — изображения в верхней или нижней части карточки.
 
 <Example code={`<div class="card mb-3">
-    <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
+    <Placeholder width="100%" height="180" class="card-img-top" text="Колпачок изображения" />
     <div class="card-body">
-      <h5 class="card-title">Card title</h5>
-      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-      <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+      <h5 class="card-title">Заголовок карточки</h5>
+      <p class="card-text">Это более широкая карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Это содержимое немного длиннее.</p>
+      <p class="card-text"><small class="text-body-secondary">Последнее обновление 3 минуты назад</small></p>
     </div>
   </div>
   <div class="card">
     <div class="card-body">
-      <h5 class="card-title">Card title</h5>
-      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-      <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+      <h5 class="card-title">Заголовок карточки</h5>
+      <p class="card-text">Это более широкая карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Это содержимое немного длиннее.</p>
+      <p class="card-text"><small class="text-body-secondary">Последнее обновление 3 минуты назад</small></p>
     </div>
-    <Placeholder width="100%" height="180" class="card-img-bottom" text="Image cap" />
+    <Placeholder width="100%" height="180" class="card-img-bottom" text="Колпачок изображения" />
   </div>`} />
 
-### Image overlays
+### Наложения изображений
 
-Turn an image into a card background and overlay your card’s text. Depending on the image, you may or may not need additional styles or utilities.
+Превратите изображение в фон карточки и наложите текст карточки. В зависимости от изображения, вам может понадобиться или не понадобиться дополнительные стили или утилиты.
 
 <Example code={`<div class="card text-bg-dark">
-    <Placeholder width="100%" height="270" class="bd-placeholder-img-lg card-img" text="Card image" />
+    <Placeholder width="100%" height="270" class="bd-placeholder-img-lg card-img" text="Изображение карточки" />
     <div class="card-img-overlay">
-      <h5 class="card-title">Card title</h5>
-      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-      <p class="card-text"><small>Last updated 3 mins ago</small></p>
+      <h5 class="card-title">Заголовок карточки</h5>
+      <p class="card-text">Это более широкая карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Это содержимое немного длиннее.</p>
+      <p class="card-text"><small>Последнее обновление 3 минуты назад</small></p>
     </div>
   </div>`} />
 
 <Callout>
-Note that content should not be larger than the height of the image. If content is larger than the image the content will be displayed outside the image.
+Обратите внимание, что содержимое не должно быть больше высоты изображения. Если содержимое больше изображения, содержимое будет отображаться вне изображения.
 </Callout>
 
-## Horizontal
+## Горизонтальные
 
-Using a combination of grid and utility classes, cards can be made horizontal in a mobile-friendly and responsive way. In the example below, we remove the grid gutters with `.g-0` and use `.col-md-*` classes to make the card horizontal at the `md` breakpoint. Further adjustments may be needed depending on your card content.
+Используя комбинацию классов сетки и утилит, карточки могут быть сделаны горизонтальными в мобильно-дружественном и адаптивном способе. В примере ниже мы удаляем желоба сетки с помощью `.g-0` и используем классы `.col-md-*` для создания карточки горизонтальной в точке останова `md`. Дальнейшие настройки могут потребоваться в зависимости от содержимого вашей карточки.
 
 <Example code={`<div class="card mb-3" style="max-width: 540px;">
     <div class="row g-0">
       <div class="col-md-4">
-        <Placeholder width="100%" height="250" text="Image" class="img-fluid rounded-start" />
+        <Placeholder width="100%" height="250" text="Изображение" class="img-fluid rounded-start" />
       </div>
       <div class="col-md-8">
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-          <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Это более широкая карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Это содержимое немного длиннее.</p>
+          <p class="card-text"><small class="text-body-secondary">Последнее обновление 3 минуты назад</small></p>
         </div>
       </div>
     </div>
   </div>`} />
 
-## Card styles
+## Стили карточек
 
-Cards include various options for customizing their backgrounds, borders, and color.
+Карточки включают различные опции для настройки их фонов, границ и цветов.
 
-### Background and color
+### Фон и цвет
 
 <AddedIn version="5.2.0" />
 
-Set a `background-color` with contrasting foreground `color` with [our `.text-bg-{color}` helpers]([[docsref:helpers/color-background]]). Previously it was required to manually pair your choice of [`.text-{color}`]([[docsref:/utilities/colors]]) and [`.bg-{color}`]([[docsref:/utilities/background]]) utilities for styling, which you still may use if you prefer.
+Установите `background-color` с контрастирующим цветом переднего плана с помощью [наших помощников `.text-bg-{color}`]([[docsref:helpers/color-background]]). Ранее требовалось вручную сочетать ваш выбор [`.text-{color}`]([[docsref:/utilities/colors]]) и [`.bg-{color}`]([[docsref:/utilities/background]]) утилит для стилизации, которые вы все еще можете использовать, если предпочитаете.
 
 <Example code={getData('theme-colors').map((themeColor) => `<div class="card text-bg-${themeColor.name} mb-3" style="max-width: 18rem;">
-    <div class="card-header">Header</div>
+    <div class="card-header">Заголовок</div>
     <div class="card-body">
-      <h5 class="card-title">${themeColor.title} card title</h5>
-      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+      <h5 class="card-title">${themeColor.title} заголовок карточки</h5>
+      <p class="card-text">Немного быстрого примера текста для построения на заголовке карточки и составления основной части содержимого карточки.</p>
     </div>
   </div>`)} />
 
 <Callout name="warning-color-assistive-technologies" />
 
-### Border
+### Граница
 
-Use [border utilities]([[docsref:/utilities/borders]]) to change just the `border-color` of a card. Note that you can put `.text-{color}` classes on the parent `.card` or a subset of the card’s contents as shown below.
+Используйте [утилиты границ]([[docsref:/utilities/borders]]) для изменения только `border-color` карточки. Обратите внимание, что вы можете поместить классы `.text-{color}` на родительский `.card` или подмножество содержимого карточки, как показано ниже.
 
 <Example code={getData('theme-colors').map((themeColor) => `<div class="card border-${themeColor.name} mb-3" style="max-width: 18rem;">
-    <div class="card-header">Header</div>
+    <div class="card-header">Заголовок</div>
     <div class="card-body${themeColor.contrast_color ? '' : ` text-${themeColor.name}`}">
-      <h5 class="card-title">${themeColor.title} card title</h5>
-      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+      <h5 class="card-title">${themeColor.title} заголовок карточки</h5>
+      <p class="card-text">Немного быстрого примера текста для построения на заголовке карточки и составления основной части содержимого карточки.</p>
     </div>
   </div>`)} />
 
-### Mixins utilities
+### Смешивание утилит
 
-You can also change the borders on the card header and footer as needed, and even remove their `background-color` with `.bg-transparent`.
+Вы также можете изменить границы на заголовке и подвале карточки по мере необходимости, и даже удалить их `background-color` с помощью `.bg-transparent`.
 
 <Example code={`<div class="card border-success mb-3" style="max-width: 18rem;">
-    <div class="card-header bg-transparent border-success">Header</div>
+    <div class="card-header bg-transparent border-success">Заголовок</div>
     <div class="card-body text-success">
-      <h5 class="card-title">Success card title</h5>
-      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+      <h5 class="card-title">Заголовок карточки успеха</h5>
+      <p class="card-text">Немного быстрого примера текста для построения на заголовке карточки и составления основной части содержимого карточки.</p>
     </div>
-    <div class="card-footer bg-transparent border-success">Footer</div>
+    <div class="card-footer bg-transparent border-success">Подвал</div>
   </div>`} />
 
-## Card layout
+## Макет карточек
 
-In addition to styling the content within cards, Bootstrap includes a few options for laying out series of cards. For the time being, **these layout options are not yet responsive**.
+В дополнение к стилизации содержимого внутри карточек, Bootstrap включает несколько опций для размещения серий карточек. На данный момент **эти опции макета еще не адаптивны**.
 
-### Card groups
+### Группы карточек
 
-Use card groups to render cards as a single, attached element with equal width and height columns. Card groups start off stacked and use `display: flex;` to become attached with uniform dimensions starting at the `sm` breakpoint.
+Используйте группы карточек для отображения карточек как единого, присоединенного элемента с равными по ширине и высоте столбцами. Группы карточек начинаются сложенными и используют `display: flex;` для становления присоединенными с равномерными размерами, начиная с точки останова `sm`.
 
 <Example code={`<div class="card-group">
     <div class="card">
-      <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
+      <Placeholder width="100%" height="180" class="card-img-top" text="Колпачок изображения" />
       <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-        <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+        <h5 class="card-title">Заголовок карточки</h5>
+        <p class="card-text">Это более широкая карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Это содержимое немного длиннее.</p>
+        <p class="card-text"><small class="text-body-secondary">Последнее обновление 3 минуты назад</small></p>
       </div>
     </div>
     <div class="card">
-      <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
+      <Placeholder width="100%" height="180" class="card-img-top" text="Колпачок изображения" />
       <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
-        <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+        <h5 class="card-title">Заголовок карточки</h5>
+        <p class="card-text">Эта карточка имеет поддерживающий текст ниже как естественным введением к дополнительному содержимому.</p>
+        <p class="card-text"><small class="text-body-secondary">Последнее обновление 3 минуты назад</small></p>
       </div>
     </div>
     <div class="card">
-      <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
+      <Placeholder width="100%" height="180" class="card-img-top" text="Колпачок изображения" />
       <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
-        <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+        <h5 class="card-title">Заголовок карточки</h5>
+        <p class="card-text">Это более широкая карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Эта карточка имеет даже более длинное содержимое, чем первая, чтобы показать равное действие высоты.</p>
+        <p class="card-text"><small class="text-body-secondary">Последнее обновление 3 минуты назад</small></p>
       </div>
     </div>
   </div>`} />
 
-When using card groups with footers, their content will automatically line up.
+При использовании групп карточек с подвалами их содержимое автоматически выровняется.
 
 <Example code={`<div class="card-group">
     <div class="card">
-      <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
+      <Placeholder width="100%" height="180" class="card-img-top" text="Колпачок изображения" />
       <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+        <h5 class="card-title">Заголовок карточки</h5>
+        <p class="card-text">Это более широкая карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Это содержимое немного длиннее.</p>
       </div>
       <div class="card-footer">
-        <small class="text-body-secondary">Last updated 3 mins ago</small>
+        <small class="text-body-secondary">Последнее обновление 3 минуты назад</small>
       </div>
     </div>
     <div class="card">
-      <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
+      <Placeholder width="100%" height="180" class="card-img-top" text="Колпачок изображения" />
       <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
+        <h5 class="card-title">Заголовок карточки</h5>
+        <p class="card-text">Эта карточка имеет поддерживающий текст ниже как естественным введением к дополнительному содержимому.</p>
       </div>
       <div class="card-footer">
-        <small class="text-body-secondary">Last updated 3 mins ago</small>
+        <small class="text-body-secondary">Последнее обновление 3 минуты назад</small>
       </div>
     </div>
     <div class="card">
-      <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
+      <Placeholder width="100%" height="180" class="card-img-top" text="Колпачок изображения" />
       <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
+        <h5 class="card-title">Заголовок карточки</h5>
+        <p class="card-text">Это более широкая карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Эта карточка имеет даже более длинное содержимое, чем первая, чтобы показать равное действие высоты.</p>
       </div>
       <div class="card-footer">
-        <small class="text-body-secondary">Last updated 3 mins ago</small>
+        <small class="text-body-secondary">Последнее обновление 3 минуты назад</small>
       </div>
     </div>
   </div>`} />
 
-### Grid cards
+### Карточки сетки
 
-Use the Bootstrap grid system and its [`.row-cols` classes]([[docsref:/layout/grid#row-columns]]) to control how many grid columns (wrapped around your cards) you show per row. For example, here’s `.row-cols-1` laying out the cards on one column, and `.row-cols-md-2` splitting four cards to equal width across multiple rows, from the medium breakpoint up.
+Используйте систему сетки Bootstrap и её [классы `.row-cols`]([[docsref:/layout/grid#row-columns]]) для контроля того, сколько столбцов сетки (обернутых вокруг ваших карточек) вы показываете в строке. Например, здесь `.row-cols-1` размещает карточки в одном столбце, а `.row-cols-md-2` разделяет четыре карточки на равную ширину по нескольким строкам, начиная со средней точки останова.
 
 <Example code={`<div class="row row-cols-1 row-cols-md-2 g-4">
     <div class="col">
       <div class="card">
-        <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
+        <Placeholder width="100%" height="140" class="card-img-top" text="Колпачок изображения" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Это более длинная карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Это содержимое немного длиннее.</p>
         </div>
       </div>
     </div>
     <div class="col">
       <div class="card">
-        <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
+        <Placeholder width="100%" height="140" class="card-img-top" text="Колпачок изображения" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Это более длинная карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Это содержимое немного длиннее.</p>
         </div>
       </div>
     </div>
     <div class="col">
       <div class="card">
-        <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
+        <Placeholder width="100%" height="140" class="card-img-top" text="Колпачок изображения" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content.</p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Это более длинная карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
         </div>
       </div>
     </div>
     <div class="col">
       <div class="card">
-        <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
+        <Placeholder width="100%" height="140" class="card-img-top" text="Колпачок изображения" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Это более длинная карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Это содержимое немного длиннее.</p>
         </div>
       </div>
     </div>
   </div>`} />
 
-Change it to `.row-cols-3` and you’ll see the fourth card wrap.
+Измените это на `.row-cols-3`, и вы увидите, как четвертая карточка обернется.
 
 <Example code={`<div class="row row-cols-1 row-cols-md-3 g-4">
     <div class="col">
       <div class="card">
-        <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
+        <Placeholder width="100%" height="140" class="card-img-top" text="Колпачок изображения" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Это более длинная карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Это содержимое немного длиннее.</p>
         </div>
       </div>
     </div>
     <div class="col">
       <div class="card">
-        <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
+        <Placeholder width="100%" height="140" class="card-img-top" text="Колпачок изображения" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Это более длинная карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Это содержимое немного длиннее.</p>
         </div>
       </div>
     </div>
     <div class="col">
       <div class="card">
-        <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
+        <Placeholder width="100%" height="140" class="card-img-top" text="Колпачок изображения" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content.</p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Это более длинная карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
         </div>
       </div>
     </div>
     <div class="col">
       <div class="card">
-        <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
+        <Placeholder width="100%" height="140" class="card-img-top" text="Колпачок изображения" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Это более длинная карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Это содержимое немного длиннее.</p>
         </div>
       </div>
     </div>
   </div>`} />
 
-When you need equal height, add `.h-100` to the cards. If you want equal heights by default, you can set `$card-height: 100%` in Sass.
+Когда вам нужна равная высота, добавьте `.h-100` к карточкам. Если вы хотите равные высоты по умолчанию, вы можете установить `$card-height: 100%` в Sass.
 
 <Example code={`<div class="row row-cols-1 row-cols-md-3 g-4">
     <div class="col">
       <div class="card h-100">
-        <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
+        <Placeholder width="100%" height="140" class="card-img-top" text="Колпачок изображения" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Это более длинная карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Это содержимое немного длиннее.</p>
         </div>
       </div>
     </div>
     <div class="col">
       <div class="card h-100">
-        <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
+        <Placeholder width="100%" height="140" class="card-img-top" text="Колпачок изображения" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a short card.</p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Это короткая карточка.</p>
         </div>
       </div>
     </div>
     <div class="col">
       <div class="card h-100">
-        <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
+        <Placeholder width="100%" height="140" class="card-img-top" text="Колпачок изображения" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content.</p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Это более длинная карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому.</p>
         </div>
       </div>
     </div>
     <div class="col">
       <div class="card h-100">
-        <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
+        <Placeholder width="100%" height="140" class="card-img-top" text="Колпачок изображения" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Это более длинная карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Это содержимое немного длиннее.</p>
         </div>
       </div>
     </div>
   </div>`} />
 
-Just like with card groups, card footers will automatically line up.
+Точно так же, как с группами карточек, подвалы карточек автоматически выровняются.
 
 <Example code={`<div class="row row-cols-1 row-cols-md-3 g-4">
     <div class="col">
       <div class="card h-100">
-        <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
+        <Placeholder width="100%" height="180" class="card-img-top" text="Колпачок изображения" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Это более широкая карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Это содержимое немного длиннее.</p>
         </div>
         <div class="card-footer">
-          <small class="text-body-secondary">Last updated 3 mins ago</small>
+          <small class="text-body-secondary">Последнее обновление 3 минуты назад</small>
         </div>
       </div>
     </div>
     <div class="col">
       <div class="card h-100">
-        <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
+        <Placeholder width="100%" height="180" class="card-img-top" text="Колпачок изображения" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Эта карточка имеет поддерживающий текст ниже как естественным введением к дополнительному содержимому.</p>
         </div>
         <div class="card-footer">
-          <small class="text-body-secondary">Last updated 3 mins ago</small>
+          <small class="text-body-secondary">Последнее обновление 3 минуты назад</small>
         </div>
       </div>
     </div>
     <div class="col">
       <div class="card h-100">
-        <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
+        <Placeholder width="100%" height="180" class="card-img-top" text="Колпачок изображения" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
+          <h5 class="card-title">Заголовок карточки</h5>
+          <p class="card-text">Это более широкая карточка с поддерживающим текстом ниже как естественным введением к дополнительному содержимому. Эта карточка имеет даже более длинное содержимое, чем первая, чтобы показать равное действие высоты.</p>
         </div>
         <div class="card-footer">
-          <small class="text-body-secondary">Last updated 3 mins ago</small>
+          <small class="text-body-secondary">Последнее обновление 3 минуты назад</small>
         </div>
       </div>
     </div>
   </div>`} />
 
-### Masonry
+### Кирпичная кладка
 
-In `v4` we used a CSS-only technique to mimic the behavior of [Masonry](https://masonry.desandro.com/)-like columns, but this technique came with lots of unpleasant [side effects](https://github.com/twbs/bootstrap/pull/28922). If you want to have this type of layout in `v5`, you can just make use of Masonry plugin. **Masonry is not included in Bootstrap**, but we’ve made a [demo example]([[docsref:/examples/masonry]]) to help you get started.
+В `v4` мы использовали CSS-только технику для имитации поведения колонок, подобных [Masonry](https://masonry.desandro.com/), но эта техника пришла с множеством неприятных [побочных эффектов](https://github.com/twbs/bootstrap/pull/28922). Если вы хотите иметь этот тип макета в `v5`, вы можете просто использовать плагин Masonry. **Masonry не включен в Bootstrap**, но мы сделали [демо пример]([[docsref:/examples/masonry]]), чтобы помочь вам начать.
 
 ## CSS
 
-### Variables
+### Переменные
 
 <AddedIn version="5.2.0" />
 
-As part of Bootstrap’s evolving CSS variables approach, cards now use local CSS variables on `.card` for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.
+Как часть развивающегося подхода Bootstrap к CSS переменным, карточки теперь используют локальные CSS переменные на `.card` для улучшенной настройки в реальном времени. Значения для CSS переменных устанавливаются через Sass, поэтому настройка Sass также поддерживается.
 
 <ScssDocs name="card-css-vars" file="scss/_card.scss" />
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="card-variables" file="scss/_variables.scss" />

@@ -1,53 +1,53 @@
 ---
-title: Tooltips
-description: Documentation and examples for adding custom Bootstrap tooltips with CSS and JavaScript using CSS3 for animations and data-bs-attributes for local title storage.
+title: Подсказки
+description: Документация и примеры добавления пользовательских подсказок Bootstrap с помощью CSS и JavaScript, используя CSS3 для анимаций и data-bs-атрибуты для локального хранения заголовков.
 toc: true
 ---
 
-## Overview
+## Обзор
 
-Things to know when using the tooltip plugin:
+Что нужно знать при использовании плагина подсказок:
 
-- Tooltips rely on the third party library [Popper](https://popper.js.org/docs/v2/) for positioning. You must include [popper.min.js]([[config:cdn.popper]]) before `bootstrap.js`, or use one `bootstrap.bundle.min.js` which contains Popper.
-- Tooltips are opt-in for performance reasons, so **you must initialize them yourself**.
-- Tooltips with zero-length titles are never displayed.
-- Specify `container: 'body'` to avoid rendering problems in more complex components (like our input groups, button groups, etc).
-- Triggering tooltips on hidden elements will not work.
-- Tooltips for `.disabled` or `disabled` elements must be triggered on a wrapper element.
-- When triggered from hyperlinks that span multiple lines, tooltips will be centered. Use `white-space: nowrap;` on your `<a>`s to avoid this behavior.
-- Tooltips must be hidden before their corresponding elements have been removed from the DOM.
-- Tooltips can be triggered thanks to an element inside a shadow DOM.
+- Подсказки полагаются на стороннюю библиотеку [Popper](https://popper.js.org/docs/v2/) для позиционирования. Вы должны включить [popper.min.js]([[config:cdn.popper]]) перед `bootstrap.js`, или использовать `bootstrap.bundle.min.js`, который содержит Popper.
+- Подсказки являются опциональными по соображениям производительности, поэтому **вы должны инициализировать их самостоятельно**.
+- Подсказки с заголовками нулевой длины никогда не отображаются.
+- Укажите `container: 'body'`, чтобы избежать проблем с рендерингом в более сложных компонентах (таких как наши группы ввода, группы кнопок и т.д.).
+- Запуск подсказок на скрытых элементах не будет работать.
+- Подсказки для элементов `.disabled` или `disabled` должны запускаться на элементе-обертке.
+- При запуске из гиперссылок, которые охватывают несколько строк, подсказки будут центрированы. Используйте `white-space: nowrap;` на ваших `<a>` для избежания такого поведения.
+- Подсказки должны быть скрыты до того, как их соответствующие элементы будут удалены из DOM.
+- Подсказки могут быть запущены благодаря элементу внутри shadow DOM.
 
-Got all that? Great, let’s see how they work with some examples.
+Все понятно? Отлично, давайте посмотрим, как они работают на некоторых примерах.
 
 <Callout name="info-sanitizer" />
 
 <Callout name="info-prefersreducedmotion" />
 
-## Examples
+## Примеры
 
-### Enable tooltips
+### Включение подсказок
 
-As mentioned above, you must initialize tooltips before they can be used. One way to initialize all tooltips on a page would be to select them by their `data-bs-toggle` attribute, like so:
+Как упоминалось выше, вы должны инициализировать подсказки перед их использованием. Один из способов инициализировать все подсказки на странице — выбрать их по атрибуту `data-bs-toggle`, вот так:
 
 ```js
 const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
 const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
 ```
 
-### Tooltips on links
+### Подсказки на ссылках
 
-Hover over the links below to see tooltips:
+Наведите курсор на ссылки ниже, чтобы увидеть подсказки:
 
 <Example addStackblitzJs class="tooltip-demo" code={`<p class="muted">Placeholder text to demonstrate some <a href="#" data-bs-toggle="tooltip" data-bs-title="Default tooltip">inline links</a> with tooltips. This is now just filler, no killer. Content placed here just to mimic the presence of <a href="#" data-bs-toggle="tooltip" data-bs-title="Another tooltip">real text</a>. And all that just to give you an idea of how tooltips would look when used in real-world situations. So hopefully you’ve now seen how <a href="#" data-bs-toggle="tooltip" data-bs-title="Another one here too">these tooltips on links</a> can work in practice, once you use them on <a href="#" data-bs-toggle="tooltip" data-bs-title="The last tip!">your own</a> site or project.</p>`} />
 
 <Callout name="warning-data-bs-title-vs-title" type="warning" />
 
-### Custom tooltips
+### Пользовательские подсказки
 
 <AddedIn version="5.2.0" />
 
-You can customize the appearance of tooltips using [CSS variables](#variables). We set a custom class with `data-bs-custom-class="custom-tooltip"` to scope our custom appearance and use it to override a local CSS variable.
+Вы можете настроить внешний вид подсказок, используя [CSS переменные](#переменные). Мы устанавливаем пользовательский класс с `data-bs-custom-class="custom-tooltip"`, чтобы ограничить наш пользовательский внешний вид и использовать его для переопределения локальной CSS переменной.
 
 <ScssDocs name="custom-tooltip" file="site/src/scss/_component-examples.scss" />
 
@@ -58,9 +58,9 @@ You can customize the appearance of tooltips using [CSS variables](#variables). 
     Custom tooltip
   </button>`} />
 
-### Directions
+### Направления
 
-Hover over the buttons below to see the four tooltips directions: top, right, bottom, and left. Directions are mirrored when using Bootstrap in RTL.
+Наведите курсор на кнопки ниже, чтобы увидеть четыре направления подсказок: сверху, справа, снизу и слева. Направления зеркально отражаются при использовании Bootstrap в RTL.
 
 <Example showMarkup={false} class="tooltip-demo" code={`<div class="bd-example-tooltips">
     <button type="button" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Tooltip on top">Tooltip on top</button>
@@ -85,7 +85,7 @@ Hover over the buttons below to see the four tooltips directions: top, right, bo
 </button>
 ```
 
-And with custom HTML added:
+И с добавленным пользовательским HTML:
 
 ```html
 <button type="button" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="<em>Tooltip</em> <u>with</u> <b>HTML</b>">
@@ -93,7 +93,7 @@ And with custom HTML added:
 </button>
 ```
 
-With an SVG:
+С SVG:
 
 <div class="bd-example tooltip-demo">
   <a href="#" class="d-inline-block" data-bs-toggle="tooltip" data-bs-title="Default tooltip" aria-label="Hover or focus to see default tooltip">
@@ -106,21 +106,21 @@ With an SVG:
 
 ## CSS
 
-### Variables
+### Переменные
 
 <AddedIn version="5.2.0" />
 
-As part of Bootstrap’s evolving CSS variables approach, tooltips now use local CSS variables on `.tooltip` for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.
+В рамках развивающегося подхода Bootstrap к CSS переменным, подсказки теперь используют локальные CSS переменные на `.tooltip` для расширенной настройки в реальном времени. Значения для CSS переменных устанавливаются через Sass, поэтому настройка Sass также все еще поддерживается.
 
 <ScssDocs name="tooltip-css-vars" file="scss/_tooltip.scss" />
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="tooltip-variables" file="scss/_variables.scss" />
 
-## Usage
+## Использование
 
-The tooltip plugin generates content and markup on demand, and by default places tooltips after their trigger element. Trigger the tooltip via JavaScript:
+Плагин подсказок генерирует содержимое и разметку по требованию и по умолчанию размещает подсказки после их запускающего элемента. Запустите подсказку через JavaScript:
 
 ```js
 const exampleEl = document.getElementById('example')
@@ -128,7 +128,7 @@ const tooltip = new bootstrap.Tooltip(exampleEl, options)
 ```
 
 <Callout type="warning">
-Tooltips automatically attempt to change positions when a parent container has `overflow: auto` or `overflow: scroll`, but still keeps the original placement’s positioning. Set the [`boundary` option](https://popper.js.org/docs/v2/modifiers/flip/#boundary) (for the flip modifier using the `popperConfig` option) to any HTMLElement to override the default value, `'clippingParents'`, such as `document.body`:
+Подсказки автоматически пытаются изменить позицию, когда родительский контейнер имеет `overflow: auto` или `overflow: scroll`, но все равно сохраняют позиционирование исходного размещения. Установите [опцию `boundary`](https://popper.js.org/docs/v2/modifiers/flip/#boundary) (для модификатора flip, используя опцию `popperConfig`) на любой HTMLElement, чтобы переопределить значение по умолчанию `'clippingParents'`, например `document.body`:
 
 ```js
 const tooltip = new bootstrap.Tooltip('#example', {
@@ -137,12 +137,12 @@ const tooltip = new bootstrap.Tooltip('#example', {
 ```
 </Callout>
 
-### Markup
+### Разметка
 
-The required markup for a tooltip is only a `data` attribute and `title` on the HTML element you wish to have a tooltip. The generated markup of a tooltip is rather simple, though it does require a position (by default, set to `top` by the plugin).
+Требуемая разметка для подсказки — это только атрибут `data` и `title` на HTML элементе, для которого вы хотите иметь подсказку. Сгенерированная разметка подсказки довольно проста, хотя она требует позицию (по умолчанию установлена в `top` плагином).
 
 <Callout type="warning">
-**Keep tooltips accessible to keyboard and assistive technology users** by only adding them to HTML elements that are traditionally keyboard-focusable and interactive (such as links or form controls). While other HTML elements can be made focusable by adding `tabindex="0"`, this can create annoying and confusing tab stops on non-interactive elements for keyboard users, and most assistive technologies currently do not announce tooltips in this situation. Additionally, do not rely solely on `hover` as the trigger for your tooltips as this will make them impossible to trigger for keyboard users.
+**Сохраняйте подсказки доступными для пользователей клавиатуры и вспомогательных технологий**, добавляя их только к HTML элементам, которые традиционно фокусируемы клавиатурой и интерактивны (таким как ссылки или элементы управления формами). Хотя другие HTML элементы можно сделать фокусируемыми, добавив `tabindex="0"`, это может создать раздражающие и запутывающие остановки табуляции на неинтерактивных элементах для пользователей клавиатуры, и большинство вспомогательных технологий в настоящее время не объявляют подсказки в этой ситуации. Кроме того, не полагайтесь исключительно на `hover` как триггер для ваших подсказок, поскольку это сделает их невозможными для запуска пользователями клавиатуры.
 </Callout>
 
 ```html
@@ -158,52 +158,52 @@ The required markup for a tooltip is only a `data` attribute and `title` on the 
 </div>
 ```
 
-### Disabled elements
+### Отключенные элементы
 
-Elements with the `disabled` attribute aren’t interactive, meaning users cannot focus, hover, or click them to trigger a tooltip (or popover). As a workaround, you’ll want to trigger the tooltip from a wrapper `<div>` or `<span>`, ideally made keyboard-focusable using `tabindex="0"`.
+Элементы с атрибутом `disabled` не интерактивны, что означает, что пользователи не могут фокусироваться на них, наводить курсор или нажимать на них, чтобы запустить подсказку (или всплывающее окно). В качестве обходного пути вы захотите запустить подсказку из элемента-обертки `<div>` или `<span>`, в идеале сделанного фокусируемым клавиатурой с помощью `tabindex="0"`.
 
 <Example class="tooltip-demo" addStackblitzJs code={`<span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Disabled tooltip">
     <button class="btn btn-primary" type="button" disabled>Disabled button</button>
   </span>`} />
 
-### Options
+### Опции
 
 <JsDataAttributes />
 
 <Callout type="warning">
-Note that for security reasons the `sanitize`, `sanitizeFn`, and `allowList` options cannot be supplied using data attributes.
+Обратите внимание, что по соображениям безопасности опции `sanitize`, `sanitizeFn` и `allowList` не могут быть предоставлены с использованием атрибутов data.
 </Callout>
 
 
 <BsTable>
-| Name | Type | Default | Description |
+| Название | Тип | По умолчанию | Описание |
 | --- | --- | --- | --- |
-| `allowList` | object | [Default value]([[docsref:/getting-started/javascript#sanitizer]]) | An object containing allowed tags and attributes. Those not explicitly allowed will be removed by [the content sanitizer]([[docsref:/getting-started/javascript#sanitizer]]). <Callout type="warning">**Exercise caution when adding to this list.** Refer to [OWASP’s Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) for more information.</Callout> |
-| `animation` | boolean | `true` | Apply a CSS fade transition to the tooltip. |
-| `boundary` | string, element | `'clippingParents'` | Overflow constraint boundary of the tooltip (applies only to Popper’s preventOverflow modifier). By default, it’s `'clippingParents'` and can accept an HTMLElement reference (via JavaScript only). For more information refer to Popper’s [detectOverflow docs](https://popper.js.org/docs/v2/utils/detect-overflow/#boundary). |
-| `container` | string, element, false | `false` | Appends the tooltip to a specific element. Example: `container: 'body'`. This option is particularly useful in that it allows you to position the tooltip in the flow of the document near the triggering element -&nbsp;which will prevent the tooltip from floating away from the triggering element during a window resize. |
-| `customClass` | string, function | `''` | Add classes to the tooltip when it is shown. Note that these classes will be added in addition to any classes specified in the template. To add multiple classes, separate them with spaces: `'class-1 class-2'`. You can also pass a function that should return a single string containing additional class names. |
-| `delay` | number, object | `0` | Delay showing and hiding the tooltip (ms)—doesn’t apply to manual trigger type. If a number is supplied, delay is applied to both hide/show. Object structure is: `delay: { "show": 500, "hide": 100 }`. |
-| `fallbackPlacements` | array | `['top', 'right', 'bottom', 'left']` | Define fallback placements by providing a list of placements in array (in order of preference). For more information refer to Popper’s [behavior docs](https://popper.js.org/docs/v2/modifiers/flip/#fallbackplacements). |
-| `html` | boolean | `false` | Allow HTML in the tooltip. If true, HTML tags in the tooltip’s `title` will be rendered in the tooltip. If false, `innerText` property will be used to insert content into the DOM. Prefer text when dealing with user-generated input to [prevent XSS attacks](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html). |
-| `offset` | array, string, function | `[0, 6]` | Offset of the tooltip relative to its target. You can pass a string in data attributes with comma separated values like: `data-bs-offset="10,20"`. When a function is used to determine the offset, it is called with an object containing the popper placement, the reference, and popper rects as its first argument. The triggering element DOM node is passed as the second argument. The function must return an array with two numbers: [skidding](https://popper.js.org/docs/v2/modifiers/offset/#skidding-1), [distance](https://popper.js.org/docs/v2/modifiers/offset/#distance-1). For more information refer to Popper’s [offset docs](https://popper.js.org/docs/v2/modifiers/offset/#options). |
-| `placement` | string, function | `'top'` | How to position the tooltip: auto, top, bottom, left, right. When `auto` is specified, it will dynamically reorient the tooltip. When a function is used to determine the placement, it is called with the tooltip DOM node as its first argument and the triggering element DOM node as its second. The `this` context is set to the tooltip instance. |
-| `popperConfig` | null, object, function | `null` | To change Bootstrap’s default Popper config, see [Popper’s configuration](https://popper.js.org/docs/v2/constructors/#options). When a function is used to create the Popper configuration, it’s called with an object that contains the Bootstrap’s default Popper configuration. It helps you use and merge the default with your own configuration. The function must return a configuration object for Popper. |
-| `sanitize` | boolean | `true` | Enable [content sanitization]([[docsref:/getting-started/javascript#sanitizer]]). If true, the `template`, `content` and `title` options will be sanitized. <Callout type="warning">**Exercise caution when disabling content sanitization.** Refer to [OWASP’s Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) for more information. Vulnerabilities caused solely by disabling content sanitization are not considered within scope for Bootstrap’s security model.</Callout> |
-| `sanitizeFn` | null, function | `null` | Provide an alternative [content sanitization]([[docsref:/getting-started/javascript#sanitizer]]) function. This can be useful if you prefer to use a dedicated library to perform sanitization. |
-| `selector` | string, false | `false` | If a selector is provided, tooltip objects will be delegated to the specified targets. In practice, this is used to also apply tooltips to dynamically added DOM elements (`jQuery.on` support). See [this issue]([[config:repo]]/issues/4215) and [an informative example](https://codepen.io/Johann-S/pen/djJYPb). **Note**: `title` attribute must not be used as a selector. |
-| `template` | string | `'<div class="tooltip" role="tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>'` | Base HTML to use when creating the tooltip. The tooltip’s `title` will be injected into the `.tooltip-inner`. `.tooltip-arrow` will become the tooltip’s arrow. The outermost wrapper element should have the `.tooltip` class and `role="tooltip"`. |
-| `title` | string, element, function | `''` | The tooltip title. If a function is given, it will be called with its `this` reference set to the element that the popover is attached to. |
-| `trigger` | string | `'hover focus'` | How tooltip is triggered: click, hover, focus, manual. You may pass multiple triggers; separate them with a space. `'manual'` indicates that the tooltip will be triggered programmatically via the `.tooltip('show')`, `.tooltip('hide')` and `.tooltip('toggle')` methods; this value cannot be combined with any other trigger. `'hover'` on its own will result in tooltips that cannot be triggered via the keyboard, and should only be used if alternative methods for conveying the same information for keyboard users is present. |
+| `allowList` | object | [Значение по умолчанию]([[docsref:/getting-started/javascript#sanitizer]]) | Объект, содержащий разрешенные теги и атрибуты. Те, которые не разрешены явно, будут удалены [санитайзером содержимого]([[docsref:/getting-started/javascript#sanitizer]]). <Callout type="warning">**Будьте осторожны при добавлении в этот список.** Обратитесь к [OWASP's Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) для получения дополнительной информации.</Callout> |
+| `animation` | boolean | `true` | Применить CSS переход исчезновения к подсказке. |
+| `boundary` | string, element | `'clippingParents'` | Граница ограничения переполнения подсказки (применяется только к модификатору preventOverflow Popper). По умолчанию это `'clippingParents'` и может принимать ссылку на HTMLElement (только через JavaScript). Для получения дополнительной информации обратитесь к [документации detectOverflow Popper](https://popper.js.org/docs/v2/utils/detect-overflow/#boundary). |
+| `container` | string, element, false | `false` | Добавляет подсказку к определенному элементу. Пример: `container: 'body'`. Эта опция особенно полезна тем, что позволяет позиционировать подсказку в потоке документа рядом с запускающим элементом, что предотвратит отплытие подсказки от запускающего элемента при изменении размера окна. |
+| `customClass` | string, function | `''` | Добавить классы к подсказке при её показе. Обратите внимание, что эти классы будут добавлены в дополнение к любым классам, указанным в шаблоне. Чтобы добавить несколько классов, разделите их пробелами: `'class-1 class-2'`. Вы также можете передать функцию, которая должна вернуть одну строку, содержащую дополнительные имена классов. |
+| `delay` | number, object | `0` | Задержка показа и скрытия подсказки (мс) — не применяется к типу ручного триггера. Если указано число, задержка применяется как к скрытию, так и к показу. Структура объекта: `delay: { "show": 500, "hide": 100 }`. |
+| `fallbackPlacements` | array | `['top', 'right', 'bottom', 'left']` | Определите резервные размещения, предоставив список размещений в массиве (в порядке предпочтения). Для получения дополнительной информации обратитесь к [документации поведения Popper](https://popper.js.org/docs/v2/modifiers/flip/#fallbackplacements). |
+| `html` | boolean | `false` | Разрешить HTML в подсказке. Если true, HTML теги в `title` подсказки будут отрендерены в подсказке. Если false, свойство `innerText` будет использовано для вставки содержимого в DOM. Предпочитайте текст при работе с пользовательским вводом для [предотвращения XSS атак](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html). |
+| `offset` | array, string, function | `[0, 6]` | Смещение подсказки относительно её цели. Вы можете передать строку в атрибутах data с значениями, разделенными запятыми, например: `data-bs-offset="10,20"`. Когда функция используется для определения смещения, она вызывается с объектом, содержащим размещение popper, ссылку и прямоугольники popper в качестве первого аргумента. DOM узел запускающего элемента передается в качестве второго аргумента. Функция должна вернуть массив с двумя числами: [skidding](https://popper.js.org/docs/v2/modifiers/offset/#skidding-1), [distance](https://popper.js.org/docs/v2/modifiers/offset/#distance-1). Для получения дополнительной информации обратитесь к [документации offset Popper](https://popper.js.org/docs/v2/modifiers/offset/#options). |
+| `placement` | string, function | `'top'` | Как позиционировать подсказку: auto, top, bottom, left, right. Когда указано `auto`, она будет динамически переориентировать подсказку. Когда функция используется для определения размещения, она вызывается с DOM узлом подсказки в качестве первого аргумента и DOM узлом запускающего элемента в качестве второго. Контекст `this` установлен на экземпляр подсказки. |
+| `popperConfig` | null, object, function | `null` | Для изменения конфигурации Popper по умолчанию Bootstrap, см. [конфигурацию Popper](https://popper.js.org/docs/v2/constructors/#options). Когда функция используется для создания конфигурации Popper, она вызывается с объектом, который содержит конфигурацию Popper по умолчанию Bootstrap. Это помогает вам использовать и объединять значения по умолчанию с вашей собственной конфигурацией. Функция должна вернуть объект конфигурации для Popper. |
+| `sanitize` | boolean | `true` | Включить [санитизацию содержимого]([[docsref:/getting-started/javascript#sanitizer]]). Если true, опции `template`, `content` и `title` будут санитизированы. <Callout type="warning">**Будьте осторожны при отключении санитизации содержимого.** Обратитесь к [OWASP's Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) для получения дополнительной информации. Уязвимости, вызванные исключительно отключением санитизации содержимого, не считаются в рамках модели безопасности Bootstrap.</Callout> |
+| `sanitizeFn` | null, function | `null` | Предоставить альтернативную функцию [санитизации содержимого]([[docsref:/getting-started/javascript#sanitizer]]). Это может быть полезно, если вы предпочитаете использовать специализированную библиотеку для выполнения санитизации. |
+| `selector` | string, false | `false` | Если предоставлен селектор, объекты подсказок будут делегированы указанным целям. На практике это используется для применения подсказок к динамически добавленным DOM элементам (поддержка `jQuery.on`). См. [эту проблему]([[config:repo]]/issues/4215) и [информативный пример](https://codepen.io/Johann-S/pen/djJYPb). **Примечание**: атрибут `title` не должен использоваться как селектор. |
+| `template` | string | `'<div class="tooltip" role="tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>'` | Базовый HTML для использования при создании подсказки. `title` подсказки будет внедрен в `.tooltip-inner`. `.tooltip-arrow` станет стрелкой подсказки. Самый внешний элемент-обертка должен иметь класс `.tooltip` и `role="tooltip"`. |
+| `title` | string, element, function | `''` | Заголовок подсказки. Если дана функция, она будет вызвана с её ссылкой `this`, установленной на элемент, к которому прикреплена подсказка. |
+| `trigger` | string | `'hover focus'` | Как запускается подсказка: click, hover, focus, manual. Вы можете передать несколько триггеров; разделите их пробелом. `'manual'` указывает, что подсказка будет запускаться программно через методы `.tooltip('show')`, `.tooltip('hide')` и `.tooltip('toggle')`; это значение нельзя комбинировать с любым другим триггером. `'hover'` само по себе приведет к подсказкам, которые нельзя запустить через клавиатуру, и должно использоваться только если присутствуют альтернативные методы передачи той же информации для пользователей клавиатуры. |
 </BsTable>
 
 <Callout>
-#### Data attributes for individual tooltips
+#### Data-атрибуты для отдельных подсказок
 
-Options for individual tooltips can alternatively be specified through the use of data attributes, as explained above.
+Опции для отдельных подсказок также могут быть указаны с помощью data-атрибутов, как описано выше.
 </Callout>
 
-#### Using function with `popperConfig`
+#### Использование функции с `popperConfig`
 
 ```js
 const tooltip = new bootstrap.Tooltip(element, {
@@ -215,24 +215,24 @@ const tooltip = new bootstrap.Tooltip(element, {
 })
 ```
 
-### Methods
+### Методы
 
 <Callout name="danger-async-methods" type="danger" />
 
 <BsTable>
-| Method | Description |
+| Метод | Описание |
 | --- | --- |
-| `disable` | Removes the ability for an element’s tooltip to be shown. The tooltip will only be able to be shown if it is re-enabled. |
-| `dispose` | Hides and destroys an element’s tooltip (Removes stored data on the DOM element). Tooltips that use delegation (which are created using [the `selector` option](#options)) cannot be individually destroyed on descendant trigger elements. |
-| `enable` | Gives an element’s tooltip the ability to be shown. **Tooltips are enabled by default.** |
-| `getInstance` | *Static* method which allows you to get the tooltip instance associated with a DOM element. |
-| `getOrCreateInstance` | *Static* method which allows you to get the tooltip instance associated with a DOM element, or create a new one in case it wasn’t initialized. |
-| `hide` | Hides an element’s tooltip. **Returns to the caller before the tooltip has actually been hidden** (i.e. before the `hidden.bs.tooltip` event occurs). This is considered a “manual” triggering of the tooltip. |
-| `setContent` | Gives a way to change the tooltip’s content after its initialization. |
-| `show` | Reveals an element’s tooltip. **Returns to the caller before the tooltip has actually been shown** (i.e. before the `shown.bs.tooltip` event occurs). This is considered a “manual” triggering of the tooltip. Tooltips with zero-length titles are never displayed. |
-| `toggle` | Toggles an element’s tooltip. **Returns to the caller before the tooltip has actually been shown or hidden** (i.e. before the `shown.bs.tooltip` or `hidden.bs.tooltip` event occurs). This is considered a “manual” triggering of the tooltip. |
-| `toggleEnabled` | Toggles the ability for an element’s tooltip to be shown or hidden. |
-| `update` | Updates the position of an element’s tooltip. |
+| `disable` | Удаляет возможность показа подсказки элемента. Подсказка сможет быть показана только если она будет повторно включена. |
+| `dispose` | Скрывает и уничтожает подсказку элемента (удаляет сохраненные данные на DOM элементе). Подсказки, которые используют делегирование (которые созданы с использованием [опции `selector`](#опции)), не могут быть индивидуально уничтожены на дочерних запускающих элементах. |
+| `enable` | Дает подсказке элемента возможность быть показанной. **Подсказки включены по умолчанию.** |
+| `getInstance` | *Статический* метод, который позволяет получить экземпляр подсказки, связанный с DOM элементом. |
+| `getOrCreateInstance` | *Статический* метод, который позволяет получить экземпляр подсказки, связанный с DOM элементом, или создать новый, в случае если он не был инициализирован. |
+| `hide` | Скрывает подсказку элемента. **Возвращается к вызывающему до того, как подсказка фактически была скрыта** (т.е. до того, как произойдет событие `hidden.bs.tooltip`). Это считается "ручным" запуском подсказки. |
+| `setContent` | Дает способ изменить содержимое подсказки после её инициализации. |
+| `show` | Показывает подсказку элемента. **Возвращается к вызывающему до того, как подсказка фактически была показана** (т.е. до того, как произойдет событие `shown.bs.tooltip`). Это считается "ручным" запуском подсказки. Подсказки с заголовками нулевой длины никогда не отображаются. |
+| `toggle` | Переключает подсказку элемента. **Возвращается к вызывающему до того, как подсказка фактически была показана или скрыта** (т.е. до того, как произойдет событие `shown.bs.tooltip` или `hidden.bs.tooltip`). Это считается "ручным" запуском подсказки. |
+| `toggleEnabled` | Переключает возможность показа или скрытия подсказки элемента. |
+| `update` | Обновляет позицию подсказки элемента. |
 </BsTable>
 
 ```js
@@ -243,19 +243,19 @@ tooltip.setContent({ '.tooltip-inner': 'another title' })
 ```
 
 <Callout>
-The `setContent` method accepts an `object` argument, where each property-key is a valid `string` selector within the tooltip template, and each related property-value can be `string` | `element` | `function` | `null`
+Метод `setContent` принимает аргумент `object`, где каждый ключ свойства является валидным `string` селектором внутри шаблона подсказки, а каждое связанное значение свойства может быть `string` | `element` | `function` | `null`
 </Callout>
 
-### Events
+### События
 
 <BsTable>
-| Event | Description |
+| Событие | Описание |
 | --- | --- |
-| `hide.bs.tooltip` | This event is fired immediately when the `hide` instance method has been called. |
-| `hidden.bs.tooltip` | This event is fired when the tooltip has finished being hidden from the user (will wait for CSS transitions to complete). |
-| `inserted.bs.tooltip` | This event is fired after the `show.bs.tooltip` event when the tooltip template has been added to the DOM. |
-| `show.bs.tooltip` | This event fires immediately when the `show` instance method is called. |
-| `shown.bs.tooltip` | This event is fired when the tooltip has been made visible to the user (will wait for CSS transitions to complete). |
+| `hide.bs.tooltip` | Это событие запускается немедленно, когда был вызван метод экземпляра `hide`. |
+| `hidden.bs.tooltip` | Это событие запускается, когда подсказка закончила скрываться от пользователя (будет ждать завершения CSS переходов). |
+| `inserted.bs.tooltip` | Это событие запускается после события `show.bs.tooltip`, когда шаблон подсказки был добавлен в DOM. |
+| `show.bs.tooltip` | Это событие запускается немедленно, когда вызывается метод экземпляра `show`. |
+| `shown.bs.tooltip` | Это событие запускается, когда подсказка стала видимой для пользователя (будет ждать завершения CSS переходов). |
 </BsTable>
 
 ```js

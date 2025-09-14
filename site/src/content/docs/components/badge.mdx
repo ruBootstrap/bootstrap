@@ -1,83 +1,83 @@
 ---
-title: Badges
-description: Documentation and examples for badges, our small count and labeling component.
+title: Значки
+description: Документация и примеры для значков, нашего небольшого компонента для подсчета и маркировки.
 toc: true
 ---
 
 import { getData } from '@libs/data'
 
-## Examples
+## Примеры
 
-Badges scale to match the size of the immediate parent element by using relative font sizing and `em` units. As of v5, badges no longer have focus or hover styles for links.
+Значки масштабируются, чтобы соответствовать размеру ближайшего родительского элемента, используя относительный размер шрифта и единицы `em`. Начиная с v5, значки больше не имеют стилей фокуса или наведения для ссылок.
 
-### Headings
+### Заголовки
 
-<Example code={`<h1>Example heading <span class="badge text-bg-secondary">New</span></h1>
-<h2>Example heading <span class="badge text-bg-secondary">New</span></h2>
-<h3>Example heading <span class="badge text-bg-secondary">New</span></h3>
-<h4>Example heading <span class="badge text-bg-secondary">New</span></h4>
-<h5>Example heading <span class="badge text-bg-secondary">New</span></h5>
-<h6>Example heading <span class="badge text-bg-secondary">New</span></h6>`} />
+<Example code={`<h1>Пример заголовка <span class="badge text-bg-secondary">Новый</span></h1>
+<h2>Пример заголовка <span class="badge text-bg-secondary">Новый</span></h2>
+<h3>Пример заголовка <span class="badge text-bg-secondary">Новый</span></h3>
+<h4>Пример заголовка <span class="badge text-bg-secondary">Новый</span></h4>
+<h5>Пример заголовка <span class="badge text-bg-secondary">Новый</span></h5>
+<h6>Пример заголовка <span class="badge text-bg-secondary">Новый</span></h6>`} />
 
-### Buttons
+### Кнопки
 
-Badges can be used as part of links or buttons to provide a counter.
+Значки могут использоваться как часть ссылок или кнопок для предоставления счетчика.
 
 <Example code={`<button type="button" class="btn btn-primary">
-    Notifications <span class="badge text-bg-secondary">4</span>
+    Уведомления <span class="badge text-bg-secondary">4</span>
   </button>`} />
 
-Note that depending on how they are used, badges may be confusing for users of screen readers and similar assistive technologies. While the styling of badges provides a visual cue as to their purpose, these users will simply be presented with the content of the badge. Depending on the specific situation, these badges may seem like random additional words or numbers at the end of a sentence, link, or button.
+Обратите внимание, что в зависимости от того, как они используются, значки могут сбивать с толку пользователей программ чтения с экрана и подобных вспомогательных технологий. Хотя стилизация значков предоставляет визуальную подсказку об их назначении, эти пользователи просто получат содержимое значка. В зависимости от конкретной ситуации, эти значки могут показаться случайными дополнительными словами или числами в конце предложения, ссылки или кнопки.
 
-Unless the context is clear (as with the “Notifications” example, where it is understood that the “4” is the number of notifications), consider including additional context with a visually hidden piece of additional text.
+Если контекст не ясен (как в примере "Уведомления", где понимается, что "4" - это количество уведомлений), рассмотрите включение дополнительного контекста с визуально скрытым куском дополнительного текста.
 
-### Positioned
+### Позиционированные
 
-Use utilities to modify a `.badge` and position it in the corner of a link or button.
+Используйте утилиты для изменения `.badge` и позиционирования его в углу ссылки или кнопки.
 
 <Example code={`<button type="button" class="btn btn-primary position-relative">
-    Inbox
+    Входящие
     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
       99+
-      <span class="visually-hidden">unread messages</span>
+      <span class="visually-hidden">непрочитанных сообщений</span>
     </span>
   </button>`} />
 
-You can also replace the `.badge` class with a few more utilities without a count for a more generic indicator.
+Вы также можете заменить класс `.badge` несколькими дополнительными утилитами без счетчика для более общего индикатора.
 
 <Example code={`<button type="button" class="btn btn-primary position-relative">
-    Profile
+    Профиль
     <span class="position-absolute top-0 start-100 translate-middle p-2 bg-danger border border-light rounded-circle">
-      <span class="visually-hidden">New alerts</span>
+      <span class="visually-hidden">Новые уведомления</span>
     </span>
   </button>`} />
 
-## Background colors
+## Цвета фона
 
 <AddedIn version="5.2.0" />
 
-Set a `background-color` with contrasting foreground `color` with [our `.text-bg-{color}` helpers]([[docsref:helpers/color-background]]). Previously it was required to manually pair your choice of [`.text-{color}`]([[docsref:/utilities/colors]]) and [`.bg-{color}`]([[docsref:/utilities/background]]) utilities for styling, which you still may use if you prefer.
+Установите `background-color` с контрастирующим цветом переднего плана с помощью [наших помощников `.text-bg-{color}`]([[docsref:helpers/color-background]]). Ранее требовалось вручную сочетать ваш выбор [`.text-{color}`]([[docsref:/utilities/colors]]) и [`.bg-{color}`]([[docsref:/utilities/background]]) утилит для стилизации, которые вы все еще можете использовать, если предпочитаете.
 
 <Example code={getData('theme-colors').map((themeColor) => `<span class="badge text-bg-${themeColor.name}">${themeColor.title}</span>`)} />
 
 <Callout name="warning-color-assistive-technologies" />
 
-## Pill badges
+## Круглые значки
 
-Use the `.rounded-pill` utility class to make badges more rounded with a larger `border-radius`.
+Используйте утилитарный класс `.rounded-pill`, чтобы сделать значки более округлыми с большим `border-radius`.
 
 <Example code={getData('theme-colors').map((themeColor) => `<span class="badge rounded-pill text-bg-${themeColor.name}">${themeColor.title}</span>`)} />
 
 ## CSS
 
-### Variables
+### Переменные
 
 <AddedIn version="5.2.0" />
 
-As part of Bootstrap’s evolving CSS variables approach, badges now use local CSS variables on `.badge` for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.
+Как часть развивающегося подхода Bootstrap к CSS переменным, значки теперь используют локальные CSS переменные на `.badge` для улучшенной настройки в реальном времени. Значения для CSS переменных устанавливаются через Sass, поэтому настройка Sass также поддерживается.
 
 <ScssDocs name="badge-css-vars" file="scss/_badge.scss" />
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="badge-variables" file="scss/_variables.scss" />

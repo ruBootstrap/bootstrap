@@ -4,7 +4,7 @@ description: A slideshow component for cycling through elements—images or slid
 toc: true
 ---
 
-## How it works
+## Как это работает
 
 - The carousel is a slideshow for cycling through a series of content, built with CSS 3D transforms and a bit of JavaScript. It works with a series of images, text, or custom markup. It also includes support for previous/next controls and indicators.
 
@@ -16,7 +16,7 @@ toc: true
 
 <Callout name="info-prefersreducedmotion" />
 
-## Basic examples
+## Базовый примерs
 
 Here is a basic example of a carousel with three slides. Note the previous/next controls. We recommend using `<button>` elements, but you can also use `<a>` elements with `role="button"`.
 
@@ -325,7 +325,7 @@ The transition duration of `.carousel-item` can be changed with the `$carousel-t
 
 ## CSS
 
-### Sass variables
+### Sass переменные
 
 Variables for all carousels:
 
@@ -364,7 +364,7 @@ const carousel = new bootstrap.Carousel('#myCarousel')
 | `wrap` | boolean | `true` | Whether the carousel should cycle continuously or have hard stops. |
 </BsTable>
 
-### Methods
+### Методы
 
 <Callout name="danger-async-methods" type="danger" />
 
@@ -393,7 +393,7 @@ const carousel = new bootstrap.Carousel(myCarouselElement, {
 | `to` | Cycles the carousel to a particular frame (0 based, similar to an array). **Returns to the caller before the target item has been shown** (e.g., before the `slid.bs.carousel` event occurs). |
 </BsTable>
 
-### Events
+### События
 
 Bootstrap’s carousel class exposes two events for hooking into carousel functionality. Both events have the following additional properties:
 
