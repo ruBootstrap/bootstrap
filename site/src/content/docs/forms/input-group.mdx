@@ -1,61 +1,61 @@
 ---
-title: Input group
-description: Easily extend form controls by adding text, buttons, or button groups on either side of textual inputs, custom selects, and custom file inputs.
+title: Группа ввода
+description: Легко расширяйте элементы управления формы, добавляя текст, кнопки или группы кнопок с любой стороны текстовых полей ввода, пользовательских элементов выбора и пользовательских полей ввода файлов.
 toc: true
 ---
 
-## Basic example
+## Базовый пример
 
-Place one add-on or button on either side of an input. You may also place one on both sides of an input. Remember to place `<label>`s outside the input group.
+Поместите один дополнительный элемент или кнопку с любой стороны поля ввода. Вы также можете поместить их с обеих сторон поля ввода. Помните, что `<label>` должны размещаться вне группы ввода.
 
 <Example code={`<div class="input-group mb-3">
     <span class="input-group-text" id="basic-addon1">@</span>
-    <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="basic-addon1">
+    <input type="text" class="form-control" placeholder="Имя пользователя" aria-label="Имя пользователя" aria-describedby="basic-addon1">
   </div>
 
   <div class="input-group mb-3">
-    <input type="text" class="form-control" placeholder="Recipient’s username" aria-label="Recipient’s username" aria-describedby="basic-addon2">
+    <input type="text" class="form-control" placeholder="Имя пользователя получателя" aria-label="Имя пользователя получателя" aria-describedby="basic-addon2">
     <span class="input-group-text" id="basic-addon2">@example.com</span>
   </div>
 
   <div class="mb-3">
-    <label for="basic-url" class="form-label">Your vanity URL</label>
+    <label for="basic-url" class="form-label">Ваш персональный URL</label>
     <div class="input-group">
       <span class="input-group-text" id="basic-addon3">https://example.com/users/</span>
       <input type="text" class="form-control" id="basic-url" aria-describedby="basic-addon3 basic-addon4">
     </div>
-    <div class="form-text" id="basic-addon4">Example help text goes outside the input group.</div>
+    <div class="form-text" id="basic-addon4">Пример вспомогательного текста размещается вне группы ввода.</div>
   </div>
 
   <div class="input-group mb-3">
     <span class="input-group-text">$</span>
-    <input type="text" class="form-control" aria-label="Amount (to the nearest dollar)">
+    <input type="text" class="form-control" aria-label="Сумма (до ближайшего доллара)">
     <span class="input-group-text">.00</span>
   </div>
 
   <div class="input-group mb-3">
-    <input type="text" class="form-control" placeholder="Username" aria-label="Username">
+    <input type="text" class="form-control" placeholder="Имя пользователя" aria-label="Имя пользователя">
     <span class="input-group-text">@</span>
-    <input type="text" class="form-control" placeholder="Server" aria-label="Server">
+    <input type="text" class="form-control" placeholder="Сервер" aria-label="Сервер">
   </div>
 
   <div class="input-group">
-    <span class="input-group-text">With textarea</span>
-    <textarea class="form-control" aria-label="With textarea"></textarea>
+    <span class="input-group-text">С текстовой областью</span>
+    <textarea class="form-control" aria-label="С текстовой областью"></textarea>
   </div>`} />
 
-## Wrapping
+## Перенос
 
-Input groups wrap by default via `flex-wrap: wrap` in order to accommodate custom form field validation within an input group. You may disable this with `.flex-nowrap`.
+Группы ввода по умолчанию переносятся через `flex-wrap: wrap`, чтобы вместить пользовательскую валидацию полей формы внутри группы ввода. Вы можете отключить это с помощью `.flex-nowrap`.
 
 <Example code={`<div class="input-group flex-nowrap">
     <span class="input-group-text" id="addon-wrapping">@</span>
     <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="addon-wrapping">
   </div>`} />
 
-## Border radius
+## Радиус границы
 
-Due to limitations of browser support at the time, `border-radius` styles can only be applied to the first and last children within the `.input-group` class. Any non-visible element in one of those positions will cause the input group to render incorrectly. This will unfortunately not be fixed until v6 most likely.
+Из-за ограничений поддержки браузеров на тот момент, стили `border-radius` могут применяться только к первому и последнему дочерним элементам в классе `.input-group`. Любой невидимый элемент в одной из этих позиций приведет к неправильному отображению группы ввода. К сожалению, это, скорее всего, не будет исправлено до v6.
 
 <Example code={`<div class="input-group">
     <span class="input-group-text" id="visible-addon">@</span>
@@ -63,11 +63,11 @@ Due to limitations of browser support at the time, `border-radius` styles can on
     <input type="text" class="form-control d-none" placeholder="Hidden input" aria-label="Hidden input" aria-describedby="visible-addon">
   </div>`} />
 
-## Sizing
+## Размеры
 
-Add the relative form sizing classes to the `.input-group` itself and contents within will automatically resize—no need for repeating the form control size classes on each element.
+Добавьте относительные классы размеров формы к самой `.input-group`, и содержимое внутри автоматически изменит размер — нет необходимости повторять классы размера элементов управления формы на каждом элементе.
 
-**Sizing on the individual input group elements isn’t supported.**
+**Изменение размера отдельных элементов группы ввода не поддерживается.**
 
 <Example code={`<div class="input-group input-group-sm mb-3">
     <span class="input-group-text" id="inputGroup-sizing-sm">Small</span>
@@ -84,9 +84,9 @@ Add the relative form sizing classes to the `.input-group` itself and contents w
     <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-lg">
   </div>`} />
 
-## Checkboxes and radios
+## Флажки и переключатели
 
-Place any checkbox or radio option within an input group’s addon instead of text. We recommend adding `.mt-0` to the `.form-check-input` when there’s no visible text next to the input.
+Разместите любой флажок или переключатель в дополнении группы ввода вместо текста. Мы рекомендуем добавлять `.mt-0` к `.form-check-input`, когда рядом с полем ввода нет видимого текста.
 
 <Example code={`<div class="input-group mb-3">
     <div class="input-group-text">
@@ -102,9 +102,9 @@ Place any checkbox or radio option within an input group’s addon instead of te
     <input type="text" class="form-control" aria-label="Text input with radio button">
   </div>`} />
 
-## Multiple inputs
+## Множественные поля ввода
 
-While multiple `<input>`s are supported visually, validation styles are only available for input groups with a single `<input>`.
+Хотя множественные `<input>` поддерживаются визуально, стили валидации доступны только для групп ввода с одним `<input>`.
 
 <Example code={`<div class="input-group">
     <span class="input-group-text">First and last name</span>
@@ -112,9 +112,9 @@ While multiple `<input>`s are supported visually, validation styles are only ava
     <input type="text" aria-label="Last name" class="form-control">
   </div>`} />
 
-## Multiple addons
+## Множественные дополнения
 
-Multiple add-ons are supported and can be mixed with checkbox and radio input versions.
+Множественные дополнения поддерживаются и могут смешиваться с версиями флажков и переключателей.
 
 <Example code={`<div class="input-group mb-3">
     <span class="input-group-text">$</span>
@@ -128,7 +128,7 @@ Multiple add-ons are supported and can be mixed with checkbox and radio input ve
     <span class="input-group-text">0.00</span>
   </div>`} />
 
-## Button addons
+## Кнопочные дополнения
 
 <Example code={`<div class="input-group mb-3">
     <button class="btn btn-outline-secondary" type="button" id="button-addon1">Button</button>
@@ -152,7 +152,7 @@ Multiple add-ons are supported and can be mixed with checkbox and radio input ve
     <button class="btn btn-outline-secondary" type="button">Button</button>
   </div>`} />
 
-## Buttons with dropdowns
+## Кнопки с выпадающими меню
 
 <Example code={`<div class="input-group mb-3">
     <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dropdown</button>
@@ -198,7 +198,7 @@ Multiple add-ons are supported and can be mixed with checkbox and radio input ve
     </ul>
   </div>`} />
 
-## Segmented buttons
+## Сегментированные кнопки
 
 <Example code={`<div class="input-group mb-3">
     <button type="button" class="btn btn-outline-secondary">Action</button>
@@ -230,11 +230,11 @@ Multiple add-ons are supported and can be mixed with checkbox and radio input ve
     </ul>
   </div>`} />
 
-## Custom forms
+## Пользовательские формы
 
-Input groups include support for custom selects and custom file inputs. Browser default versions of these are not supported.
+Группы ввода включают поддержку пользовательских элементов выбора и пользовательских полей ввода файлов. Стандартные версии браузеров не поддерживаются.
 
-### Custom select
+### Пользовательский выбор
 
 <Example code={`<div class="input-group mb-3">
     <label class="input-group-text" for="inputGroupSelect01">Options</label>
@@ -276,7 +276,7 @@ Input groups include support for custom selects and custom file inputs. Browser 
     <button class="btn btn-outline-secondary" type="button">Button</button>
   </div>`} />
 
-### Custom file input
+### Пользовательский ввод файла
 
 <Example code={`<div class="input-group mb-3">
     <label class="input-group-text" for="inputGroupFile01">Upload</label>
@@ -300,6 +300,6 @@ Input groups include support for custom selects and custom file inputs. Browser 
 
 ## CSS
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="input-group-variables" file="scss/_variables.scss" />

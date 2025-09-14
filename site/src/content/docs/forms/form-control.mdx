@@ -1,78 +1,78 @@
 ---
-title: Form controls
-description: Give textual form controls like `<input>`s and `<textarea>`s an upgrade with custom styles, sizing, focus states, and more.
+title: Элементы управления формы
+description: Улучшите текстовые элементы управления формы, такие как `<input>` и `<textarea>`, с помощью пользовательских стилей, размеров, состояний фокуса и многого другого.
 toc: true
 ---
 
-## Example
+## Пример
 
-Form controls are styled with a mix of Sass and CSS variables, allowing them to adapt to color modes and support any customization method.
+Элементы управления формы стилизованы с помощью комбинации переменных Sass и CSS, что позволяет им адаптироваться к цветовым режимам и поддерживать любой метод настройки.
 
 <Example code={`<div class="mb-3">
-    <label for="exampleFormControlInput1" class="form-label">Email address</label>
+    <label for="exampleFormControlInput1" class="form-label">Адрес электронной почты</label>
     <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
   </div>
   <div class="mb-3">
-    <label for="exampleFormControlTextarea1" class="form-label">Example textarea</label>
+    <label for="exampleFormControlTextarea1" class="form-label">Пример текстовой области</label>
     <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
   </div>`} />
 
-## Sizing
+## Размеры
 
-Set heights using classes like `.form-control-lg` and `.form-control-sm`.
+Установите высоту, используя такие классы, как `.form-control-lg` и `.form-control-sm`.
 
 <Example code={`<input class="form-control form-control-lg" type="text" placeholder=".form-control-lg" aria-label=".form-control-lg example">
 <input class="form-control" type="text" placeholder="Default input" aria-label="default input example">
 <input class="form-control form-control-sm" type="text" placeholder=".form-control-sm" aria-label=".form-control-sm example">`} />
 
-## Form text
+## Текст формы
 
-Block-level or inline-level form text can be created using `.form-text`.
+Текст формы уровня блока или строки можно создать с помощью `.form-text`.
 
 <Callout type="warning">
-Form text should be explicitly associated with the form control it relates to using the `aria-describedby` attribute. This will ensure that assistive technologies—such as screen readers—will announce this form text when the user focuses or enters the control.
+Текст формы должен быть явно связан с элементом управления формой, используя атрибут `aria-describedby`. Это обеспечит то, что вспомогательные технологии — такие как экранные дикторы — объявят этот текст формы, когда пользователь фокусируется или входит в элемент управления.
 </Callout>
 
-Form text below inputs can be styled with `.form-text`. If a block-level element will be used, a top margin is added for easy spacing from the inputs above.
+Текст формы ниже полей ввода можно стилизовать с помощью `.form-text`. Если будет использоваться элемент уровня блока, то добавляется верхний отступ для удобного расстояния от полей ввода выше.
 
-<Example code={`<label for="inputPassword5" class="form-label">Password</label>
+<Example code={`<label for="inputPassword5" class="form-label">Пароль</label>
   <input type="password" id="inputPassword5" class="form-control" aria-describedby="passwordHelpBlock">
   <div id="passwordHelpBlock" class="form-text">
-    Your password must be 8-20 characters long, contain letters and numbers, and must not contain spaces, special characters, or emoji.
+    Ваш пароль должен быть длиной от 8 до 20 символов, содержать буквы и цифры и не должен содержать пробелов, специальных символов или эмоджи.
   </div>`} />
 
-Inline text can use any typical inline HTML element (be it a `<span>`, `<small>`, or something else) with nothing more than the `.form-text` class.
+Строчный текст может использовать любой типичный строчный HTML-элемент (будь то `<span>`, `<small>` или что-то еще) с помощью только класса `.form-text`.
 
 <Example code={`<div class="row g-3 align-items-center">
     <div class="col-auto">
-      <label for="inputPassword6" class="col-form-label">Password</label>
+      <label for="inputPassword6" class="col-form-label">Пароль</label>
     </div>
     <div class="col-auto">
       <input type="password" id="inputPassword6" class="form-control" aria-describedby="passwordHelpInline">
     </div>
     <div class="col-auto">
       <span id="passwordHelpInline" class="form-text">
-        Must be 8-20 characters long.
+        Длина пароля должна быть от 8 до 20 символов.
       </span>
     </div>
   </div>`} />
 
-## Disabled
+## Отключено
 
-Add the `disabled` boolean attribute on an input to give it a grayed out appearance, remove pointer events, and prevent focusing.
+Добавьте булев атрибут `disabled` к полю ввода, чтобы придать ему серый вид, убрать события указателя и предотвратить фокусировку.
 
 <Example code={`<input class="form-control" type="text" placeholder="Disabled input" aria-label="Disabled input example" disabled>
 <input class="form-control" type="text" value="Disabled readonly input" aria-label="Disabled input example" disabled readonly>`} />
 
-## Readonly
+## Только для чтения
 
-Add the `readonly` boolean attribute on an input to prevent modification of the input’s value. `readonly` inputs can still be focused and selected, while `disabled` inputs cannot.
+Добавьте булев атрибут `readonly` к полю ввода, чтобы предотвратить изменение значения поля. Поля `readonly` все еще могут получать фокус и выделяться, в то время как поля `disabled` не могут.
 
 <Example code={`<input class="form-control" type="text" value="Readonly input here..." aria-label="readonly input example" readonly>`} />
 
-## Readonly plain text
+## Обычный текст только для чтения
 
-If you want to have `<input readonly>` elements in your form styled as plain text, replace `.form-control` with `.form-control-plaintext` to remove the default form field styling and preserve the correct `margin` and `padding`.
+Если вы хотите, чтобы элементы `<input readonly>` в вашей форме стилизовались как обычный текст, замените `.form-control` на `.form-control-plaintext`, чтобы удалить стандартную стилизацию поля формы и сохранить правильные `margin` и `padding`.
 
 <Example code={`<div class="mb-3 row">
     <label for="staticEmail" class="col-sm-2 col-form-label">Email</label>
@@ -101,7 +101,7 @@ If you want to have `<input readonly>` elements in your form styled as plain tex
     </div>
   </form>`} />
 
-## File input
+## Ввод файла
 
 <Example code={`<div class="mb-3">
     <label for="formFile" class="form-label">Default file input example</label>
@@ -124,21 +124,21 @@ If you want to have `<input readonly>` elements in your form styled as plain tex
     <input class="form-control form-control-lg" id="formFileLg" type="file">
   </div>`} />
 
-## Color
+## Цвет
 
-Set the `type="color"` and add `.form-control-color` to the `<input>`. We use the modifier class to set fixed `height`s and override some inconsistencies between browsers.
+Установите `type="color"` и добавьте `.form-control-color` к `<input>`. Мы используем класс-модификатор для установки фиксированных `height` и переопределения некоторых несоответствий между браузерами.
 
-<Example code={`<label for="exampleColorInput" class="form-label">Color picker</label>
-<input type="color" class="form-control form-control-color" id="exampleColorInput" value="#563d7c" title="Choose your color">`} />
+<Example code={`<label for="exampleColorInput" class="form-label">Выбор цвета</label>
+<input type="color" class="form-control form-control-color" id="exampleColorInput" value="#563d7c" title="Выберите ваш цвет">`} />
 
-## Datalists
+## Списки данных
 
-Datalists allow you to create a group of `<option>`s that can be accessed (and autocompleted) from within an `<input>`. These are similar to `<select>` elements, but come with more menu styling limitations and differences. While most browsers and operating systems include some support for `<datalist>` elements, their styling is inconsistent at best.
+Списки данных позволяют создать группу `<option>`, к которым можно получить доступ (и автозаполнить) из `<input>`. Они похожи на элементы `<select>`, но с большими ограничениями стилизации меню и различиями. Хотя большинство браузеров и операционных систем включают некоторую поддержку элементов `<datalist>`, их стилизация в лучшем случае непоследовательна.
 
-Learn more about [support for datalist elements](https://caniuse.com/datalist).
+Узнайте больше о [поддержке элементов `<datalist>`](https://caniuse.com/datalist).
 
-<Example code={`<label for="exampleDataList" class="form-label">Datalist example</label>
-  <input class="form-control" list="datalistOptions" id="exampleDataList" placeholder="Type to search...">
+<Example code={`<label for="exampleDataList" class="form-label">Пример списка данных</label>
+  <input class="form-control" list="datalistOptions" id="exampleDataList" placeholder="Введите для поиска...">
   <datalist id="datalistOptions">
     <option value="San Francisco">
     <option value="New York">
@@ -149,18 +149,18 @@ Learn more about [support for datalist elements](https://caniuse.com/datalist).
 
 ## CSS
 
-### Sass variables
+### Sass переменные
 
-`$input-*` are shared across most of our form controls (and not buttons).
+`$input-*` переиспользуются в большинстве наших элементов управления формой (и не кнопках).
 
 <ScssDocs name="form-input-variables" file="scss/_variables.scss" />
 
-`$form-label-*` and `$form-text-*` are for our `<label>`s and `.form-text` component.
+`$form-label-*` и `$form-text-*` для наших `<label>` и компонента `.form-text`.
 
 <ScssDocs name="form-label-variables" file="scss/_variables.scss" />
 
 <ScssDocs name="form-text-variables" file="scss/_variables.scss" />
 
-`$form-file-*` are for file input.
+`$form-file-*` для ввода файла.
 
 <ScssDocs name="form-file-variables" file="scss/_variables.scss" />

@@ -1,6 +1,6 @@
 ---
-title: Validation
-description: Provide valuable, actionable feedback to your users with HTML5 form validation, via browser default behaviors or custom styles and JavaScript.
+title: Валидация
+description: Предоставьте ценную, действенную обратную связь вашим пользователям с HTML5 валидацией форм, через стандартное поведение браузера или пользовательские стили и JavaScript.
 toc: true
 extra_js:
   - src: "[[docsref:/assets/js/validate-forms.js]]"
@@ -10,29 +10,29 @@ extra_js:
 import { getDocsRelativePath } from '@libs/path'
 
 <Callout type="warning">
-We are aware that currently the client-side custom validation styles and tooltips are not accessible, since they are not exposed to assistive technologies. While we work on a solution, we’d recommend either using the server-side option or the default browser validation method.
+Мы знаем, что в настоящее время клиентские пользовательские стили валидации и всплывающие подсказки не доступны, поскольку они не предоставляются вспомогательным технологиям. Пока мы работаем над решением, мы рекомендуем либо использовать серверную опцию, либо стандартный метод валидации браузера.
 </Callout>
 
-## How it works
+## Как это работает
 
-Here’s how form validation works with Bootstrap:
+Вот как работает валидация форм с Bootstrap:
 
-- HTML form validation is applied via CSS’s two pseudo-classes, `:invalid` and `:valid`. It applies to `<input>`, `<select>`, and `<textarea>` elements.
-- Bootstrap scopes the `:invalid` and `:valid` styles to parent `.was-validated` class, usually applied to the `<form>`. Otherwise, any required field without a value shows up as invalid on page load. This way, you may choose when to activate them (typically after form submission is attempted).
-- To reset the appearance of the form (for instance, in the case of dynamic form submissions using Ajax), remove the `.was-validated` class from the `<form>` again after submission.
-- As a fallback, `.is-invalid` and `.is-valid` classes may be used instead of the pseudo-classes for [server-side validation](#server-side). They do not require a `.was-validated` parent class.
-- Due to constraints in how CSS works, we cannot (at present) apply styles to a `<label>` that comes before a form control in the DOM without the help of custom JavaScript.
-- All modern browsers support the [constraint validation API](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#the-constraint-validation-api), a series of JavaScript methods for validating form controls.
-- Feedback messages may utilize the [browser defaults](#browser-defaults) (different for each browser, and unstylable via CSS) or our custom feedback styles with additional HTML and CSS.
-- You may provide custom validity messages with `setCustomValidity` in JavaScript.
+- HTML валидация форм применяется через два псевдо-класса CSS: `:invalid` и `:valid`. Она применяется к элементам `<input>`, `<select>` и `<textarea>`.
+- Bootstrap ограничивает стили `:invalid` и `:valid` родительским классом `.was-validated`, обычно применяемым к `<form>`. В противном случае любое обязательное поле без значения будет отображаться как недействительное при загрузке страницы. Таким образом, вы можете выбрать, когда их активировать (обычно после попытки отправки формы).
+- Чтобы сбросить внешний вид формы (например, в случае динамической отправки форм с использованием Ajax), удалите класс `.was-validated` из `<form>` снова после отправки.
+- В качестве резерва классы `.is-invalid` и `.is-valid` могут использоваться вместо псевдо-классов для [серверной валидации](#server-side). Им не требуется родительский класс `.was-validated`.
+- Из-за ограничений в том, как работает CSS, мы не можем (в настоящее время) применять стили к `<label>`, которая идет перед элементом управления формы в DOM без помощи пользовательского JavaScript.
+- Все современные браузеры поддерживают [API валидации ограничений](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#the-constraint-validation-api), серию методов JavaScript для валидации элементов управления формы.
+- Сообщения обратной связи могут использовать [стандартные настройки браузера](#browser-defaults) (разные для каждого браузера и не стилизуемые через CSS) или наши пользовательские стили обратной связи с дополнительным HTML и CSS.
+- Вы можете предоставить пользовательские сообщения о действительности с `setCustomValidity` в JavaScript.
 
-With that in mind, consider the following demos for our custom form validation styles, optional server-side classes, and browser defaults.
+Имея это в виду, рассмотрите следующие демонстрации наших пользовательских стилей валидации форм, необязательных серверных классов и стандартных настроек браузера.
 
-## Custom styles
+## Пользовательские стили
 
-For custom Bootstrap form validation messages, you’ll need to add the `novalidate` boolean attribute to your `<form>`. This disables the browser default feedback tooltips, but still provides access to the form validation APIs in JavaScript. Try to submit the form below; our JavaScript will intercept the submit button and relay feedback to you. When attempting to submit, you’ll see the `:invalid` and `:valid` styles applied to your form controls.
+Для пользовательских сообщений валидации форм Bootstrap вам нужно добавить булев атрибут `novalidate` к вашей `<form>`. Это отключает стандартные всплывающие подсказки обратной связи браузера, но все еще предоставляет доступ к API валидации форм в JavaScript. Попробуйте отправить форму ниже; наш JavaScript перехватит кнопку отправки и передаст вам обратную связь. При попытке отправки вы увидите стили `:invalid` и `:valid`, примененные к вашим элементам управления формы.
 
-Custom feedback styles apply custom colors, borders, focus styles, and background icons to better communicate feedback. Background icons for `<select>`s are only available with `.form-select`, and not `.form-control`.
+Пользовательские стили обратной связи применяют пользовательские цвета, границы, стили фокуса и фоновые иконки для лучшей передачи обратной связи. Фоновые иконки для `<select>` доступны только с `.form-select`, а не с `.form-control`.
 
 <Example code={`<form class="row g-3 needs-validation" novalidate>
     <div class="col-md-4">
@@ -101,11 +101,11 @@ Custom feedback styles apply custom colors, borders, focus styles, and backgroun
 
 <Code containerClass="bd-example-snippet" lang="js" filePath={getDocsRelativePath('/static/docs/[version]/assets/js/validate-forms.js')} />
 
-## Browser defaults
+## Стандартные настройки браузера
 
-Not interested in custom validation feedback messages or writing JavaScript to change form behaviors? All good, you can use the browser defaults. Try submitting the form below. Depending on your browser and OS, you’ll see a slightly different style of feedback.
+Не заинтересованы в пользовательских сообщениях обратной связи валидации или написании JavaScript для изменения поведения форм? Всё в порядке, вы можете использовать стандартные настройки браузера. Попробуйте отправить форму ниже. В зависимости от вашего браузера и ОС, вы увидите немного другой стиль обратной связи.
 
-While these feedback styles cannot be styled with CSS, you can still customize the feedback text through JavaScript.
+Хотя эти стили обратной связи не могут быть стилизованы с помощью CSS, вы все еще можете настроить текст обратной связи через JavaScript.
 
 <Example code={`<form class="row g-3">
     <div class="col-md-4">
@@ -151,13 +151,13 @@ While these feedback styles cannot be styled with CSS, you can still customize t
     </div>
   </form>`} />
 
-## Server-side
+## Серверная сторона
 
-We recommend using client-side validation, but in case you require server-side validation, you can indicate invalid and valid form fields with `.is-invalid` and `.is-valid`. Note that `.invalid-feedback` is also supported with these classes.
+Мы рекомендуем использовать клиентскую валидацию, но в случае, если вам требуется серверная валидация, вы можете указать недействительные и действительные поля формы с `.is-invalid` и `.is-valid`. Обратите внимание, что `.invalid-feedback` также поддерживается с этими классами.
 
-For invalid fields, ensure that the invalid feedback/error message is associated with the relevant form field using `aria-describedby` (noting that this attribute allows more than one `id` to be referenced, in case the field already points to additional form text).
+Для недействительных полей убедитесь, что недействительная обратная связь/сообщение об ошибке связано с соответствующим полем формы, используя `aria-describedby` (обратите внимание, что этот атрибут позволяет ссылаться на более чем один `id`, в случае, если поле уже ссылается на дополнительный текст формы).
 
-To fix [issues with border radius](https://github.com/twbs/bootstrap/issues/25110), input groups require an additional `.has-validation` class.
+Для исправления [проблем с радиусом границы](https://github.com/twbs/bootstrap/issues/25110) группам ввода требуется дополнительный класс `.has-validation`.
 
 <Example code={`<form class="row g-3">
     <div class="col-md-4">
@@ -224,13 +224,13 @@ To fix [issues with border radius](https://github.com/twbs/bootstrap/issues/2511
     </div>
   </form>`} />
 
-## Supported elements
+## Поддерживаемые элементы
 
-Validation styles are available for the following form controls and components:
+Стили валидации доступны для следующих элементов управления форм и компонентов:
 
-- `<input>`s and `<textarea>`s with `.form-control` (including up to one `.form-control` in input groups)
-- `<select>`s with `.form-select`
-- `.form-check`s
+- `<input>` и `<textarea>` с `.form-control` (включая до одного `.form-control` в группах ввода)
+- `<select>` с `.form-select`
+- `.form-check`
 
 <Example code={`<form class="was-validated">
     <div class="mb-3">
@@ -277,9 +277,9 @@ Validation styles are available for the following form controls and components:
     </div>
   </form>`} />
 
-## Tooltips
+## Всплывающие подсказки
 
-If your form layout allows it, you can swap the `.{valid|invalid}-feedback` classes for `.{valid|invalid}-tooltip` classes to display validation feedback in a styled tooltip. Be sure to have a parent with `position: relative` on it for tooltip positioning. In the example below, our column classes have this already, but your project may require an alternative setup.
+Если макет вашей формы это позволяет, вы можете заменить классы `.{valid|invalid}-feedback` на классы `.{valid|invalid}-tooltip` для отображения обратной связи валидации в стилизованной всплывающей подсказке. Обязательно имейте родительский элемент с `position: relative` для позиционирования всплывающей подсказки. В примере ниже наши классы столбцов уже имеют это, но вашему проекту может потребоваться альтернативная настройка.
 
 <Example code={`<form class="row g-3 needs-validation" novalidate>
     <div class="col-md-4 position-relative">
@@ -337,17 +337,17 @@ If your form layout allows it, you can swap the `.{valid|invalid}-feedback` clas
 
 ## CSS
 
-### Variables
+### Переменные
 
 <AddedIn version="5.3.0"/>
 
-As part of Bootstrap’s evolving CSS variables approach, forms now use local CSS variables for validation for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.
+Как часть развивающегося подхода Bootstrap к CSS переменным, формы теперь используют локальные CSS переменные для валидации для улучшенной настройки в реальном времени. Значения для CSS переменных устанавливаются через Sass, поэтому настройка Sass также поддерживается.
 
 <ScssDocs name="root-form-validation-variables" file="scss/_root.scss" />
 
-These variables are also color mode adaptive, meaning they change color while in dark mode.
+Эти переменные также адаптивны к цветовому режиму, что означает, что они изменяют цвет в темном режиме.
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="form-feedback-variables" file="scss/_variables.scss" />
 
@@ -355,26 +355,26 @@ These variables are also color mode adaptive, meaning they change color while in
 
 <ScssDocs name="form-validation-colors-dark" file="scss/_variables-dark.scss" />
 
-### Sass mixins
+### Sass миксины
 
-Two mixins are combined, through our [loop](#sass-loops), to generate our form validation feedback styles.
+Два миксина комбинируются через наш [цикл](#sass-loops) для генерации наших стилей обратной связи формы.
 
 <ScssDocs name="form-validation-mixins" file="scss/mixins/_forms.scss" />
 
-### Sass maps
+### Карты Sass
 
-This is the validation Sass map from `_variables.scss`. Override or extend this to generate different or additional states.
+Это карта Sass валидации из `_variables.scss`. Переопределите или расширьте её для генерации различных или дополнительных состояний.
 
 <ScssDocs name="form-validation-states" file="scss/_variables.scss" />
 
-Maps of `$form-validation-states` can contain three optional parameters to override tooltips and focus styles.
+Карты `$form-validation-states` могут содержать три необязательных параметра для переопределения стилей всплывающих подсказок и фокуса.
 
-### Sass loops
+### Sass-циклы
 
-Used to iterate over `$form-validation-states` map values to generate our validation styles. Any modifications to the above Sass map will be reflected in your compiled CSS via this loop.
+Используется для итерации по значениям карты `$form-validation-states` для генерации наших стилей валидации. Любые изменения в приведенной выше карте Sass будут отражены в вашем скомпилированном CSS через этот цикл.
 
 <ScssDocs name="form-validation-states-loop" file="scss/forms/_validation.scss" />
 
-### Customizing
+### Настройка
 
-Validation states can be customized via Sass with the `$form-validation-states` map. Located in our `_variables.scss` file, this Sass map is how we generate the default `valid`/`invalid` validation states. Included is a nested map for customizing each state’s color, icon, tooltip color, and focus shadow. While no other states are supported by browsers, those using custom styles can easily add more complex form feedback.
+Стили валидации могут быть настроены через Sass с помощью карты `$form-validation-states`. Расположен в нашем файле `_variables.scss`, эта карта Sass является способом генерации стандартных состояний валидации `valid`/`invalid`. Включена вложенная карта для настройки цвета, иконки, цвета всплывающей подсказки и тени фокуса для каждого состояния. Хотя другие состояния не поддерживаются браузерами, те, кто использует пользовательские стили, могут легко добавить более сложную обратную связь формы.

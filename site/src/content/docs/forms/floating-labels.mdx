@@ -1,59 +1,59 @@
 ---
-title: Floating labels
-description: Create beautifully simple form labels that float over your input fields.
+title: Плавающие метки
+description: Создавайте красиво простые метки форм, которые плавают над вашими полями ввода.
 toc: true
 ---
 
-## Example
+## Пример
 
-Wrap a pair of `<input class="form-control">` and `<label>` elements in `.form-floating` to enable floating labels with Bootstrap’s textual form fields.
+Оберните пару элементов `<input class="form-control">` и `<label>` в `.form-floating`, чтобы включить плавающие метки для текстовых полей форм Bootstrap.
 
-A non-empty `placeholder` attribute is required on each `<input>` as our CSS-only floating label implementation relies on the `:placeholder-shown` pseudo-element to detect when the input is empty. The placeholder text itself is not visible; only the `<label>` is shown to users.
+Непустой атрибут `placeholder` требуется для каждого `<input>`, поскольку наша реализация плавающих меток только на CSS полагается на псевдоэлемент `:placeholder-shown` для определения, когда поле ввода пустое. Сам текст заполнителя не виден; пользователям показывается только `<label>`.
 
-Also note that the `<input>` must come first so we can utilize a sibling selector (i.e., `~`).
+Также обратите внимание, что `<input>` должен идти первым, чтобы мы могли использовать селектор соседних элементов (то есть `~`).
 
 <Example code={`<div class="form-floating mb-3">
     <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-    <label for="floatingInput">Email address</label>
+    <label for="floatingInput">Адрес электронной почты</label>
   </div>
   <div class="form-floating">
     <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
-    <label for="floatingPassword">Password</label>
+    <label for="floatingPassword">Пароль</label>
   </div>`} />
 
-When there’s a `value` already defined, `<label>`s will automatically adjust to their floated position.
+Когда `value` уже определено, `<label>` автоматически настроятся на свое плавающее положение.
 
 <Example code={`<form class="form-floating">
     <input type="email" class="form-control" id="floatingInputValue" placeholder="name@example.com" value="test@example.com">
-    <label for="floatingInputValue">Input with value</label>
+    <label for="floatingInputValue">Поле ввода со значением</label>
   </form>`} />
 
-Form validation styles also work as expected.
+Стили валидации формы также работают как ожидается.
 
 <Example code={`<form class="form-floating">
     <input type="email" class="form-control is-invalid" id="floatingInputInvalid" placeholder="name@example.com" value="test@example.com">
-    <label for="floatingInputInvalid">Invalid input</label>
+    <label for="floatingInputInvalid">Неверное поле ввода</label>
   </form>`} />
 
-## Textareas
+## Текстовые области
 
-By default, `<textarea>`s with `.form-control` will be the same height as `<input>`s.
+По умолчанию `<textarea>` с `.form-control` будут той же высоты, что и `<input>`.
 
 <Example code={`<div class="form-floating">
     <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea"></textarea>
-    <label for="floatingTextarea">Comments</label>
+    <label for="floatingTextarea">Комментарии</label>
   </div>`} />
 
-To set a custom height on your `<textarea>`, do not use the `rows` attribute. Instead, set an explicit `height` (either inline or via custom CSS).
+Чтобы установить пользовательскую высоту для вашего `<textarea>`, не используйте атрибут `rows`. Вместо этого установите явную `height` (либо встроенную, либо через пользовательский CSS).
 
 <Example code={`<div class="form-floating">
     <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px"></textarea>
-    <label for="floatingTextarea2">Comments</label>
+    <label for="floatingTextarea2">Комментарии</label>
   </div>`} />
 
-## Selects
+## Выбор
 
-Other than `.form-control`, floating labels are only available on `.form-select`s. They work in the same way, but unlike `<input>`s, they’ll always show the `<label>` in its floated state. **Selects with `size` and `multiple` are not supported.**
+Кроме `.form-control`, плавающие метки доступны только для `.form-select`. Они работают так же, но в отличие от `<input>`, они всегда показывают `<label>` в плавающем состоянии. **Выбор с `size` и `multiple` не поддерживается.**
 
 <Example code={`<div class="form-floating">
     <select class="form-select" id="floatingSelect" aria-label="Floating label select example">
@@ -65,9 +65,9 @@ Other than `.form-control`, floating labels are only available on `.form-select`
     <label for="floatingSelect">Works with selects</label>
   </div>`} />
 
-## Disabled
+## Отключено
 
-Add the `disabled` boolean attribute on an input, a textarea or a select to give it a grayed out appearance, remove pointer events, and prevent focusing.
+Добавьте булев атрибут `disabled` к полю ввода, текстовой области или выбору, чтобы придать ему серый вид, убрать события указателя и предотвратить фокусировку.
 
 <Example code={`<div class="form-floating mb-3">
     <input type="email" class="form-control" id="floatingInputDisabled" placeholder="name@example.com" disabled>
@@ -91,9 +91,9 @@ Add the `disabled` boolean attribute on an input, a textarea or a select to give
     <label for="floatingSelectDisabled">Works with selects</label>
   </div>`} />
 
-## Readonly plaintext
+## Обычный текст только для чтения
 
-Floating labels also support `.form-control-plaintext`, which can be helpful for toggling from an editable `<input>` to a plaintext value without affecting the page layout.
+Плавающие метки также поддерживают `.form-control-plaintext`, что может быть полезно для переключения от редактируемого `<input>` к значению обычного текста без влияния на макет страницы.
 
 <Example code={`<div class="form-floating mb-3">
     <input type="email" readonly class="form-control-plaintext" id="floatingEmptyPlaintextInput" placeholder="name@example.com">
@@ -104,9 +104,9 @@ Floating labels also support `.form-control-plaintext`, which can be helpful for
     <label for="floatingPlaintextInput">Input with value</label>
   </div>`} />
 
-## Input groups
+## Группы ввода
 
-Floating labels also support `.input-group`.
+Плавающие метки также поддерживают `.input-group`.
 
 <Example code={`<div class="input-group mb-3">
     <span class="input-group-text">@</span>
@@ -116,7 +116,7 @@ Floating labels also support `.input-group`.
     </div>
   </div>`} />
 
-When using `.input-group` and `.form-floating` along with form validation, the `-feedback` should be placed outside of the `.form-floating`, but inside of the `.input-group`. This means that the feedback will need to be shown using javascript.
+При использовании `.input-group` и `.form-floating` вместе с валидацией формы, `-feedback` должно быть размещено вне `.form-floating`, но внутри `.input-group`. Это означает, что отзыв должен быть показан с помощью javascript.
 
 <Example code={`<div class="input-group has-validation">
     <span class="input-group-text">@</span>
@@ -129,9 +129,9 @@ When using `.input-group` and `.form-floating` along with form validation, the `
     </div>
   </div>`} />
 
-## Layout
+## Макет
 
-When working with the Bootstrap grid system, be sure to place form elements within column classes.
+При работе с системой сетки Bootstrap обязательно размещайте элементы формы внутри классов столбцов.
 
 <Example code={`<div class="row g-2">
     <div class="col-md">
@@ -155,6 +155,6 @@ When working with the Bootstrap grid system, be sure to place form elements with
 
 ## CSS
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="form-floating-variables" file="scss/_variables.scss" />

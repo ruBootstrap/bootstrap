@@ -1,136 +1,136 @@
 ---
-title: Checks and radios
-description: Create consistent cross-browser and cross-device checkboxes and radios with our completely rewritten checks component.
+title: Флажки и переключатели
+description: Создавайте единообразные кроссбраузерные и кроссплатформенные флажки и переключатели с нашим полностью переписанным компонентом checks.
 aliases: "/docs/[[config:docs_version]]/forms/checks/"
 toc: true
 ---
 
-## Approach
+## Подход
 
-Browser default checkboxes and radios are replaced with the help of `.form-check`, a series of classes for both input types that improves the layout and behavior of their HTML elements, that provide greater customization and cross browser consistency. Checkboxes are for selecting one or several options in a list, while radios are for selecting one option from many.
+Браузерные флажки и переключатели по умолчанию заменяются с помощью `.form-check`, серии классов для обоих типов ввода, которые улучшают макет и поведение их HTML элементов, обеспечивая большую настройку и кроссбраузерную совместимость. Флажки предназначены для выбора одного или нескольких вариантов из списка, в то время как переключатели — для выбора одного варианта из многих.
 
-Structurally, our `<input>`s and `<label>`s are sibling elements as opposed to an `<input>` within a `<label>`. This is slightly more verbose as you must specify `id` and `for` attributes to relate the `<input>` and `<label>`. We use the sibling selector (`~`) for all our `<input>` states, like `:checked` or `:disabled`. When combined with the `.form-check-label` class, we can easily style the text for each item based on the `<input>`’s state.
+Структурно наши `<input>` и `<label>` являются соседними элементами, а не `<input>` внутри `<label>`. Это немного более многословно, поскольку вы должны указать атрибуты `id` и `for`, чтобы связать `<input>` и `<label>`. Мы используем селектор соседних элементов (`~`) для всех состояний наших `<input>`, таких как `:checked` или `:disabled`. В сочетании с классом `.form-check-label` мы можем легко стилизовать текст для каждого элемента на основе состояния `<input>`.
 
-Our checks use custom Bootstrap icons to indicate checked or indeterminate states.
+Наши флажки используют пользовательские иконки Bootstrap для указания отмеченных или неопределенных состояний.
 
-## Checks
+## Флажки
 
 <Example code={`<div class="form-check">
     <input class="form-check-input" type="checkbox" value="" id="checkDefault">
     <label class="form-check-label" for="checkDefault">
-      Default checkbox
+      Флажок по умолчанию
     </label>
   </div>
   <div class="form-check">
     <input class="form-check-input" type="checkbox" value="" id="checkChecked" checked>
     <label class="form-check-label" for="checkChecked">
-      Checked checkbox
+      Отмеченный флажок
     </label>
   </div>`} />
 
-### Indeterminate
+### Неопределенное состояние
 
-Checkboxes can utilize the `:indeterminate` pseudo class when manually set via JavaScript (there is no available HTML attribute for specifying it).
+Флажки могут использовать псевдокласс `:indeterminate`, когда он устанавливается вручную через JavaScript (нет доступного HTML атрибута для его указания).
 
 <Example addStackblitzJs class="bd-example-indeterminate" code={`<div class="form-check">
     <input class="form-check-input" type="checkbox" value="" id="checkIndeterminate">
     <label class="form-check-label" for="checkIndeterminate">
-      Indeterminate checkbox
+      Неопределенный флажок
     </label>
   </div>`} />
 
-### Disabled
+### Отключено
 
-Add the `disabled` attribute and the associated `<label>`s are automatically styled to match with a lighter color to help indicate the input’s state.
+Добавьте атрибут `disabled`, и связанные `<label>` автоматически стилизуются с более светлым цветом, чтобы помочь указать состояние ввода.
 
 <Example addStackblitzJs class="bd-example-indeterminate" code={`<div class="form-check">
     <input class="form-check-input" type="checkbox" value="" id="checkIndeterminateDisabled" disabled>
     <label class="form-check-label" for="checkIndeterminateDisabled">
-      Disabled indeterminate checkbox
+      Отключенный неопределенный флажок
     </label>
   </div>
   <div class="form-check">
     <input class="form-check-input" type="checkbox" value="" id="checkDisabled" disabled>
     <label class="form-check-label" for="checkDisabled">
-      Disabled checkbox
+      Отключенный флажок
     </label>
   </div>
   <div class="form-check">
     <input class="form-check-input" type="checkbox" value="" id="checkCheckedDisabled" checked disabled>
     <label class="form-check-label" for="checkCheckedDisabled">
-      Disabled checked checkbox
+      Отключенный отмеченный флажок
     </label>
   </div>`} />
 
-## Radios
+## Переключатели
 
 <Example code={`<div class="form-check">
     <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault1">
     <label class="form-check-label" for="radioDefault1">
-      Default radio
+      Переключатель по умолчанию
     </label>
   </div>
   <div class="form-check">
     <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault2" checked>
     <label class="form-check-label" for="radioDefault2">
-      Default checked radio
+      Отмеченный переключатель по умолчанию
     </label>
   </div>`} />
 
-### Disabled
+### Отключено
 
-Add the `disabled` attribute and the associated `<label>`s are automatically styled to match with a lighter color to help indicate the input’s state.
+Добавьте атрибут `disabled`, и связанные `<label>` автоматически стилизуются с более светлым цветом, чтобы помочь указать состояние ввода.
 
 <Example code={`<div class="form-check">
     <input class="form-check-input" type="radio" name="radioDisabled" id="radioDisabled" disabled>
     <label class="form-check-label" for="radioDisabled">
-      Disabled radio
+      Отключенный переключатель
     </label>
   </div>
   <div class="form-check">
     <input class="form-check-input" type="radio" name="radioDisabled" id="radioCheckedDisabled" checked disabled>
     <label class="form-check-label" for="radioCheckedDisabled">
-      Disabled checked radio
+      Отключенный отмеченный переключатель
     </label>
   </div>`} />
 
-## Switches
+## Переключатели-тумблеры
 
-A switch has the markup of a custom checkbox but uses the `.form-switch` class to render a toggle switch. Consider using `role="switch"` to more accurately convey the nature of the control to assistive technologies that support this role. In older assistive technologies, it will simply be announced as a regular checkbox as a fallback. Switches also support the `disabled` attribute.
+Переключатель-тумблер имеет разметку пользовательского флажка, но использует класс `.form-switch` для отображения переключателя. Рассмотрите возможность использования `role="switch"` для более точной передачи природы элемента управления вспомогательным технологиям, которые поддерживают эту роль. В более старых вспомогательных технологиях он будет просто объявлен как обычный флажок в качестве резервного варианта. Переключатели-тумблеры также поддерживают атрибут `disabled`.
 
 <Example code={`<div class="form-check form-switch">
     <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
-    <label class="form-check-label" for="switchCheckDefault">Default switch checkbox input</label>
+    <label class="form-check-label" for="switchCheckDefault">Тумблер по умолчанию</label>
   </div>
   <div class="form-check form-switch">
     <input class="form-check-input" type="checkbox" role="switch" id="switchCheckChecked" checked>
-    <label class="form-check-label" for="switchCheckChecked">Checked switch checkbox input</label>
+    <label class="form-check-label" for="switchCheckChecked">Отмеченный тумблер</label>
   </div>
   <div class="form-check form-switch">
     <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDisabled" disabled>
-    <label class="form-check-label" for="switchCheckDisabled">Disabled switch checkbox input</label>
+    <label class="form-check-label" for="switchCheckDisabled">Отключенный тумблер</label>
   </div>
   <div class="form-check form-switch">
     <input class="form-check-input" type="checkbox" role="switch" id="switchCheckCheckedDisabled" checked disabled>
-    <label class="form-check-label" for="switchCheckCheckedDisabled">Disabled checked switch checkbox input</label>
+    <label class="form-check-label" for="switchCheckCheckedDisabled">Отключенный отмеченный тумблер</label>
   </div>`} />
 
-### Native switches
+### Родные тумблеры
 
-Progressively enhance your switches for mobile Safari (iOS 17.4+) by adding a `switch` attribute to your input to enable haptic feedback when toggling switches, just like native iOS switches. There are no style changes attached to using this attribute in Bootstrap as all our switches use custom styles.
+Улучшайте работу ваших тумблеров для мобильного Safari (iOS 17.4+) с помощью добавления атрибута `switch` к вашему input, чтобы включить тактильный отклик при переключении, как у нативных переключателей iOS. В Bootstrap этот атрибут не влияет на стили, так как все наши тумблеры используют пользовательские стили.
 
 <Example code={`<div class="form-check form-switch">
     <input class="form-check-input" type="checkbox" value="" id="checkNativeSwitch" switch>
     <label class="form-check-label" for="checkNativeSwitch">
-      Native switch haptics
+      Родной переключатель
     </label>
   </div>`} />
 
-Be sure to read more about [the switch attribute on the WebKit blog](https://webkit.org/blog/15054/an-html-switch-control/). Safari 17.4+ on macOS and iOS both have native-style switches in HTML while other browsers simply fall back to the standard checkbox appearance. Applying the attribute to a non-Bootstrap checkbox in more recent versions of Safari will render a native switch.
+Убедитесь, что прочитаете больше о [атрибуте switch на блоге WebKit](https://webkit.org/blog/15054/an-html-switch-control/). Safari 17.4+ на macOS и iOS имеют тумблеры в HTML в стиле нативных, в то время как другие браузеры просто возвращаются к стандартному виду флажка. Применение атрибута к не-Bootstrap флажку в более поздних версиях Safari будет отображать нативный тумблер.
 
-## Default (stacked)
+## По умолчанию (стопкой)
 
-By default, any number of checkboxes and radios that are immediate sibling will be vertically stacked and appropriately spaced with `.form-check`.
+По умолчанию любое количество флажков и переключателей, которые являются соседними элементами, будут расположены вертикально и соответствующим образом распределены с помощью `.form-check`.
 
 <Example code={`<div class="form-check">
     <input class="form-check-input" type="checkbox" value="" id="defaultCheck1">
@@ -164,9 +164,9 @@ By default, any number of checkboxes and radios that are immediate sibling will 
     </label>
   </div>`} />
 
-## Inline
+## В строку
 
-Group checkboxes or radios on the same horizontal row by adding `.form-check-inline` to any `.form-check`.
+Группируйте флажки или переключатели на одной горизонтальной строке, добавив `.form-check-inline` к любому `.form-check`.
 
 <Example code={`<div class="form-check form-check-inline">
     <input class="form-check-input" type="checkbox" id="inlineCheckbox1" value="option1">
@@ -194,9 +194,9 @@ Group checkboxes or radios on the same horizontal row by adding `.form-check-inl
     <label class="form-check-label" for="inlineRadio3">3 (disabled)</label>
   </div>`} />
 
-## Reverse
+## Обратно
 
-Put your checkboxes, radios, and switches on the opposite side with the `.form-check-reverse` modifier class.
+Поместите ваши флажки, переключатели и тумблеры на противоположную сторону с помощью класса модификатора `.form-check-reverse`.
 
 <Example code={`<div class="form-check form-check-reverse">
     <input class="form-check-input" type="checkbox" value="" id="reverseCheck1">
@@ -216,9 +216,9 @@ Put your checkboxes, radios, and switches on the opposite side with the `.form-c
     <label class="form-check-label" for="switchCheckReverse">Reverse switch checkbox input</label>
   </div>`} />
 
-## Without labels
+## Без меток
 
-Omit the wrapping `.form-check` for checkboxes and radios that have no label text. Remember to still provide some form of accessible name for assistive technologies (for instance, using `aria-label`). See the [forms overview accessibility]([[docsref:/forms/overview/#accessibility]]) section for details.
+Опустите обертку `.form-check` для флажков и переключателей, которые не имеют текста метки. Помните, что все равно нужно предоставить некоторое форму доступного имени для вспомогательных технологий (например, используя `aria-label`). Подробнее см. в разделе [обзор доступности форм]([[docsref:/forms/overview/#accessibility]]).
 
 <Example code={`<div>
     <input class="form-check-input" type="checkbox" id="checkboxNoLabel" value="" aria-label="...">
@@ -228,11 +228,11 @@ Omit the wrapping `.form-check` for checkboxes and radios that have no label tex
     <input class="form-check-input" type="radio" name="radioNoLabel" id="radioNoLabel1" value="" aria-label="...">
   </div>`} />
 
-## Toggle buttons
+## Кнопки-переключатели
 
-Create button-like checkboxes and radio buttons by using `.btn` styles rather than `.form-check-label` on the `<label>` elements. These toggle buttons can further be grouped in a [button group]([[docsref:/components/button-group]]) if needed.
+Создайте кнопочные флажки и переключатели радио, используя стили `.btn` вместо `.form-check-label` на элементах `<label>`. Эти кнопки-переключатели можно дополнительно сгруппировать в [группу кнопок]([[docsref:/components/button-group]]) при необходимости.
 
-### Checkbox toggle buttons
+### Кнопки-переключатели флажков
 
 <Example code={`<input type="checkbox" class="btn-check" id="btn-check" autocomplete="off">
 <label class="btn btn-primary" for="btn-check">Single toggle</label>
@@ -253,10 +253,10 @@ Create button-like checkboxes and radio buttons by using `.btn` styles rather th
 <label class="btn" for="btn-check-6">Disabled</label>`} />
 
 <Callout>
-Visually, these checkbox toggle buttons are identical to the [button plugin toggle buttons]([[docsref:/components/buttons#button-plugin]]). However, they are conveyed differently by assistive technologies: the checkbox toggles will be announced by screen readers as “checked“/“not checked“ (since, despite their appearance, they are fundamentally still checkboxes), whereas the button plugin toggle buttons will be announced as “button“/“button pressed“. The choice between these two approaches will depend on the type of toggle you are creating, and whether or not the toggle will make sense to users when announced as a checkbox or as an actual button.
+Визуально эти кнопки-переключатели флажков идентичны [кнопкам-переключателям плагина кнопок]([[docsref:/components/buttons#button-plugin]]). Однако вспомогательные технологии воспринимают их по-разному: переключатели-флажки будут озвучиваться экранными дикторами как «отмечено»/«не отмечено» (так как, несмотря на внешний вид, по сути это всё же флажки), тогда как кнопки-переключатели плагина будут озвучиваться как «кнопка»/«кнопка нажата». Выбор между этими двумя подходами зависит от того, какой тип переключателя вы создаёте и будет ли он понятен пользователям, если его озвучивать как флажок или как обычную кнопку.
 </Callout>
 
-### Radio toggle buttons
+### Кнопки-переключатели радио
 
 <Example code={`<input type="radio" class="btn-check" name="options" id="option1" autocomplete="off" checked>
 <label class="btn btn-secondary" for="option1">Checked</label>
@@ -282,9 +282,9 @@ Visually, these checkbox toggle buttons are identical to the [button plugin togg
 <input type="radio" class="btn-check" name="options-base" id="option8" autocomplete="off">
 <label class="btn" for="option8">Radio</label>`} />
 
-### Outlined styles
+### Контурные стили
 
-Different variants of `.btn`, such as the various outlined styles, are supported.
+Различные варианты `.btn`, такие как различные контурные стили, поддерживаются.
 
 <Example code={`<input type="checkbox" class="btn-check" id="btn-check-outlined" autocomplete="off">
 <label class="btn btn-outline-primary" for="btn-check-outlined">Single toggle</label><br>
@@ -300,12 +300,12 @@ Different variants of `.btn`, such as the various outlined styles, are supported
 
 ## CSS
 
-### Sass variables
+### Sass переменные
 
-Variables for checks:
+Переменные для флажков:
 
 <ScssDocs name="form-check-variables" file="scss/_variables.scss" />
 
-Variables for switches:
+Переменные для тумблеров:
 
 <ScssDocs name="form-switch-variables" file="scss/_variables.scss" />
