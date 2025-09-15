@@ -1,19 +1,19 @@
 ---
-title: Visually hidden
-description: Use these helpers to visually hide elements but keep them accessible to assistive technologies.
+title: Визуально скрытый
+description: Используйте эти помощники, чтобы визуально скрыть элементы, но сохранить их доступными для вспомогательных технологий.
 aliases: "/docs/[[config:docs_version]]/helpers/screen-readers/"
 ---
 
-Visually hide an element while still allowing it to be exposed to assistive technologies (such as screen readers) with `.visually-hidden`. Use `.visually-hidden-focusable` to visually hide an element by default, but to display it when it’s focused (e.g. by a keyboard-only user). `.visually-hidden-focusable` can also be applied to a container–thanks to `:focus-within`, the container will be displayed when any child element of the container receives focus.
+Визуально скройте элемент, при этом позволяя ему оставаться доступным для вспомогательных технологий (таких как программы чтения с экрана) с помощью `.visually-hidden`. Используйте `.visually-hidden-focusable`, чтобы визуально скрыть элемент по умолчанию, но отобразить его, когда он находится в фокусе (например, пользователем, работающим только с клавиатурой). `.visually-hidden-focusable` также может применяться к контейнеру — благодаря `:focus-within`, контейнер будет отображаться, когда любой дочерний элемент контейнера получает фокус.
 
-<Example code={`<h2 class="visually-hidden">Title for screen readers</h2>
-  <a class="visually-hidden-focusable" href="#content">Skip to main content</a>
-  <div class="visually-hidden-focusable">A container with a <a href="#">focusable element</a>.</div>`} />
+<Example code={`<h2 class="visually-hidden">Заголовок для программ чтения с экрана</h2>
+  <a class="visually-hidden-focusable" href="#content">Перейти к основному содержимому</a>
+  <div class="visually-hidden-focusable">Контейнер с <a href="#">фокусируемым элементом</a>.</div>`} />
 
-Both `visually-hidden` and `visually-hidden-focusable` can also be used as mixins.
+Оба `visually-hidden` и `visually-hidden-focusable` также могут использоваться как миксины.
 
 ```scss
-// Usage as a mixin
+// Использование как миксин
 
 .visually-hidden-title {
   @include visually-hidden;

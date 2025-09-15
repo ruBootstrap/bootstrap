@@ -1,17 +1,17 @@
 ---
-title: Colored links
-description: Colored links with hover states
+title: Цветные ссылки
+description: Цветные ссылки с состояниями наведения
 toc: true
 ---
 
 import { getData } from '@libs/data'
 
-## Link colors
+## Цвета ссылок
 
-You can use the `.link-*` classes to colorize links. Unlike the [`.text-*` classes]([[docsref:/utilities/colors]]), these classes have a `:hover` and `:focus` state. Some of the link styles use a relatively light foreground color, and should only be used on a dark background in order to have sufficient contrast.
+Вы можете использовать классы `.link-*` для окрашивания ссылок. В отличие от [классов `.text-*`]([[docsref:/utilities/colors]]), эти классы имеют состояния `:hover` и `:focus`. Некоторые стили ссылок используют относительно светлый цвет переднего плана и должны использоваться только на темном фоне, чтобы иметь достаточный контраст.
 
 <Callout>
-**Heads up!** `.link-body-emphasis` is currently the only colored link that adapts to color modes. It’s treated as a special case until v6 arrives and we can more thoroughly rebuild our theme colors for color modes. Until then, it’s a unique, high-contrast link color with custom `:hover` and `:focus` styles. However, it still responds to the new link utilities.
+**Обратите внимание!** `.link-body-emphasis` в настоящее время является единственной цветной ссылкой, которая адаптируется к цветовым режимам. Она рассматривается как особый случай до прихода v6, когда мы сможем более тщательно перестроить цвета нашей темы для цветовых режимов. До тех пор это уникальный, высококонтрастный цвет ссылки с пользовательскими стилями `:hover` и `:focus`. Однако она все еще реагирует на новые утилиты ссылок.
 </Callout>
 
 <Example code={[
@@ -21,11 +21,11 @@ You can use the `.link-*` classes to colorize links. Unlike the [`.text-*` class
 
 <Callout name="warning-color-assistive-technologies" />
 
-## Link utilities
+## Утилиты ссылок
 
 <AddedIn version="5.3.0"/>
 
-Colored links can also be modified by our [link utilities]([[docsref:/utilities/link/]]).
+Цветные ссылки также могут быть изменены нашими [утилитами ссылок]([[docsref:/utilities/link/]]).
 
 <Example code={[
   ...getData('theme-colors').map((themeColor) => `<p><a href="#" class="link-${themeColor.name} link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">${themeColor.title} link</a></p>`),

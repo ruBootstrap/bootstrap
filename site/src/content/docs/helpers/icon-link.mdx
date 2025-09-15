@@ -1,22 +1,22 @@
 ---
-title: Icon link
-description: Quickly create stylized hyperlinks with Bootstrap Icons or other icons.
+title: Ссылка с иконкой
+description: Быстро создавайте стилизованные гиперссылки с Bootstrap Icons или другими иконками.
 toc: true
 added:
   version: "5.3"
 ---
 
-The icon link helper component modifies our default link styles to enhance their appearance and quickly align any pairing of icon and text. Alignment is set via inline flexbox styling and a default `gap` value. We stylize the underline with a custom offset and color. Icons are automatically sized to `1em` to best match their associated text’s `font-size`.
+Компонент-помощник ссылки с иконкой изменяет наши стандартные стили ссылок, чтобы улучшить их внешний вид и быстро выровнять любое сочетание иконки и текста. Выравнивание устанавливается через стиль inline flexbox и значение `gap` по умолчанию. Мы стилизуем подчеркивание с пользовательским смещением и цветом. Иконки автоматически размером `1em`, чтобы лучше всего соответствовать `font-size` связанного текста.
 
-Icon links assume [Bootstrap Icons](https://icons.getbootstrap.com) are being used, but you can use any icon or image you like.
+Ссылки с иконками предполагают использование [Bootstrap Icons](https://icons.getbootstrap.com), но вы можете использовать любую иконку или изображение по вашему желанию.
 
 <Callout>
-When icons are purely decorative, they should be hidden from assistive technologies using `aria-hidden="true"`, as we’ve done in our examples. For icons that convey meaning, provide an appropriate text alternative by adding `role="img"` and an appropriate `aria-label="..."` to the SVGs.
+Когда иконки являются чисто декоративными, они должны быть скрыты от вспомогательных технологий с помощью `aria-hidden="true"`, как мы сделали в наших примерах. Для иконок, которые передают смысл, предоставьте соответствующую текстовую альтернативу, добавив `role="img"` и соответствующий `aria-label="..."` к SVG.
 </Callout>
 
-## Example
+## Пример
 
-Take a regular `<a>` element, add `.icon-link`, and insert an icon on either the left or right of your link text. The icon is automatically sized, placed, and colored.
+Возьмите обычный элемент `<a>`, добавьте `.icon-link` и вставьте иконку слева или справа от текста ссылки. Иконка автоматически размещается, позиционируется и окрашивается.
 
 <Example code={`<a class="icon-link" href="#">
     <svg xmlns="http://www.w3.org/2000/svg" class="bi" viewBox="0 0 16 16" aria-hidden="true">
@@ -32,9 +32,9 @@ Take a regular `<a>` element, add `.icon-link`, and insert an icon on either the
     </svg>
   </a>`} />
 
-## Style on hover
+## Стиль при наведении
 
-Add `.icon-link-hover` to move the icon to the right on hover.
+Добавьте `.icon-link-hover`, чтобы переместить иконку вправо при наведении.
 
 <Example code={`<a class="icon-link icon-link-hover" href="#">
     Icon link
@@ -43,15 +43,15 @@ Add `.icon-link-hover` to move the icon to the right on hover.
     </svg>
   </a>`} />
 
-## Customize
+## Настройка
 
-Modify the styling of an icon link with our link CSS variables, Sass variables, utilities, or custom styles.
+Измените стиль ссылки с иконкой с помощью наших CSS-переменных ссылок, переменных Sass, утилит или пользовательских стилей.
 
-### CSS variables
+### CSS переменные
 
-Modify the `--bs-link-*` and `--bs-icon-link-*` CSS variables as needed to change the default appearance.
+Измените CSS-переменные `--bs-link-*` и `--bs-icon-link-*` по мере необходимости, чтобы изменить внешний вид по умолчанию.
 
-Customize the hover `transform` by overriding the `--bs-icon-link-transform` CSS variable:
+Настройте `transform` при наведении, переопределив CSS-переменную `--bs-icon-link-transform`:
 
 <Example code={`<a class="icon-link icon-link-hover" style="--bs-icon-link-transform: translate3d(0, -.125rem, 0);" href="#">
     <svg xmlns="http://www.w3.org/2000/svg" class="bi" viewBox="0 0 16 16" aria-hidden="true">
@@ -61,7 +61,7 @@ Customize the hover `transform` by overriding the `--bs-icon-link-transform` CSS
     Icon link
   </a>`} />
 
-Customize the color by overriding the `--bs-link-*` CSS variable:
+Настройте цвет, переопределив CSS-переменную `--bs-link-*`:
 
 <Example code={`<a class="icon-link icon-link-hover" style="--bs-link-hover-color-rgb: 25, 135, 84;" href="#">
     Icon link
@@ -70,15 +70,15 @@ Customize the color by overriding the `--bs-link-*` CSS variable:
     </svg>
   </a>`} />
 
-### Sass variables
+### Sass переменные
 
-Customize the icon link Sass variables to modify all icon link styles across your Bootstrap-powered project.
+Настройте переменные Sass ссылки с иконкой, чтобы изменить все стили ссылок с иконками в вашем проекте на Bootstrap.
 
 <ScssDocs name="icon-link-variables" file="scss/_variables.scss" />
 
-### Sass utilities API
+### API утилит Sass
 
-Modify icon links with any of [our link utilities]([[docsref:/utilities/link/]]) for modifying underline color and offset.
+Изменяйте ссылки с иконками с помощью любой из [наших утилит ссылок]([[docsref:/utilities/link/]]) для изменения цвета и смещения подчеркивания.
 
 <Example code={`<a class="icon-link icon-link-hover link-success link-underline-success link-underline-opacity-25" href="#">
     Icon link

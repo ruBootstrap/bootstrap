@@ -1,30 +1,30 @@
 ---
-title: Ratios
-description: Use generated pseudo elements to make an element maintain the aspect ratio of your choosing. Perfect for responsively handling video or slideshow embeds based on the width of the parent.
+title: Соотношения
+description: Используйте генерируемые псевдоэлементы, чтобы элемент поддерживал выбранное вами соотношение сторон. Идеально подходит для отзывчивой обработки встраиваемых видео или слайд-шоу на основе ширины родителя.
 toc: true
 ---
 
-## About
+## О помощнике
 
-Use the ratio helper to manage the aspect ratios of external content like `<iframe>`s, `<embed>`s, `<video>`s, and `<object>`s. These helpers also can be used on any standard HTML child element (e.g., a `<div>` or `<img>`). Styles are applied from the parent `.ratio` class directly to the child.
+Используйте помощник соотношений для управления пропорциями внешнего контента, такого как `<iframe>`, `<embed>`, `<video>` и `<object>`. Эти помощники также можно использовать с любым стандартным дочерним HTML-элементом (например, `<div>` или `<img>`). Стили применяются от родительского класса `.ratio` непосредственно к дочернему элементу.
 
-Aspect ratios are declared in a Sass map and included in each class via CSS variable, which also allows [custom aspect ratios](#custom-ratios).
+Соотношения сторон объявляются в карте Sass и включаются в каждый класс через CSS-переменную, что также позволяет использовать [пользовательские соотношения сторон](#custom-ratios).
 
 <Callout>
-**Pro-Tip!** You don’t need `frameborder="0"` on your `<iframe>`s as we override that for you in [Reboot]([[docsref:/content/reboot]]).
+**Профессиональный совет!** Вам не нужен `frameborder="0"` для ваших `<iframe>`, так как мы переопределяем это для вас в [Reboot]([[docsref:/content/reboot]]).
 </Callout>
 
-## Example
+## Пример
 
-Wrap any embed, like an `<iframe>`, in a parent element with `.ratio` and an aspect ratio class. The immediate child element is automatically sized thanks to our universal selector `.ratio > *`.
+Оберните любую вставку, например `<iframe>`, в родительский элемент с классом `.ratio` и классом соотношения сторон. Непосредственный дочерний элемент автоматически изменяется в размере благодаря нашему универсальному селектору `.ratio > *`.
 
 <Example code={`<div class="ratio ratio-16x9">
     <iframe src="https://www.youtube.com/embed/zpOULjyy-n8?rel=0" title="YouTube video" allowfullscreen></iframe>
   </div>`} />
 
-## Aspect ratios
+## Соотношения сторон
 
-Aspect ratios can be customized with modifier classes. By default the following ratio classes are provided:
+Соотношения сторон можно настраивать с помощью классов-модификаторов. По умолчанию предоставляются следующие классы соотношений:
 
 <Example class="bd-example-ratios" code={`<div class="ratio ratio-1x1">
     <div>1x1</div>
@@ -39,17 +39,17 @@ Aspect ratios can be customized with modifier classes. By default the following 
     <div>21x9</div>
   </div>`} />
 
-## Custom ratios
+## Пользовательские соотношения
 
-Each `.ratio-*` class includes a CSS custom property (or CSS variable) in the selector. You can override this CSS variable to create custom aspect ratios on the fly with some quick math on your part.
+Каждый класс `.ratio-*` включает пользовательское CSS-свойство (или CSS-переменную) в селекторе. Вы можете переопределить эту CSS-переменную, чтобы создавать пользовательские соотношения сторон на лету с помощью простых вычислений с вашей стороны.
 
-For example, to create a 2x1 aspect ratio, set `--bs-aspect-ratio: 50%` on the `.ratio`.
+Например, чтобы создать соотношение сторон 2x1, установите `--bs-aspect-ratio: 50%` для `.ratio`.
 
 <Example class="bd-example-ratios" code={`<div class="ratio" style="--bs-aspect-ratio: 50%;">
     <div>2x1</div>
   </div>`} />
 
-This CSS variable makes it easy to modify the aspect ratio across breakpoints. The following is 4x3 to start, but changes to a custom 2x1 at the medium breakpoint.
+Эта CSS-переменная упрощает изменение соотношения сторон в различных контрольных точках. Следующий пример начинается с 4x3, но изменяется на пользовательское 2x1 в средней контрольной точке.
 
 ```scss
 .ratio-4x3 {
@@ -64,8 +64,8 @@ This CSS variable makes it easy to modify the aspect ratio across breakpoints. T
   </div>`} />
 
 
-## Sass maps
+## Карты Sass
 
-Within `_variables.scss`, you can change the aspect ratios you want to use. Here’s our default `$ratio-aspect-ratios` map. Modify the map as you like and recompile your Sass to put them to use.
+В `_variables.scss` вы можете изменить соотношения сторон, которые хотите использовать. Вот наша карта `$ratio-aspect-ratios` по умолчанию. Измените карту по своему усмотрению и перекомпилируйте Sass, чтобы использовать их.
 
 <ScssDocs name="aspect-ratios" file="scss/_variables.scss" />

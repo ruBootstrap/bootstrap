@@ -1,70 +1,70 @@
 ---
-title: Stacks
-description: Shorthand helpers that build on top of our flexbox utilities to make component layout faster and easier than ever.
+title: Стеки
+description: Сокращенные помощники, которые строятся поверх наших утилит flexbox, чтобы сделать компоновку компонентов быстрее и проще, чем когда-либо.
 toc: true
 added:
   version: "5.1"
 ---
 
-Stacks offer a shortcut for applying a number of flexbox properties to quickly and easily create layouts in Bootstrap. All credit for the concept and implementation goes to the open source [Pylon project](https://almonk.github.io/pylon/).
+Стеки предлагают сокращенный способ применения ряда свойств flexbox для быстрого и легкого создания макетов в Bootstrap. Все заслуги за концепцию и реализацию принадлежат открытому проекту [Pylon](https://almonk.github.io/pylon/).
 
 <Callout type="warning">
-**Heads up!** Support for gap utilities with flexbox isn’t available in Safari prior to 14.5, so consider verifying your intended browser support. Grid layout should have no issues. [Read more](https://caniuse.com/flexbox-gap).
+**Обратите внимание!** Поддержка утилит gap с flexbox недоступна в Safari до версии 14.5, поэтому рассмотрите возможность проверки поддержки ваших целевых браузеров. Макет Grid не должен иметь проблем. [Подробнее](https://caniuse.com/flexbox-gap).
 </Callout>
 
-## Vertical
+## Вертикальные
 
-Use `.vstack` to create vertical layouts. Stacked items are full-width by default. Use `.gap-*` utilities to add space between items.
+Используйте `.vstack` для создания вертикальных макетов. Сложенные элементы по умолчанию занимают всю ширину. Используйте утилиты `.gap-*` для добавления пространства между элементами.
 
 <Example class="bd-example-flex" code={`<div class="vstack gap-3">
-    <div class="p-2">First item</div>
-    <div class="p-2">Second item</div>
-    <div class="p-2">Third item</div>
+    <div class="p-2">Первый элемент</div>
+    <div class="p-2">Второй элемент</div>
+    <div class="p-2">Третий элемент</div>
   </div>`} />
 
-## Horizontal
+## Горизонтальные
 
-Use `.hstack` for horizontal layouts. Stacked items are vertically centered by default and only take up their necessary width. Use `.gap-*` utilities to add space between items.
+Используйте `.hstack` для горизонтальных макетов. Сложенные элементы по умолчанию выровнены по центру по вертикали и занимают только необходимую им ширину. Используйте утилиты `.gap-*` для добавления пространства между элементами.
 
 <Example class="bd-example-flex" code={`<div class="hstack gap-3">
-    <div class="p-2">First item</div>
-    <div class="p-2">Second item</div>
-    <div class="p-2">Third item</div>
+    <div class="p-2">Первый элемент</div>
+    <div class="p-2">Второй элемент</div>
+    <div class="p-2">Третий элемент</div>
   </div>`} />
 
-Using horizontal margin utilities like `.ms-auto` as spacers:
+Использование утилит горизонтальных отступов, таких как `.ms-auto`, в качестве разделителей:
 
 <Example class="bd-example-flex" code={`<div class="hstack gap-3">
-    <div class="p-2">First item</div>
-    <div class="p-2 ms-auto">Second item</div>
-    <div class="p-2">Third item</div>
+    <div class="p-2">Первый элемент</div>
+    <div class="p-2 ms-auto">Второй элемент</div>
+    <div class="p-2">Третий элемент</div>
   </div>`} />
 
-And with [vertical rules]([[docsref:/helpers/vertical-rule]]):
+И с [вертикальными линиями]([[docsref:/helpers/vertical-rule]]):
 
 <Example class="bd-example-flex" code={`<div class="hstack gap-3">
-    <div class="p-2">First item</div>
-    <div class="p-2 ms-auto">Second item</div>
+    <div class="p-2">Первый элемент</div>
+    <div class="p-2 ms-auto">Второй элемент</div>
     <div class="vr"></div>
-    <div class="p-2">Third item</div>
+    <div class="p-2">Третий элемент</div>
   </div>`} />
 
-## Examples
+## Примеры
 
-Use `.vstack` to stack buttons and other elements:
+Используйте `.vstack` для сложения кнопок и других элементов:
 
 <Example code={`<div class="vstack gap-2 col-md-5 mx-auto">
-    <button type="button" class="btn btn-secondary">Save changes</button>
-    <button type="button" class="btn btn-outline-secondary">Cancel</button>
+    <button type="button" class="btn btn-secondary">Сохранить изменения</button>
+    <button type="button" class="btn btn-outline-secondary">Отмена</button>
   </div>`} />
 
-Create an inline form with `.hstack`:
+Создайте строчную форму с помощью `.hstack`:
 
 <Example code={`<div class="hstack gap-3">
-    <input class="form-control me-auto" type="text" placeholder="Add your item here..." aria-label="Add your item here...">
-    <button type="button" class="btn btn-secondary">Submit</button>
+    <input class="form-control me-auto" type="text" placeholder="Добавьте свой элемент сюда..." aria-label="Добавьте свой элемент сюда...">
+    <button type="button" class="btn btn-secondary">Отправить</button>
     <div class="vr"></div>
-    <button type="button" class="btn btn-outline-danger">Reset</button>
+    <button type="button" class="btn btn-outline-danger">Сбросить</button>
   </div>`} />
 
 ## CSS

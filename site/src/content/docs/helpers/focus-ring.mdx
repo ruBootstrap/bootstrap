@@ -1,6 +1,6 @@
 ---
-title: Focus ring
-description: Utility classes that allows you to add and modify custom focus ring styles to elements and components.
+title: Кольцо фокуса
+description: Утилитарные классы, которые позволяют добавлять и изменять пользовательские стили кольца фокуса для элементов и компонентов.
 toc: true
 added:
   version: "5.3"
@@ -8,50 +8,50 @@ added:
 
 import { getData } from '@libs/data'
 
-The `.focus-ring` helper removes the default `outline` on `:focus`, replacing it with a `box-shadow` that can be more broadly customized. The new shadow is made up of a series of CSS variables, inherited from the `:root` level, that can be modified for any element or component.
+Помощник `.focus-ring` удаляет стандартный `outline` на `:focus`, заменяя его на `box-shadow`, который можно более широко настраивать. Новая тень состоит из ряда CSS-переменных, наследуемых с уровня `:root`, которые можно изменять для любого элемента или компонента.
 
-## Example
+## Пример
 
-Click directly on the link below to see the focus ring in action, or into the example below and then press <kbd>Tab</kbd>.
+Кликните непосредственно на ссылку ниже, чтобы увидеть кольцо фокуса в действии, или в пример ниже, а затем нажмите <kbd>Tab</kbd>.
 
 <Example code={`<a href="#" class="d-inline-flex focus-ring py-1 px-2 text-decoration-none border rounded-2">
     Custom focus ring
   </a>`} />
 
-## Customize
+## Настройка
 
-Modify the styling of a focus ring with our CSS variables, Sass variables, utilities, or custom styles.
+Измените стиль кольца фокуса с помощью наших CSS-переменных, переменных Sass, утилит или пользовательских стилей.
 
-### CSS variables
+### CSS переменные
 
-Modify the `--bs-focus-ring-*` CSS variables as needed to change the default appearance.
+Измените CSS-переменные `--bs-focus-ring-*` по мере необходимости, чтобы изменить внешний вид по умолчанию.
 
 <Example code={`<a href="#" class="d-inline-flex focus-ring py-1 px-2 text-decoration-none border rounded-2" style="--bs-focus-ring-color: rgba(var(--bs-success-rgb), .25)">
     Green focus ring
   </a>`} />
 
-`.focus-ring` sets styles via global CSS variables that can be overridden on any parent element, as shown above. These variables are generated from their Sass variable counterparts.
+`.focus-ring` устанавливает стили через глобальные CSS-переменные, которые могут быть переопределены на любом родительском элементе, как показано выше. Эти переменные генерируются из их аналогов переменных Sass.
 
 <ScssDocs name="root-focus-variables" file="scss/_root.scss" />
 
-By default, there is no `--bs-focus-ring-x`, `--bs-focus-ring-y`, or `--bs-focus-ring-blur`, but we provide CSS variables with fallbacks to initial `0` values. Modify them to change the default appearance.
+По умолчанию нет `--bs-focus-ring-x`, `--bs-focus-ring-y` или `--bs-focus-ring-blur`, но мы предоставляем CSS-переменные с резервными значениями по умолчанию `0`. Измените их, чтобы изменить внешний вид по умолчанию.
 
 <Example code={`<a href="#" class="d-inline-flex focus-ring py-1 px-2 text-decoration-none border rounded-2" style="--bs-focus-ring-x: 10px; --bs-focus-ring-y: 10px; --bs-focus-ring-blur: 4px">
     Blurry offset focus ring
   </a>`} />
 
-### Sass variables
+### Sass переменные
 
-Customize the focus ring Sass variables to modify all usage of the focus ring styles across your Bootstrap-powered project.
+Настройте переменные Sass кольца фокуса, чтобы изменить все использование стилей кольца фокуса в вашем проекте на Bootstrap.
 
 <ScssDocs name="focus-ring-variables" file="scss/_variables.scss" />
 
-### Sass utilities API
+### API утилит Sass
 
-In addition to `.focus-ring`, we have several `.focus-ring-*` utilities to modify the helper class defaults. Modify the color with any of our [theme colors]([[docsref:/customize/color#theme-colors]]). Note that the light and dark variants may not be visible on all background colors given current color mode support.
+В дополнение к `.focus-ring`, у нас есть несколько утилит `.focus-ring-*` для изменения значений по умолчанию вспомогательного класса. Измените цвет с помощью любого из наших [цветов темы]([[docsref:/customize/color#theme-colors]]). Обратите внимание, что светлые и темные варианты могут быть не видны на всех цветах фона при текущей поддержке цветового режима.
 
 <Example code={getData('theme-colors').map((themeColor) => `<p><a href="#" class="d-inline-flex focus-ring focus-ring-${themeColor.name} py-1 px-2 text-decoration-none border rounded-2">${themeColor.title} focus</a></p>`)} />
 
-Focus ring utilities are declared in our utilities API in `scss/_utilities.scss`. [Learn how to use the utilities API.]([[docsref:/utilities/api#using-the-api]])
+Утилиты кольца фокуса объявлены в нашем API утилит в `scss/_utilities.scss`. [Узнайте, как использовать API утилит.]([[docsref:/utilities/api#using-the-api]])
 
 <ScssDocs name="utils-focus-ring" file="scss/_utilities.scss" />

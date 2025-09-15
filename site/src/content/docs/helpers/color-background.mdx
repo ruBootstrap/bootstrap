@@ -1,6 +1,6 @@
 ---
-title: Color and background
-description: Set a background color with contrasting foreground color.
+title: Цвет и фон
+description: Установите цвет фона с контрастным цветом переднего плана.
 toc: true
 added:
   version: "5.2"
@@ -8,26 +8,26 @@ added:
 
 import { getData } from '@libs/data'
 
-## Overview
+## Обзор
 
-Color and background helpers combine the power of our [`.text-*` utilities]([[docsref:/utilities/colors]]) and [`.bg-*` utilities]([[docsref:/utilities/background]]) in one class. Using our Sass `color-contrast()` function, we automatically determine a contrasting `color` for a particular `background-color`.
+Помощники цвета и фона объединяют мощность наших [утилит `.text-*`]([[docsref:/utilities/colors]]) и [утилит `.bg-*`]([[docsref:/utilities/background]]) в одном классе. Используя нашу функцию Sass `color-contrast()`, мы автоматически определяем контрастный `color` для конкретного `background-color`.
 
 <Callout type="warning">
-**Heads up!** There’s currently no support for a CSS-native `color-contrast` function, so we use our own via Sass. This means that customizing our theme colors via CSS variables may cause color contrast issues with these utilities.
+**Обратите внимание!** В настоящее время нет поддержки собственной CSS-функции `color-contrast`, поэтому мы используем собственную через Sass. Это означает, что настройка цветов нашей темы через CSS-переменные может вызвать проблемы с контрастностью цветов с этими утилитами.
 </Callout>
 
 <Example code={getData('theme-colors').map((themeColor) => `<div class="text-bg-${themeColor.name} p-3">${themeColor.title} with contrasting color</div>`)} />
 
 <Callout name="warning-color-assistive-technologies" />
 
-## With components
+## С компонентами
 
-Use them in place of combined `.text-*` and `.bg-*` classes, like on [badges]([[docsref:/components/badge#background-colors]]):
+Используйте их вместо комбинированных классов `.text-*` и `.bg-*`, например, на [значках]([[docsref:/components/badge#background-colors]]):
 
 <Example code={`<span class="badge text-bg-primary">Primary</span>
 <span class="badge text-bg-info">Info</span>`} />
 
-Or on [cards]([[docsref:/components/card#background-and-color]]):
+Или на [карточках]([[docsref:/components/card#background-and-color]]):
 
 <Example code={`<div class="card text-bg-primary mb-3" style="max-width: 18rem;">
     <div class="card-header">Header</div>
