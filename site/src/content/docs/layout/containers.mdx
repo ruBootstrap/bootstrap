@@ -1,25 +1,25 @@
 ---
-title: Containers
-description: Containers are a fundamental building block of Bootstrap that contain, pad, and align your content within a given device or viewport.
+title: Контейнеры
+description: Контейнеры — это фундаментальный строительный блок Bootstrap, который содержит, добавляет отступы и выравнивает ваше содержимое в пределах заданного устройства или окна просмотра.
 toc: true
 ---
 
-## How they work
+## Как они работают
 
-Containers are the most basic layout element in Bootstrap and are **required when using our default grid system**. Containers are used to contain, pad, and (sometimes) center the content within them. While containers *can* be nested, most layouts do not require a nested container.
+Контейнеры — это самый базовый элемент макета в Bootstrap и **требуются при использовании нашей системы сетки по умолчанию**. Контейнеры используются для размещения, добавления отступов и (иногда) центрирования содержимого внутри них. Хотя контейнеры *могут* быть вложенными, большинство макетов не требуют вложенного контейнера.
 
-Bootstrap comes with three different containers:
+Bootstrap поставляется с тремя различными контейнерами:
 
-- `.container`, which sets a `max-width` at each responsive breakpoint
-- `.container-{breakpoint}`, which is `width: 100%` until the specified breakpoint
-- `.container-fluid`, which is `width: 100%` at all breakpoints
+- `.container`, который устанавливает `max-width` на каждой отзывчивой контрольной точке
+- `.container-{breakpoint}`, который имеет `width: 100%` до указанной контрольной точки
+- `.container-fluid`, который имеет `width: 100%` на всех контрольных точках
 
-The table below illustrates how each container’s `max-width` compares to the original `.container` and `.container-fluid` across each breakpoint.
+Таблица ниже показывает, как `max-width` каждого контейнера сравнивается с оригинальным `.container` и `.container-fluid` на каждой контрольной точке.
 
-See them in action and compare them in our [Grid example]([[docsref:/examples/grid/#containers]]).
+Посмотрите их в действии и сравните в нашем [примере сетки]([[docsref:/examples/grid/#containers]]).
 
 <BsTable>
-|  | Extra small<div class="fw-normal">&lt;576px</div> | Small<div class="fw-normal">&ge;576px</div> | Medium<div class="fw-normal">&ge;768px</div> | Large<div class="fw-normal">&ge;992px</div> | X-Large<div class="fw-normal">&ge;1200px</div> | XX-Large<div class="fw-normal">&ge;1400px</div> |
+|  | Очень маленькие<div class="fw-normal">&lt;576px</div> | Маленькие<div class="fw-normal">&ge;576px</div> | Средние<div class="fw-normal">&ge;768px</div> | Большие<div class="fw-normal">&ge;992px</div> | Очень большие<div class="fw-normal">&ge;1200px</div> | Очень-очень большие<div class="fw-normal">&ge;1400px</div> |
 | --- | --- | --- | --- | --- | --- | --- |
 | `.container` | <span class="text-body-secondary">100%</span> | 540px | 720px | 960px | 1140px | 1320px |
 | `.container-sm` | <span class="text-body-secondary">100%</span> | 540px | 720px | 960px | 1140px | 1320px |
@@ -30,31 +30,31 @@ See them in action and compare them in our [Grid example]([[docsref:/examples/gr
 | `.container-fluid` | <span class="text-body-secondary">100%</span> | <span class="text-body-secondary">100%</span> | <span class="text-body-secondary">100%</span> | <span class="text-body-secondary">100%</span> | <span class="text-body-secondary">100%</span> | <span class="text-body-secondary">100%</span> |
 </BsTable>
 
-## Default container
+## Контейнер по умолчанию
 
-Our default `.container` class is a responsive, fixed-width container, meaning its `max-width` changes at each breakpoint.
+Наш класс `.container` по умолчанию — это отзывчивый контейнер фиксированной ширины, что означает, что его `max-width` изменяется на каждой контрольной точке.
 
 ```html
 <div class="container">
-  <!-- Content here -->
+  <!-- Содержимое здесь -->
 </div>
 ```
 
-## Responsive containers
+## Отзывчивые контейнеры
 
-Responsive containers allow you to specify a class that is 100% wide until the specified breakpoint is reached, after which we apply `max-width`s for each of the higher breakpoints. For example, `.container-sm` is 100% wide to start until the `sm` breakpoint is reached, where it will scale up with `md`, `lg`, `xl`, and `xxl`.
+Отзывчивые контейнеры позволяют указать класс, который имеет ширину 100% до достижения указанной контрольной точки, после чего мы применяем `max-width` для каждой из более высоких контрольных точек. Например, `.container-sm` имеет ширину 100% в начале до достижения контрольной точки `sm`, где он будет масштабироваться с `md`, `lg`, `xl` и `xxl`.
 
 ```html
-<div class="container-sm">100% wide until small breakpoint</div>
-<div class="container-md">100% wide until medium breakpoint</div>
-<div class="container-lg">100% wide until large breakpoint</div>
-<div class="container-xl">100% wide until extra large breakpoint</div>
-<div class="container-xxl">100% wide until extra extra large breakpoint</div>
+<div class="container-sm">100% ширина до маленькой контрольной точки</div>
+<div class="container-md">100% ширина до средней контрольной точки</div>
+<div class="container-lg">100% ширина до большой контрольной точки</div>
+<div class="container-xl">100% ширина до очень большой контрольной точки</div>
+<div class="container-xxl">100% ширина до очень-очень большой контрольной точки</div>
 ```
 
-## Fluid containers
+## Плавные контейнеры
 
-Use `.container-fluid` for a full width container, spanning the entire width of the viewport.
+Используйте `.container-fluid` для контейнера полной ширины, охватывающего всю ширину окна просмотра.
 
 ```html
 <div class="container-fluid">
@@ -64,20 +64,20 @@ Use `.container-fluid` for a full width container, spanning the entire width of 
 
 ## CSS
 
-### Sass variables
+### Sass переменные
 
-As shown above, Bootstrap generates a series of predefined container classes to help you build the layouts you desire. You may customize these predefined container classes by modifying the Sass map (found in `_variables.scss`) that powers them:
+Как показано выше, Bootstrap генерирует серию предопределенных классов контейнеров, чтобы помочь вам создать желаемые макеты. Вы можете настроить эти предопределенные классы контейнеров, изменив карту Sass (находящуюся в `_variables.scss`), которая ими управляет:
 
 <ScssDocs name="container-max-widths" file="scss/_variables.scss" />
 
-For more information and examples on how to modify our Sass maps and variables, please refer to [the Sass section of the Grid documentation]([[docsref:/layout/grid#css]]).
+Для получения дополнительной информации и примеров о том, как изменять наши карты и переменные Sass, обратитесь к [разделу Sass документации по сетке]([[docsref:/layout/grid#css]]).
 
-### Sass mixins
+### Sass миксины
 
-In addition to customizing the Sass, you can also create your own containers with our Sass mixin.
+Помимо настройки Sass, вы также можете создавать собственные контейнеры с нашим миксином Sass.
 
 ```scss
-// Source mixin
+// Исходный миксин
 @mixin make-container($padding-x: $container-padding-x) {
   width: 100%;
   padding-right: $padding-x;
@@ -86,7 +86,7 @@ In addition to customizing the Sass, you can also create your own containers wit
   margin-left: auto;
 }
 
-// Usage
+// Использование
 .custom-container {
   @include make-container();
 }

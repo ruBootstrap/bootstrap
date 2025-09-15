@@ -1,142 +1,142 @@
 ---
-title: Gutters
-description: Gutters are the padding between your columns, used to responsively space and align content in the Bootstrap grid system.
+title: Желоба
+description: Желоба — это отступы между вашими колонками, используемые для отзывчивого размещения и выравнивания содержимого в системе сетки Bootstrap.
 toc: true
 ---
 
-## How they work
+## Как они работают
 
-- **Gutters are the gaps between column content, created by horizontal `padding`.** We set `padding-right` and `padding-left` on each column, and use negative `margin` to offset that at the start and end of each row to align content.
+- **Желоба — это промежутки между содержимым колонок, создаваемые горизонтальными `padding`.** Мы устанавливаем `padding-right` и `padding-left` на каждой колонке и используем отрицательные `margin` для компенсации этого в начале и конце каждой строки для выравнивания содержимого.
 
-- **Gutters start at `1.5rem` (`24px`) wide.** This allows us to match our grid to the [padding and margin spacers]([[docsref:/utilities/spacing]]) scale.
+- **Желоба начинаются с ширины `1.5rem` (`24px`).** Это позволяет нам соответствовать нашу сетку со шкалой [отступов и полей]([[docsref:/utilities/spacing]]).
 
-- **Gutters can be responsively adjusted.** Use breakpoint-specific gutter classes to modify horizontal gutters, vertical gutters, and all gutters.
+- **Желоба можно отзывчиво настраивать.** Используйте классы желобов для конкретных контрольных точек для изменения горизонтальных желобов, вертикальных желобов и всех желобов.
 
-## Horizontal gutters
+## Горизонтальные желоба
 
-`.gx-*` classes can be used to control the horizontal gutter widths. The `.container` or `.container-fluid` parent may need to be adjusted if larger gutters are used too to avoid unwanted overflow, using a matching padding utility. For example, in the following example we’ve increased the padding with `.px-4`:
+Классы `.gx-*` можно использовать для управления шириной горизонтальных желобов. Родительский `.container` или `.container-fluid` может потребовать настройки, если используются большие желоба, чтобы избежать нежелательного переполнения, используя соответствующую утилиту отступов. Например, в следующем примере мы увеличили отступ с `.px-4`:
 
 <Example class="bd-example-cols" code={`<div class="container px-4 text-center">
     <div class="row gx-5">
       <div class="col">
-        <div class="p-3">Custom column padding</div>
+        <div class="p-3">Пользовательские отступы колонки</div>
       </div>
       <div class="col">
-        <div class="p-3">Custom column padding</div>
+        <div class="p-3">Пользовательские отступы колонки</div>
       </div>
     </div>
   </div>`} />
 
-An alternative solution is to add a wrapper around the `.row` with the `.overflow-hidden` class:
+Альтернативное решение — добавить обертку вокруг `.row` с классом `.overflow-hidden`:
 
 <Example class="bd-example-cols" code={`<div class="container overflow-hidden text-center">
     <div class="row gx-5">
       <div class="col">
-        <div class="p-3">Custom column padding</div>
+        <div class="p-3">Пользовательские отступы колонки</div>
       </div>
       <div class="col">
-        <div class="p-3">Custom column padding</div>
+        <div class="p-3">Пользовательские отступы колонки</div>
       </div>
     </div>
   </div>`} />
 
-## Vertical gutters
+## Вертикальные желоба
 
-`.gy-*` classes can be used to control the vertical gutter widths within a row when columns wrap to new lines. Like the horizontal gutters, the vertical gutters can cause some overflow below the `.row` at the end of a page. If this occurs, you add a wrapper around `.row` with the `.overflow-hidden` class:
+Классы `.gy-*` можно использовать для управления шириной вертикальных желобов внутри строки, когда колонки переносятся на новые строки. Как и горизонтальные желоба, вертикальные желоба могут вызвать некоторое переполнение под `.row` в конце страницы. Если это происходит, добавьте обертку вокруг `.row` с классом `.overflow-hidden`:
 
 <Example class="bd-example-cols" code={`<div class="container overflow-hidden text-center">
     <div class="row gy-5">
       <div class="col-6">
-        <div class="p-3">Custom column padding</div>
+        <div class="p-3">Пользовательские отступы колонки</div>
       </div>
       <div class="col-6">
-        <div class="p-3">Custom column padding</div>
+        <div class="p-3">Пользовательские отступы колонки</div>
       </div>
       <div class="col-6">
-        <div class="p-3">Custom column padding</div>
+        <div class="p-3">Пользовательские отступы колонки</div>
       </div>
       <div class="col-6">
-        <div class="p-3">Custom column padding</div>
+        <div class="p-3">Пользовательские отступы колонки</div>
       </div>
     </div>
   </div>`} />
 
-## Horizontal & vertical gutters
+## Горизонтальные и вертикальные желоба
 
-Use `.g-*` classes to control the horizontal and vertical grid gutters. In the example below, we use a smaller gutter width, so there isn’t a need for the `.overflow-hidden` wrapper class.
+Используйте классы `.g-*` для управления горизонтальными и вертикальными желобами сетки. В примере ниже мы используем меньшую ширину желоба, поэтому нет необходимости в классе-обертке `.overflow-hidden`.
 
 <Example class="bd-example-cols" code={`<div class="container text-center">
     <div class="row g-2">
       <div class="col-6">
-        <div class="p-3">Custom column padding</div>
+        <div class="p-3">Пользовательские отступы колонки</div>
       </div>
       <div class="col-6">
-        <div class="p-3">Custom column padding</div>
+        <div class="p-3">Пользовательские отступы колонки</div>
       </div>
       <div class="col-6">
-        <div class="p-3">Custom column padding</div>
+        <div class="p-3">Пользовательские отступы колонки</div>
       </div>
       <div class="col-6">
-        <div class="p-3">Custom column padding</div>
+        <div class="p-3">Пользовательские отступы колонки</div>
       </div>
     </div>
   </div>`} />
 
-## Row columns gutters
+## Желоба строчных колонок
 
-Gutter classes can also be added to [row columns]([[docsref:/layout/grid#row-columns]]). In the following example, we use responsive row columns and responsive gutter classes.
+Классы желобов также можно добавлять к [строчным колонкам]([[docsref:/layout/grid#row-columns]]). В следующем примере мы используем отзывчивые строчные колонки и отзывчивые классы желобов.
 
 <Example class="bd-example-cols" code={`<div class="container text-center">
     <div class="row row-cols-2 row-cols-lg-5 g-2 g-lg-3">
       <div class="col">
-        <div class="p-3">Row column</div>
+        <div class="p-3">Строчная колонка</div>
       </div>
       <div class="col">
-        <div class="p-3">Row column</div>
+        <div class="p-3">Строчная колонка</div>
       </div>
       <div class="col">
-        <div class="p-3">Row column</div>
+        <div class="p-3">Строчная колонка</div>
       </div>
       <div class="col">
-        <div class="p-3">Row column</div>
+        <div class="p-3">Строчная колонка</div>
       </div>
       <div class="col">
-        <div class="p-3">Row column</div>
+        <div class="p-3">Строчная колонка</div>
       </div>
       <div class="col">
-        <div class="p-3">Row column</div>
+        <div class="p-3">Строчная колонка</div>
       </div>
       <div class="col">
-        <div class="p-3">Row column</div>
+        <div class="p-3">Строчная колонка</div>
       </div>
       <div class="col">
-        <div class="p-3">Row column</div>
+        <div class="p-3">Строчная колонка</div>
       </div>
       <div class="col">
-        <div class="p-3">Row column</div>
+        <div class="p-3">Строчная колонка</div>
       </div>
       <div class="col">
-        <div class="p-3">Row column</div>
+        <div class="p-3">Строчная колонка</div>
       </div>
     </div>
   </div>`} />
 
-## No gutters
+## Отсутствие желобов
 
-The gutters between columns in our predefined grid classes can be removed with `.g-0`. This removes the negative `margin`s from `.row` and the horizontal `padding` from all immediate children columns.
+Желоба между колонками в наших предопределенных классах сетки можно удалить с помощью `.g-0`. Это удаляет отрицательные `margin` из `.row` и горизонтальные `padding` из всех непосредственных дочерних колонок.
 
-**Need an edge-to-edge design?** Drop the parent `.container` or `.container-fluid` and add `.mx-0` to the `.row` to prevent overflow.
+**Нужен дизайн от края до края?** Уберите родительский `.container` или `.container-fluid` и добавьте `.mx-0` к `.row` для предотвращения переполнения.
 
-In practice, here’s how it looks. Note that you can continue to use this with all other predefined grid classes (including column widths, responsive tiers, reorders, and more).
+На практике вот как это выглядит. Обратите внимание, что вы можете продолжать использовать это со всеми другими предопределенными классами сетки (включая ширину колонок, отзывчивые уровни, переупорядочивание и многое другое).
 
 <Example class="bd-example-row" code={`<div class="row g-0 text-center">
     <div class="col-sm-6 col-md-8">.col-sm-6 .col-md-8</div>
     <div class="col-6 col-md-4">.col-6 .col-md-4</div>
   </div>`} />
 
-## Change the gutters
+## Изменение желобов
 
-Classes are built from the `$gutters` Sass map which is inherited from the `$spacers` Sass map.
+Классы создаются из карты Sass `$gutters`, которая наследуется от карты Sass `$spacers`.
 
 ```scss
 $grid-gutter-width: 1.5rem;

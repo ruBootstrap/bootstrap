@@ -1,50 +1,50 @@
 ---
 title: CSS Grid
-description: Learn how to enable, use, and customize our alternate layout system built on CSS Grid with examples and code snippets.
+description: Узнайте, как включать, использовать и настраивать нашу альтернативную систему макетов, построенную на CSS Grid, с примерами и фрагментами кода.
 toc: true
 added:
   version: "5.1"
 ---
 
-Bootstrap’s default grid system represents the culmination of over a decade of CSS layout techniques, tried and tested by millions of people. But, it was also created without many of the modern CSS features and techniques we’re seeing in browsers like the new CSS Grid.
+Система сетки Bootstrap по умолчанию представляет собой кульминацию более чем десятилетия техник CSS-макетов, опробованных и проверенных миллионами людей. Однако она также была создана без многих современных возможностей и техник CSS, которые мы видим в браузерах, таких как новый CSS Grid.
 
 <Callout type="warning">
-**Heads up—our CSS Grid system is experimental and opt-in as of v5.1.0!** We included it in our documentation’s CSS to demonstrate it for you, but it’s disabled by default. Keep reading to learn how to enable it in your projects.
+**Обратите внимание — наша система CSS Grid является экспериментальной и дополнительной начиная с v5.1.0!** Мы включили ее в CSS нашей документации, чтобы продемонстрировать ее вам, но по умолчанию она отключена. Продолжайте читать, чтобы узнать, как включить ее в ваших проектах.
 </Callout>
 
-## How it works
+## Как это работает
 
-With Bootstrap 5, we’ve added the option to enable a separate grid system that’s built on CSS Grid, but with a Bootstrap twist. You still get classes you can apply on a whim to build responsive layouts, but with a different approach under the hood.
+В Bootstrap 5 мы добавили возможность включения отдельной системы сетки, построенной на CSS Grid, но с особенностями Bootstrap. У вас по-прежнему есть классы, которые вы можете применять по желанию для создания отзывчивых макетов, но с другим подходом под капотом.
 
-- **CSS Grid is opt-in.** Disable the default grid system by setting `$enable-grid-classes: false` and enable the CSS Grid by setting `$enable-cssgrid: true`. Then, recompile your Sass.
+- **CSS Grid является дополнительным.** Отключите систему сетки по умолчанию, установив `$enable-grid-classes: false`, и включите CSS Grid, установив `$enable-cssgrid: true`. Затем перекомпилируйте ваш Sass.
 
-- **Replace instances of `.row` with `.grid`.** The `.grid` class sets `display: grid` and creates a `grid-template` that you build on with your HTML.
+- **Замените экземпляры `.row` на `.grid`.** Класс `.grid` устанавливает `display: grid` и создает `grid-template`, на котором вы строите с помощью вашего HTML.
 
-- **Replace `.col-*` classes with `.g-col-*` classes.** This is because our CSS Grid columns use the `grid-column` property instead of `width`.
+- **Замените классы `.col-*` на классы `.g-col-*`.** Это потому, что наши колонки CSS Grid используют свойство `grid-column` вместо `width`.
 
-- **Columns and gutter sizes are set via CSS variables.** Set these on the parent `.grid` and customize however you want, inline or in a stylesheet, with `--bs-columns` and `--bs-gap`.
+- **Размеры колонок и промежутков устанавливаются через CSS-переменные.** Установите их на родительском `.grid` и настраивайте по своему усмотрению, в строке или в таблице стилей, с `--bs-columns` и `--bs-gap`.
 
-In the future, Bootstrap will likely shift to a hybrid solution as the `gap` property has achieved nearly full browser support for flexbox.
+В будущем Bootstrap, вероятно, перейдет к гибридному решению, поскольку свойство `gap` достигло почти полной поддержки браузеров для flexbox.
 
-## Key differences
+## Ключевые различия
 
-Compared to the default grid system:
+По сравнению с системой сетки по умолчанию:
 
-- Flex utilities don’t affect the CSS Grid columns in the same way.
+- Утилиты Flex не влияют на колонки CSS Grid таким же образом.
 
-- Gaps replaces gutters. The `gap` property replaces the horizontal `padding` from our default grid system and functions more like `margin`.
+- Промежутки заменяют желоба. Свойство `gap` заменяет горизонтальные `padding` из нашей системы сетки по умолчанию и функционирует больше как `margin`.
 
-- As such, unlike `.row`s, `.grid`s have no negative margins and margin utilities cannot be used to change the grid gutters. Grid gaps are applied horizontally and vertically by default. See the [customizing section](#customizing) for more details.
+- Таким образом, в отличие от `.row`, `.grid` не имеют отрицательных отступов, а утилиты отступов нельзя использовать для изменения желобов сетки. Промежутки сетки применяются по горизонтали и вертикали по умолчанию. См. [раздел настройки](#customizing) для подробностей.
 
-- Inline and custom styles should be viewed as replacements for modifier classes (e.g., `style="--bs-columns: 3;"` vs `class="row-cols-3"`).
+- Встроенные и пользовательские стили следует рассматривать как замену классов-модификаторов (например, `style="--bs-columns: 3;"` против `class="row-cols-3"`).
 
-- Nesting works similarly, but may require you to reset your column counts on each instance of a nested `.grid`. See the [nesting section](#nesting) for details.
+- Вложение работает аналогично, но может потребовать сброса количества колонок для каждого экземпляра вложенного `.grid`. См. [раздел вложения](#nesting) для подробностей.
 
-## Examples
+## Примеры
 
-### Three columns
+### Три колонки
 
-Three equal-width columns across all viewports and devices can be created by using the `.g-col-4` classes. Add [responsive classes](#responsive) to change the layout by viewport size.
+Три колонки одинаковой ширины на всех окнах просмотра и устройствах можно создать, используя классы `.g-col-4`. Добавьте [отзывчивые классы](#responsive) для изменения макета по размеру окна просмотра.
 
 <Example class="bd-example-cssgrid" code={`<div class="grid text-center">
     <div class="g-col-4">.g-col-4</div>
@@ -52,9 +52,9 @@ Three equal-width columns across all viewports and devices can be created by usi
     <div class="g-col-4">.g-col-4</div>
   </div>`} />
 
-### Responsive
+### Отзывчивость
 
-Use responsive classes to adjust your layout across viewports. Here we start with two columns on the narrowest viewports, and then grow to three columns on medium viewports and above.
+Используйте отзывчивые классы для настройки макета на разных окнах просмотра. Здесь мы начинаем с двух колонок на самых узких окнах просмотра, а затем увеличиваем до трех колонок на средних окнах просмотра и выше.
 
 <Example class="bd-example-cssgrid" code={`<div class="grid text-center">
     <div class="g-col-6 g-col-md-4">.g-col-6 .g-col-md-4</div>
@@ -62,16 +62,16 @@ Use responsive classes to adjust your layout across viewports. Here we start wit
     <div class="g-col-6 g-col-md-4">.g-col-6 .g-col-md-4</div>
   </div>`} />
 
-Compare that to this two column layout at all viewports.
+Сравните это с этим макетом в две колонки на всех окнах просмотра.
 
 <Example class="bd-example-cssgrid" code={`<div class="grid text-center">
     <div class="g-col-6">.g-col-6</div>
     <div class="g-col-6">.g-col-6</div>
   </div>`} />
 
-## Wrapping
+## Перенос
 
-Grid items automatically wrap to the next line when there’s no more room horizontally. Note that the `gap` applies to horizontal and vertical gaps between grid items.
+Элементы сетки автоматически переносятся на следующую строку, когда нет больше места по горизонтали. Обратите внимание, что `gap` применяется к горизонтальным и вертикальным промежуткам между элементами сетки.
 
 <Example class="bd-example-cssgrid" code={`<div class="grid text-center">
     <div class="g-col-6">.g-col-6</div>
@@ -81,18 +81,18 @@ Grid items automatically wrap to the next line when there’s no more room horiz
     <div class="g-col-6">.g-col-6</div>
   </div>`} />
 
-## Starts
+## Начало
 
-Start classes aim to replace our default grid’s offset classes, but they’re not entirely the same. CSS Grid creates a grid template through styles that tell browsers to “start at this column” and “end at this column”. Those properties are `grid-column-start` and `grid-column-end`. Start classes are shorthand for the former. Pair them with the column classes to size and align your columns however you need. Start classes begin at `1` as `0` is an invalid value for these properties.
+Классы начала нацелены на замену классов смещения нашей сетки по умолчанию, но они не совсем одинаковы. CSS Grid создает шаблон сетки через стили, которые говорят браузерам "начать с этой колонки" и "закончить на этой колонке". Эти свойства — `grid-column-start` и `grid-column-end`. Классы начала являются сокращением для первого. Комбинируйте их с классами колонок для изменения размера и выравнивания колонок по своему усмотрению. Классы начала начинаются с `1`, поскольку `0` является недопустимым значением для этих свойств.
 
 <Example class="bd-example-cssgrid" code={`<div class="grid text-center">
     <div class="g-col-3 g-start-2">.g-col-3 .g-start-2</div>
     <div class="g-col-4 g-start-6">.g-col-4 .g-start-6</div>
   </div>`} />
 
-## Auto columns
+## Автоматические колонки
 
-When there are no classes on the grid items (the immediate children of a `.grid`), each grid item will automatically be sized to one column.
+Когда на элементах сетки (прямых дочерних элементах `.grid`) нет классов, каждый элемент сетки автоматически будет размером в одну колонку.
 
 <Example class="bd-example-cssgrid" code={`<div class="grid text-center">
     <div>1</div>
@@ -109,7 +109,7 @@ When there are no classes on the grid items (the immediate children of a `.grid`
     <div>1</div>
   </div>`} />
 
-This behavior can be mixed with grid column classes.
+Это поведение можно смешивать с классами колонок сетки.
 
 <Example class="bd-example-cssgrid" code={`<div class="grid text-center">
     <div class="g-col-6">.g-col-6</div>
@@ -121,63 +121,63 @@ This behavior can be mixed with grid column classes.
     <div>1</div>
   </div>`} />
 
-## Nesting
+## Вложение
 
-Similar to our default grid system, our CSS Grid allows for easy nesting of `.grid`s. However, unlike the default, this grid inherits changes in the rows, columns, and gaps. Consider the example below:
+Подобно нашей системе сетки по умолчанию, наш CSS Grid позволяет легко влагать `.grid`. Однако, в отличие от системы по умолчанию, эта сетка наследует изменения в строках, колонках и промежутках. Рассмотрите пример ниже:
 
-- We override the default number of columns with a local CSS variable: `--bs-columns: 3`.
-- In the first auto-column, the column count is inherited and each column is one-third of the available width.
-- In the second auto-column, we’ve reset the column count on the nested `.grid` to 12 (our default).
-- The third auto-column has no nested content.
+- Мы переопределяем количество колонок по умолчанию с помощью локальной CSS-переменной: `--bs-columns: 3`.
+- В первой автоматической колонке количество колонок наследуется, и каждая колонка составляет одну треть доступной ширины.
+- Во второй автоматической колонке мы сбросили количество колонок во вложенном `.grid` до 12 (наше значение по умолчанию).
+- Третья автоматическая колонка не имеет вложенного содержимого.
 
-In practice this allows for more complex and custom layouts when compared to our default grid system.
+На практике это позволяет создавать более сложные и настраиваемые макеты по сравнению с нашей системой сетки по умолчанию.
 
 <Example class="bd-example-cssgrid" code={`<div class="grid text-center overflow-x-auto" style="--bs-columns: 3;">
     <div>
-      First auto-column
+      Первая авто-колонка
       <div class="grid">
-        <div>Auto-column</div>
-        <div>Auto-column</div>
+        <div>Авто-колонка</div>
+        <div>Авто-колонка</div>
       </div>
     </div>
     <div>
-      Second auto-column
+      Вторая авто-колонка
       <div class="grid" style="--bs-columns: 12;">
         <div class="g-col-6">6 of 12</div>
         <div class="g-col-4">4 of 12</div>
         <div class="g-col-2">2 of 12</div>
       </div>
     </div>
-    <div>Third auto-column</div>
+    <div>Третья авто-колонка</div>
   </div>`} />
 
-## Customizing
+## Настройка
 
-Customize the number of columns, the number of rows, and the width of the gaps with local CSS variables.
+Настройте количество колонок, количество строк и ширину промежутков с помощью локальных CSS-переменных.
 
 <BsTable>
-| Variable | Fallback value | Description |
+| Переменная | Значение по умолчанию | Описание |
 | --- | --- | --- |
-| `--bs-rows` | `1` | The number of rows in your grid template |
-| `--bs-columns` | `12` | The number of columns in your grid template |
-| `--bs-gap` | `1.5rem` | The size of the gap between columns (vertical and horizontal) |
+| `--bs-rows` | `1` | Количество строк в вашем шаблоне сетки |
+| `--bs-columns` | `12` | Количество колонок в вашем шаблоне сетки |
+| `--bs-gap` | `1.5rem` | Размер промежутка между колонками (вертикально и горизонтально) |
 </BsTable>
 
-These CSS variables have no default value; instead, they apply fallback values that are used _until_ a local instance is provided. For example, we use `var(--bs-rows, 1)` for our CSS Grid rows, which ignores `--bs-rows` because that hasn’t been set anywhere yet. Once it is, the `.grid` instance will use that value instead of the fallback value of `1`.
+Эти CSS-переменные не имеют значения по умолчанию; вместо этого они применяют резервные значения, которые используются _до тех пор_, пока не будет предоставлен локальный экземпляр. Например, мы используем `var(--bs-rows, 1)` для наших строк CSS Grid, который игнорирует `--bs-rows`, поскольку она еще нигде не установлена. Как только она будет установлена, экземпляр `.grid` будет использовать это значение вместо резервного значения `1`.
 
-### No grid classes
+### Никаких классов сетки
 
-Immediate children elements of `.grid` are grid items, so they’ll be sized without explicitly adding a `.g-col` class.
+Прямые дочерние элементы `.grid` являются элементами сетки, поэтому они будут размерены без явного добавления класса `.g-col`.
 
 <Example class="bd-example-cssgrid" code={`<div class="grid text-center" style="--bs-columns: 3;">
-    <div>Auto-column</div>
-    <div>Auto-column</div>
-    <div>Auto-column</div>
+    <div>Авто-колонка</div>
+    <div>Авто-колонка</div>
+    <div>Авто-колонка</div>
   </div>`} />
 
-### Columns and gaps
+### Колонки и промежутки
 
-Adjust the number of columns and the gap.
+Отрегулируйте количество колонок и промежуток.
 
 <Example class="bd-example-cssgrid" code={`<div class="grid text-center" style="--bs-columns: 4; --bs-gap: 5rem;">
     <div class="g-col-2">.g-col-2</div>
@@ -189,19 +189,19 @@ Adjust the number of columns and the gap.
     <div class="g-col-4">.g-col-4</div>
   </div>`} />
 
-### Adding rows
+### Добавление строк
 
-Adding more rows and changing the placement of columns:
+Добавление большего количества строк и изменение расположения колонок:
 
 <Example class="bd-example-cssgrid" code={`<div class="grid text-center" style="--bs-rows: 3; --bs-columns: 3;">
-    <div>Auto-column</div>
-    <div class="g-start-2" style="grid-row: 2">Auto-column</div>
-    <div class="g-start-3" style="grid-row: 3">Auto-column</div>
+    <div>Авто-колонка</div>
+    <div class="g-start-2" style="grid-row: 2">Авто-колонка</div>
+    <div class="g-start-3" style="grid-row: 3">Авто-колонка</div>
   </div>`} />
 
-### Gaps
+### Промежутки
 
-Change the vertical gaps only by modifying the `row-gap`. Note that we use `gap` on `.grid`s, but `row-gap` and `column-gap` can be modified as needed.
+Измените только вертикальные промежутки, изменив `row-gap`. Обратите внимание, что мы используем `gap` на `.grid`, но `row-gap` и `column-gap` можно изменять по мере необходимости.
 
 <Example class="bd-example-cssgrid" code={`<div class="grid text-center" style="row-gap: 0;">
     <div class="g-col-6">.g-col-6</div>
@@ -211,7 +211,7 @@ Change the vertical gaps only by modifying the `row-gap`. Note that we use `gap`
     <div class="g-col-6">.g-col-6</div>
   </div>`} />
 
-Because of that, you can have different vertical and horizontal `gap`s, which can take a single value (all sides) or a pair of values (vertical and horizontal). This can be applied with an inline style for `gap`, or with our `--bs-gap` CSS variable.
+Из-за этого вы можете иметь различные вертикальные и горизонтальные `gap`, которые могут принимать одно значение (все стороны) или пару значений (вертикальное и горизонтальное). Это можно применять с встроенным стилем для `gap` или с нашей CSS-переменной `--bs-gap`.
 
 <Example class="bd-example-cssgrid" code={`<div class="grid text-center" style="--bs-gap: .25rem 1rem;">
     <div class="g-col-6">.g-col-6</div>
@@ -223,14 +223,14 @@ Because of that, you can have different vertical and horizontal `gap`s, which ca
 
 ## Sass
 
-One limitation of the CSS Grid is that our default classes are still generated by two Sass variables, `$grid-columns` and `$grid-gutter-width`. This effectively predetermines the number of classes generated in our compiled CSS. You have two options here:
+Одно ограничение CSS Grid заключается в том, что наши классы по умолчанию все еще генерируются двумя переменными Sass: `$grid-columns` и `$grid-gutter-width`. Это фактически заранее определяет количество классов, генерируемых в нашем скомпилированном CSS. У вас есть две опции:
 
-- Modify those default Sass variables and recompile your CSS.
-- Use inline or custom styles to augment the provided classes.
+- Измените эти переменные Sass по умолчанию и перекомпилируйте ваш CSS.
+- Используйте встроенные или пользовательские стили для дополнения предоставленных классов.
 
-For example, you can increase the column count and change the gap size, and then size your “columns” with a mix of inline styles and predefined CSS Grid column classes (e.g., `.g-col-4`).
+Например, вы можете увеличить количество колонок и изменить размер промежутка, а затем размерить ваши "колонки" с помощью смеси встроенных стилей и предопределенных классов колонок CSS Grid (например, `.g-col-4`).
 
 <Example class="bd-example-cssgrid" code={`<div class="grid text-center" style="--bs-columns: 18; --bs-gap: .5rem;">
-    <div style="grid-column: span 14;">14 columns</div>
+    <div style="grid-column: span 14;">14 колонок</div>
     <div class="g-col-4">.g-col-4</div>
   </div>`} />
