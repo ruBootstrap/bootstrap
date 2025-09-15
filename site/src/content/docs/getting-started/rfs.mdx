@@ -1,22 +1,22 @@
 ---
 title: RFS
-description: Bootstrap’s resizing engine responsively scales common CSS properties to better utilize available space across viewports and devices.
+description: Движок изменения размеров Bootstrap адаптивно масштабирует обычные CSS-свойства для лучшего использования доступного пространства на различных видовых экранах и устройствах.
 toc: true
 ---
 
-## What is RFS?
+## Что такое RFS?
 
-Bootstrap’s side project [RFS](https://github.com/twbs/rfs/tree/[[config:rfs_version]]) is a unit resizing engine which was initially developed to resize font sizes (hence its abbreviation for Responsive Font Sizes). Nowadays RFS is capable of rescaling most CSS properties with unit values like `margin`, `padding`, `border-radius`, or even `box-shadow`.
+Побочный проект Bootstrap [RFS](https://github.com/twbs/rfs/tree/[[config:rfs_version]]) — это движок изменения размеров единиц, который изначально был разработан для изменения размеров шрифтов (отсюда его аббревиатура Responsive Font Sizes). Сегодня RFS способен масштабировать большинство CSS-свойств со значениями единиц, такими как `margin`, `padding`, `border-radius` или даже `box-shadow`.
 
-The mechanism automatically calculates the appropriate values based on the dimensions of the browser viewport. It will be compiled into `calc()` functions with a mix of `rem` and viewport units to enable the responsive scaling behavior.
+Механизм автоматически вычисляет подходящие значения на основе размеров окна просмотра браузера. Он будет скомпилирован в функции `calc()` со смешанными единицами `rem` и viewport для включения поведения адаптивного масштабирования.
 
-## Using RFS
+## Использование RFS
 
-The mixins are included in Bootstrap and are available once you include Bootstrap’s `scss`. RFS can also be [installed standalone](https://github.com/twbs/rfs/tree/[[config:rfs_version]]#installation) if needed.
+Миксины включены в Bootstrap и становятся доступными после включения `scss` Bootstrap. RFS также может быть [установлен отдельно](https://github.com/twbs/rfs/tree/[[config:rfs_version]]#installation) при необходимости.
 
-### Using the mixins
+### Использование миксинов
 
-The `rfs()` mixin has shorthands for `font-size`, `margin`, `margin-top`, `margin-right`, `margin-bottom`, `margin-left`, `padding`, `padding-top`, `padding-right`, `padding-bottom`, and `padding-left`. See the example below for source Sass and compiled CSS.
+Миксин `rfs()` имеет сокращения для `font-size`, `margin`, `margin-top`, `margin-right`, `margin-bottom`, `margin-left`, `padding`, `padding-top`, `padding-right`, `padding-bottom` и `padding-left`. Посмотрите пример ниже для исходного Sass и скомпилированного CSS.
 
 ```scss
 .title {
@@ -36,7 +36,7 @@ The `rfs()` mixin has shorthands for `font-size`, `margin`, `margin-top`, `margi
 }
 ```
 
-Any other property can be passed to the `rfs()` mixin like this:
+Любое другое свойство может быть передано миксину `rfs()` так:
 
 ```scss
 .selector {
@@ -44,7 +44,7 @@ Any other property can be passed to the `rfs()` mixin like this:
 }
 ```
 
-`!important` can also just be added to whatever value you want:
+`!important` также может быть добавлен к любому значению, которое вы хотите:
 
 ```scss
 .selector {
@@ -52,14 +52,14 @@ Any other property can be passed to the `rfs()` mixin like this:
 }
 ```
 
-### Using the functions
+### Использование функций
 
-When you don’t want to use the includes, there are also two functions:
+Когда вы не хотите использовать включения, есть также две функции:
 
-- `rfs-value()` converts a value into a `rem` value if a `px` value is passed, in other cases it returns the same result.
-- `rfs-fluid-value()` returns the fluid version of a value if the property needs rescaling.
+- `rfs-value()` преобразует значение в значение `rem`, если передано значение `px`, в остальных случаях возвращает тот же результат.
+- `rfs-fluid-value()` возвращает гибкую версию значения, если свойство нуждается в масштабировании.
 
-In this example, we use one of Bootstrap’s built-in [responsive breakpoint mixins]([[docsref:/layout/breakpoints]]) to only apply styling below the `lg` breakpoint.
+В этом примере мы используем один из встроенных в Bootstrap [миксинов адаптивных точек перелома]([[docsref:/layout/breakpoints]]), чтобы применять стили только ниже точки перелома `lg`.
 
 ```scss
 .selector {
@@ -79,6 +79,6 @@ In this example, we use one of Bootstrap’s built-in [responsive breakpoint mix
 }
 ```
 
-## Extended documentation
+## Расширенная документация
 
-RFS is a separate project under the Bootstrap organization. More about RFS and its configuration can be found on its [GitHub repository](https://github.com/twbs/rfs/tree/[[config:rfs_version]]).
+RFS — это отдельный проект под организацией Bootstrap. Больше информации о RFS и его конфигурации можно найти в его [репозитории GitHub](https://github.com/twbs/rfs/tree/[[config:rfs_version]]).

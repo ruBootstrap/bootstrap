@@ -1,6 +1,6 @@
 ---
-title: Bootstrap and Webpack
-description: The official guide for how to include and bundle Bootstrap’s CSS and JavaScript in your project using Webpack.
+title: Bootstrap и Webpack
+description: Официальное руководство по включению и сборке CSS и JavaScript Bootstrap в вашем проекте с использованием Webpack.
 toc: true
 thumbnail: guides/bootstrap-webpack@2x.png
 ---
@@ -8,54 +8,54 @@ thumbnail: guides/bootstrap-webpack@2x.png
 <img class="d-block mx-auto mb-4 img-fluid rounded-3" srcset="/docs/[[config:docs_version]]/assets/img/guides/bootstrap-webpack.png, /docs/[[config:docs_version]]/assets/img/guides/bootstrap-webpack@2x.png 2x" src="/docs/[[config:docs_version]]/assets/img/guides/bootstrap-webpack.png" width="800" height="400" alt=""/>
 
 <Callout>
-**Want to skip to the end?** Download the source code and working demo for this guide from the [twbs/examples repository](https://github.com/twbs/examples/tree/main/webpack). You can also [open the example in StackBlitz](https://stackblitz.com/github/twbs/examples/tree/main/webpack?file=index.html) for live editing.
+**Хотите перейти сразу к концу?** Скачайте исходный код и рабочее демо для этого руководства из [репозитория twbs/examples](https://github.com/twbs/examples/tree/main/webpack). Вы также можете [открыть пример в StackBlitz](https://stackblitz.com/github/twbs/examples/tree/main/webpack?file=index.html) для редактирования в реальном времени.
 </Callout>
 
-## What is Webpack?
+## Что такое Webpack?
 
-[Webpack](https://webpack.js.org/) is a JavaScript module bundler that processes modules and their dependencies to generate static assets. It simplifies managing complex web applications with multiple files and dependencies.
+[Webpack](https://webpack.js.org/) — это сборщик JavaScript-модулей, который обрабатывает модули и их зависимости для генерации статических активов. Он упрощает управление сложными веб-приложениями с множественными файлами и зависимостями.
 
-## Setup
+## Настройка
 
-We’re building a Webpack project with Bootstrap from scratch, so there are some prerequisites and upfront steps before we can really get started. This guide requires you to have Node.js installed and some familiarity with the terminal.
+Мы создаем проект Webpack с Bootstrap с нуля, поэтому есть некоторые предварительные условия и первоначальные шаги, прежде чем мы сможем по-настоящему начать. Это руководство требует, чтобы у вас был установлен Node.js и некоторое знакомство с терминалом.
 
-1. **Create a project folder and set up npm.** We'll create the `my-project` folder and initialize npm with the `-y` argument to avoid it asking us all the interactive questions.
+1. **Создайте папку проекта и настройте npm.** Мы создадим папку `my-project` и инициализируем npm с аргументом `-y`, чтобы избежать всех интерактивных вопросов.
 
    ```sh
    mkdir my-project && cd my-project
    npm init -y
    ```
 
-2. **Install Webpack.** Next we need to install our Webpack development dependencies: `webpack` for the core of Webpack, `webpack-cli` so we can run Webpack commands from the terminal, and `webpack-dev-server` so we can run a local development server. Additionally, we'll install `html-webpack-plugin` to be able to store our `index.html` in `src` directory instead of the default `dist` one. We use `--save-dev` to signal that these dependencies are only for development use and not for production.
+2. **Установите Webpack.** Далее нам нужно установить зависимости разработки Webpack: `webpack` для ядра Webpack, `webpack-cli`, чтобы мы могли запускать команды Webpack из терминала, и `webpack-dev-server`, чтобы мы могли запускать локальный сервер разработки. Кроме того, мы установим `html-webpack-plugin`, чтобы иметь возможность хранить наш `index.html` в каталоге `src` вместо каталога `dist` по умолчанию. Мы используем `--save-dev`, чтобы обозначить, что эти зависимости предназначены только для разработки, а не для продакшена.
 
    ```sh
    npm i --save-dev webpack webpack-cli webpack-dev-server html-webpack-plugin
    ```
 
-3. **Install Bootstrap.** Now we can install Bootstrap. We'll also install Popper since our dropdowns, popovers, and tooltips depend on it for their positioning. If you don’t plan on using those components, you can omit Popper here.
+3. **Установите Bootstrap.** Теперь мы можем установить Bootstrap. Мы также установим Popper, поскольку наши выпадающие списки, поповеры и подсказки зависят от него для позиционирования. Если вы не планируете использовать эти компоненты, вы можете опустить Popper здесь.
 
    ```sh
    npm i --save bootstrap @popperjs/core
    ```
 
-4. **Install additional dependencies.** In addition to Webpack and Bootstrap, we need a few more dependencies to properly import and bundle Bootstrap’s CSS and JS with Webpack. These include Sass, some loaders, and Autoprefixer.
+4. **Установите дополнительные зависимости.** Помимо Webpack и Bootstrap, нам нужно еще несколько зависимостей для правильного импорта и сборки CSS и JS Bootstrap с Webpack. К ним относятся Sass, некоторые загрузчики и Autoprefixer.
 
    ```sh
    npm i --save-dev autoprefixer css-loader postcss-loader sass sass-loader style-loader
    ```
 
-Now that we have all the necessary dependencies installed, we can get to work creating the project files and importing Bootstrap.
+Теперь, когда у нас установлены все необходимые зависимости, мы можем приступить к созданию файлов проекта и импорту Bootstrap.
 
-## Project structure
+## Структура проекта
 
-We’ve already created the `my-project` folder and initialized npm. Now we'll also create our `src` and `dist` folders to round out the project structure. Run the following from `my-project`, or manually create the folder and file structure shown below.
+Мы уже создали папку `my-project` и инициализировали npm. Теперь мы также создадим наши папки `src` и `dist`, чтобы завершить структуру проекта. Выполните следующее из `my-project` или вручную создайте структуру папок и файлов, показанную ниже.
 
 ```sh
 mkdir {src,src/js,src/scss}
 touch src/index.html src/js/main.js src/scss/styles.scss webpack.config.js
 ```
 
-When you’re done, your complete project should look like this:
+Когда вы закончите, ваш полный проект должен выглядеть так:
 
 ```text
 my-project/
@@ -70,13 +70,13 @@ my-project/
 └── webpack.config.js
 ```
 
-At this point, everything is in the right place, but Webpack won’t work because we haven’t filled in our `webpack.config.js` yet.
+На этом этапе все находится в нужном месте, но Webpack не будет работать, поскольку мы еще не заполнили наш `webpack.config.js`.
 
-## Configure Webpack
+## Конфигурация Webpack
 
-With dependencies installed and our project folder ready for us to start coding, we can now configure Webpack and run our project locally.
+После установки зависимостей и готовности папки проекта к началу кодирования, мы теперь можем настроить Webpack и запустить наш проект локально.
 
-1. **Open `webpack.config.js` in your editor.** Since it’s blank, we'll need to add some boilerplate config to it so we can start our server. This part of the config tells Webpack where to look for our project’s JavaScript, where to output the compiled code to (`dist`), and how the development server should behave (pulling from the `dist` folder with hot reload).
+1. **Откройте `webpack.config.js` в вашем редакторе.** Поскольку он пустой, нам нужно добавить в него некоторую шаблонную конфигурацию, чтобы мы могли запустить наш сервер. Эта часть конфигурации сообщает Webpack, где искать JavaScript нашего проекта, куда выводить скомпилированный код (`dist`) и как должен вести себя сервер разработки (загружая из папки `dist` с горячей перезагрузкой).
 
    ```js
    'use strict'
@@ -102,7 +102,7 @@ With dependencies installed and our project folder ready for us to start coding,
    }
    ```
 
-2. **Next we fill in our `src/index.html`.** This is the HTML page Webpack will load in the browser to utilize the bundled CSS and JS we'll add to it in later steps. Before we can do that, we have to give it something to render and include the `output` JS from the previous step.
+2. **Теперь заполним наш `src/index.html`.** Это HTML-страница, которую Webpack будет загружать в браузере для использования собранных CSS и JS, которые мы добавим на следующих шагах. Прежде чем это сделать, нам нужно добавить в неё какой-либо контент и подключить JS-файл `output` из предыдущего шага.
 
    ```html
    <!doctype html>
@@ -121,9 +121,9 @@ With dependencies installed and our project folder ready for us to start coding,
    </html>
    ```
 
-   We’re including a little bit of Bootstrap styling here with the `div class="container"` and `<button>` so that we see when Bootstrap’s CSS is loaded by Webpack.
+   Мы включаем немного стилей Bootstrap здесь с `div class="container"` и `<button>`, чтобы мы видели, когда CSS Bootstrap загружается Webpack.
 
-3. **Now we need an npm script to run Webpack.** Open `package.json` and add the `start` script shown below (you should already have the test script). We'll use this script to start our local Webpack dev server. You can also add a `build` script shown below to build your project.
+3. **Теперь нам нужен npm-скрипт для запуска Webpack.** Откройте `package.json` и добавьте скрипт `start`, показанный ниже (у вас уже должен быть test-скрипт). Мы будем использовать этот скрипт для запуска нашего локального сервера разработки Webpack. Вы также можете добавить скрипт `build`, показанный ниже, для сборки вашего проекта.
 
    ```json
    {
@@ -137,7 +137,7 @@ With dependencies installed and our project folder ready for us to start coding,
    }
    ```
 
-4. **And finally, we can start Webpack.** From the `my-project` folder in your terminal, run that newly added npm script:
+4. **И наконец, мы можем запустить Webpack.** Из папки `my-project` в вашем терминале запустите этот ново добавленный npm-скрипт:
 
    ```sh
    npm start
@@ -145,13 +145,13 @@ With dependencies installed and our project folder ready for us to start coding,
 
    <img class="img-fluid" src="/docs/[[config:docs_version]]/assets/img/guides/webpack-dev-server.png" alt="Webpack dev server running"/>
 
-In the next and final section to this guide, we'll set up the Webpack loaders and import all of Bootstrap’s CSS and JavaScript.
+В следующем и заключительном разделе этого руководства мы настроим загрузчики Webpack и импортируем все CSS и JavaScript Bootstrap.
 
-## Import Bootstrap
+## Импорт Bootstrap
 
-Importing Bootstrap into Webpack requires the loaders we installed in the first section. We’ve installed them with npm, but now Webpack needs to be configured to use them.
+Импорт Bootstrap в Webpack требует загрузчиков, которые мы установили в первом разделе. Мы установили их с помощью npm, но теперь Webpack нужно настроить для их использования.
 
-1. **Set up the loaders in `webpack.config.js`.** Your configuration file is now complete and should match the snippet below. The only new part here is the `module` section.
+1. **Настройте загрузчики в `webpack.config.js`.** Ваш конфигурационный файл теперь завершен и должен соответствовать фрагменту ниже. Единственная новая часть здесь — это раздел `module`.
 
    ```js
    'use strict'
@@ -221,20 +221,20 @@ Importing Bootstrap into Webpack requires the loaders we installed in the first 
    }
    ```
 
-   Here’s a recap of why we need all these loaders. `style-loader` injects the CSS into a `<style>` element in the `<head>` of the HTML page, `css-loader` helps with using `@import` and `url()`, `postcss-loader` is required for Autoprefixer, and `sass-loader` allows us to use Sass.
+   Вот краткое изложение того, почему мы нужены все эти загрузчики. `style-loader` вставляет CSS в элемент `<style>` в `<head>` HTML-страницы, `css-loader` помогает использовать `@import` и `url()`, `postcss-loader` требуется для Autoprefixer, а `sass-loader` позволяет нам использовать Sass.
 
-   **Note:** Sass deprecation warnings are shown when compiling source Sass files with the latest versions of Dart Sass. This does not prevent compilation or usage of Bootstrap. We’re [working on a long-term fix]([[config:repo]]/issues/40962), but in the meantime these deprecation notices can be ignored.
+   **Примечание:** Предупреждения об устаревании Sass отображаются при компиляции исходных Sass-файлов с последними версиями Dart Sass. Это не препятствует компиляции или использованию Bootstrap. Мы [работаем над долгосрочным решением]([[config:repo]]/issues/40962), но пока эти уведомления об устаревании можно игнорировать.
 
-2. **Now, let’s import Bootstrap’s CSS.** Add the following to `src/scss/styles.scss` to import all of Bootstrap’s source Sass.
+2. **Теперь давайте импортируем CSS Bootstrap.** Добавьте следующее в `src/scss/styles.scss`, чтобы импортировать все исходные файлы Sass Bootstrap.
 
    ```scss
    // Import all of Bootstrap’s CSS
    @import "bootstrap/scss/bootstrap";
    ```
 
-   *You can also import our stylesheets individually if you want. [Read our Sass import docs]([[docsref:/customize/sass#importing]]) for details.*
+   *Вы также можете импортировать наши таблицы стилей по отдельности, если хотите. [Почитайте нашу документацию по импорту Sass]([[docsref:/customize/sass#importing]]) для получения подробностей.*
 
-3. **Next we load the CSS and import Bootstrap’s JavaScript.** Add the following to `src/js/main.js` to load the CSS and import all of Bootstrap’s JS. Popper will be imported automatically through Bootstrap.
+3. **Далее мы загружаем CSS и импортируем JavaScript Bootstrap.** Добавьте следующее в `src/js/main.js`, чтобы загрузить CSS и импортировать все JS Bootstrap. Popper будет импортирован автоматически через Bootstrap.
 
    ```js
    // Import our custom CSS
@@ -244,7 +244,7 @@ Importing Bootstrap into Webpack requires the loaders we installed in the first 
    import * as bootstrap from 'bootstrap'
    ```
 
-   You can also import JavaScript plugins individually as needed to keep bundle sizes down:
+   Вы также можете импортировать JavaScript-плагины по отдельности по мере необходимости, чтобы уменьшить размеры пакета:
 
    ```js
    import Alert from 'bootstrap/js/dist/alert'
@@ -253,31 +253,31 @@ Importing Bootstrap into Webpack requires the loaders we installed in the first 
    import { Tooltip, Toast, Popover } from 'bootstrap'
    ```
 
-   *[Read our JavaScript docs]([[docsref:/getting-started/javascript/]]) for more information on how to use Bootstrap’s plugins.*
+   *[Почитайте нашу документацию по JavaScript]([[docsref:/getting-started/javascript/]]) для получения дополнительной информации о том, как использовать плагины Bootstrap.*
 
-4. **And you’re done! 🎉** With Bootstrap’s source Sass and JS fully loaded, your local development server should now look like this:
+4. **И вы закончили! 🎉** После полной загрузки исходных Sass и JS Bootstrap ваш локальный сервер разработки теперь должен выглядеть так:
 
    <img class="img-fluid" src="/docs/[[config:docs_version]]/assets/img/guides/webpack-dev-server-bootstrap.png" alt="Webpack dev server running with Bootstrap"/>
 
-   Now you can start adding any Bootstrap components you want to use. Be sure to [check out the complete Webpack example project](https://github.com/twbs/examples/tree/main/webpack) for how to include additional custom Sass and optimize your build by importing only the parts of Bootstrap’s CSS and JS that you need.
+   Теперь вы можете начать добавлять любые компоненты Bootstrap, которые вы хотите использовать. Обязательно [посмотрите полный пример проекта Webpack](https://github.com/twbs/examples/tree/main/webpack), чтобы узнать, как включить дополнительные пользовательские Sass и оптимизировать сборку, импортируя только те части CSS и JS Bootstrap, которые вам нужны.
 
-## Production optimizations
+## Оптимизации для продакшена
 
-Depending on your setup, you may want to implement some additional security and speed optimizations useful for running the project in production. Note that these optimizations are not applied on [the Webpack example project](https://github.com/twbs/examples/tree/main/webpack) and are up to you to implement.
+В зависимости от вашей настройки, вы можете реализовать некоторые дополнительные оптимизации безопасности и скорости, полезные для запуска проекта в продакшене. Обратите внимание, что эти оптимизации не применяются в [примере проекта Webpack](https://github.com/twbs/examples/tree/main/webpack) и зависят от вас.
 
-### Extracting CSS
+### Извлечение CSS
 
-The `style-loader` we configured above conveniently emits CSS into the bundle so that manually loading a CSS file in `dist/index.html` isn’t necessary. This approach may not work with a strict Content Security Policy, however, and it may become a bottleneck in your application due to the large bundle size.
+`style-loader`, который мы настроили выше, удобно выпускает CSS в пакет, поэтому ручное загрузка CSS-файла в `dist/index.html` не требуется. Однако этот подход может не работать с строгими политикой безопасности контента, однако он может стать узким местом в вашем приложении из-за большого размера пакета.
 
-To separate the CSS so that we can load it directly from `dist/index.html`, use the `mini-css-extract-loader` Webpack plugin.
+Чтобы отделить CSS, чтобы мы могли загружать его непосредственно из `dist/index.html`, используйте плагин `mini-css-extract-loader` Webpack.
 
-First, install the plugin:
+Сначала установите плагин:
 
 ```sh
 npm install --save-dev mini-css-extract-plugin
 ```
 
-Then instantiate and use the plugin in the Webpack configuration:
+Затем создайте и используйте плагин в конфигурации Webpack:
 
 ```diff
 --- a/webpack.config.js
@@ -312,7 +312,7 @@ Then instantiate and use the plugin in the Webpack configuration:
            {
 ```
 
-After running `npm run build` again, there will be a new file `dist/main.css`, which will contain all of the CSS imported by `src/js/main.js`. If you view `dist/index.html` in your browser now, the style will be missing, as it is now in `dist/main.css`. You can include the generated CSS in `dist/index.html` like this:
+После повторного запуска `npm run build` будет новый файл `dist/main.css`, который будет содержать все CSS, импортированное из `src/js/main.js`. Если вы теперь посмотрите `dist/index.html` в своем браузере, стиль будет отсутствовать, так как он теперь находится в `dist/main.css`. Вы можете включить сгенерированный CSS в `dist/index.html` так:
 
 ```diff
 --- a/dist/index.html
@@ -327,11 +327,11 @@ After running `npm run build` again, there will be a new file `dist/main.css`, w
    <body>
 ```
 
-### Extracting SVG files
+### Извлечение SVG-файлов
 
-Bootstrap’s CSS includes multiple references to SVG files via inline `data:` URIs. If you define a Content Security Policy for your project that blocks `data:` URIs for images, then these SVG files will not load. You can get around this problem by extracting the inline SVG files using Webpack’s asset modules feature.
+CSS Bootstrap включает в себя несколько ссылок на SVG-файлы через встроенные `data:` URI. Если вы определите политику безопасности контента для вашего проекта, которая блокирует `data:` URI для изображений, то эти SVG-файлы не будут загружаться. Вы можете обойти эту проблему, извлекая встроенные SVG-файлы с помощью функции модулей активов Webpack.
 
-Configure Webpack to extract inline SVG files like this:
+Настройте Webpack для извлечения встроенных SVG-файлов так:
 
 ```diff
 --- a/webpack.config.js
@@ -353,6 +353,6 @@ Configure Webpack to extract inline SVG files like this:
          use: [
 ```
 
-After running `npm run build` again, you’ll find the SVG files extracted into `dist/icons` and properly referenced from CSS.
+После повторного запуска `npm run build` вы найдете SVG-файлы извлечены в `dist/icons` и правильно ссылаются из CSS.
 
 <GuideFooter />

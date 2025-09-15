@@ -1,6 +1,6 @@
 ---
-title: Bootstrap and Vite
-description: The official guide for how to include and bundle Bootstrap’s CSS and JavaScript in your project using Vite.
+title: Bootstrap и Vite
+description: Официальное руководство по включению и сборке CSS и JavaScript Bootstrap в вашем проекте с использованием Vite.
 toc: true
 thumbnail: guides/bootstrap-vite@2x.png
 added:
@@ -11,54 +11,54 @@ added:
 <img class="d-block mx-auto mb-4 img-fluid rounded-3" srcset="/docs/[[config:docs_version]]/assets/img/guides/bootstrap-vite.png, /docs/[[config:docs_version]]/assets/img/guides/bootstrap-vite@2x.png 2x" src="/docs/[[config:docs_version]]/assets/img/guides/bootstrap-vite.png" width="800" height="400" alt="" />
 
 <Callout>
-**Want to skip to the end?** Download the source code and working demo for this guide from the [twbs/examples repository](https://github.com/twbs/examples/tree/main/vite). You can also [open the example in StackBlitz](https://stackblitz.com/github/twbs/examples/tree/main/vite?file=index.html) for live editing.
+**Хотите перейти сразу к концу?** Скачайте исходный код и рабочее демо для этого руководства из [репозитория twbs/examples](https://github.com/twbs/examples/tree/main/vite). Вы также можете [открыть пример в StackBlitz](https://stackblitz.com/github/twbs/examples/tree/main/vite?file=index.html) для редактирования в реальном времени.
 </Callout>
 
-## What is Vite?
+## Что такое Vite?
 
-[Vite](https://vite.dev/) is a modern frontend build tool designed for speed and simplicity. It provides an efficient and streamlined development experience, especially for modern JavaScript frameworks.
+[Vite](https://vite.dev/) — это современный инструмент сборки фронтенда, разработанный для скорости и простоты. Он обеспечивает эффективный и оптимизированный опыт разработки, особенно для современных JavaScript-фреймворков.
 
-## Setup
+## Настройка
 
-We’re building a Vite project with Bootstrap from scratch, so there are some prerequisites and upfront steps before we can really get started. This guide requires you to have Node.js installed and some familiarity with the terminal.
+Мы создаем проект Vite с Bootstrap с нуля, поэтому есть некоторые предварительные условия и первоначальные шаги, прежде чем мы сможем по-настоящему начать. Это руководство требует, чтобы у вас был установлен Node.js и некоторое знакомство с терминалом.
 
-1. **Create a project folder and set up npm.** We'll create the `my-project` folder and initialize npm with the `-y` argument to avoid it asking us all the interactive questions.
+1. **Создайте папку проекта и настройте npm.** Мы создадим папку `my-project` и инициализируем npm с аргументом `-y`, чтобы избежать всех интерактивных вопросов.
 
    ```sh
    mkdir my-project && cd my-project
    npm init -y
    ```
 
-2. **Install Vite.** Unlike our Webpack guide, there’s only a single build tool dependency here. We use `--save-dev` to signal that this dependency is only for development use and not for production.
+2. **Установите Vite.** В отличие от нашего руководства по Webpack, здесь есть только одна зависимость инструмента сборки. Мы используем `--save-dev`, чтобы обозначить, что эта зависимость предназначена только для разработки, а не для продакшена.
 
    ```sh
    npm i --save-dev vite
    ```
 
-3. **Install Bootstrap.** Now we can install Bootstrap. We'll also install Popper since our dropdowns, popovers, and tooltips depend on it for their positioning. If you don’t plan on using those components, you can omit Popper here.
+3. **Установите Bootstrap.** Теперь мы можем установить Bootstrap. Мы также установим Popper, поскольку наши выпадающие списки, поповеры и подсказки зависят от него для позиционирования. Если вы не планируете использовать эти компоненты, вы можете опустить Popper здесь.
 
    ```sh
    npm i --save bootstrap @popperjs/core
    ```
 
-4. **Install additional dependency.** In addition to Vite and Bootstrap, we need another dependency (Sass) to properly import and bundle Bootstrap’s CSS.
+4. **Установите дополнительную зависимость.** Помимо Vite и Bootstrap, нам нужна еще одна зависимость (Sass) для правильного импорта и сборки CSS Bootstrap.
 
    ```sh
    npm i --save-dev sass
    ```
 
-Now that we have all the necessary dependencies installed and set up, we can get to work creating the project files and importing Bootstrap.
+Теперь, когда у нас установлены и настроены все необходимые зависимости, мы можем приступить к созданию файлов проекта и импорту Bootstrap.
 
-## Project structure
+## Структура проекта
 
-We’ve already created the `my-project` folder and initialized npm. Now we'll also create our `src` folder, stylesheet, and JavaScript file to round out the project structure. Run the following from `my-project`, or manually create the folder and file structure shown below.
+Мы уже создали папку `my-project` и инициализировали npm. Теперь мы также создадим нашу папку `src`, таблицу стилей и JavaScript-файл, чтобы завершить структуру проекта. Выполните следующее из `my-project` или вручную создайте структуру папок и файлов, показанную ниже.
 
 ```sh
 mkdir {src,src/js,src/scss}
 touch src/index.html src/js/main.js src/scss/styles.scss vite.config.js
 ```
 
-When you’re done, your complete project should look like this:
+Когда вы закончите, ваш полный проект должен выглядеть так:
 
 ```text
 my-project/
@@ -73,13 +73,13 @@ my-project/
 └── vite.config.js
 ```
 
-At this point, everything is in the right place, but Vite won’t work because we haven’t filled in our `vite.config.js` yet.
+На этом этапе все находится в нужном месте, но Vite не будет работать, поскольку мы еще не заполнили наш `vite.config.js`.
 
-## Configure Vite
+## Конфигурация Vite
 
-With dependencies installed and our project folder ready for us to start coding, we can now configure Vite and run our project locally.
+После установки зависимостей и готовности папки проекта к началу кодирования, мы теперь можем настроить Vite и запустить наш проект локально.
 
-1. **Open `vite.config.js` in your editor.** Since it’s blank, we'll need to add some boilerplate config to it so we can start our server. This part of the config tells Vite where to look for our project’s JavaScript and how the development server should behave (pulling from the `src` folder with hot reload).
+1. **Откройте `vite.config.js` в вашем редакторе.** Поскольку он пустой, нам нужно добавить в него некоторую шаблонную конфигурацию, чтобы мы могли запустить наш сервер. Эта часть конфигурации сообщает Vite, где искать JavaScript нашего проекта и как должен вести себя сервер разработки (загружая из папки `src` с горячей перезагрузкой).
 
    ```js
    import { resolve } from 'path'
@@ -108,9 +108,9 @@ With dependencies installed and our project folder ready for us to start coding,
    }
    ```
 
-   **Note:** Sass deprecation warnings are shown when compiling source Sass files with the latest versions of Dart Sass. This does not prevent compilation or usage of Bootstrap. We’re [working on a long-term fix]([[config:repo]]/issues/40962), but in the meantime these deprecation notices can be ignored.
+   **Примечание:** Предупреждения об устаревании Sass отображаются при компиляции исходных Sass-файлов с последними версиями Dart Sass. Это не препятствует компиляции или использованию Bootstrap. Мы [работаем над долгосрочным решением]([[config:repo]]/issues/40962), но пока эти уведомления об устаревании можно игнорировать.
 
-2. **Next we fill in `src/index.html`.** This is the HTML page Vite will load in the browser to utilize the bundled CSS and JS we'll add to it in later steps.
+2. **Далее мы заполняем `src/index.html`.** Это HTML-страница, которую Vite загрузит в браузере для использования собранных CSS и JS, которые мы добавим к ней на следующих этапах.
 
    ```html
    <!doctype html>
@@ -130,9 +130,9 @@ With dependencies installed and our project folder ready for us to start coding,
    </html>
    ```
 
-   We’re including a little bit of Bootstrap styling here with the `div class="container"` and `<button>` so that we see when Bootstrap’s CSS is loaded by Vite.
+   Мы включаем немного стилей Bootstrap здесь с `div class="container"` и `<button>`, чтобы мы видели, когда CSS Bootstrap загружается Vite.
 
-3. **Now we need an npm script to run Vite.** Open `package.json` and add the `start` script shown below (you should already have the test script). We'll use this script to start our local Vite dev server.
+3. **Теперь нам нужен npm-скрипт для запуска Vite.** Откройте `package.json` и добавьте скрипт `start`, показанный ниже (у вас уже должен быть test-скрипт). Мы будем использовать этот скрипт для запуска нашего локального сервера разработки Vite.
 
    ```json
    {
@@ -145,7 +145,7 @@ With dependencies installed and our project folder ready for us to start coding,
    }
    ```
 
-4. **And finally, we can start Vite.** From the `my-project` folder in your terminal, run that newly added npm script:
+4. **И наконец, мы можем запустить Vite.** Из папки `my-project` в вашем терминале запустите этот ново добавленный npm-скрипт:
 
    ```sh
    npm start
@@ -153,20 +153,20 @@ With dependencies installed and our project folder ready for us to start coding,
 
    <img class="img-fluid" src="/docs/[[config:docs_version]]/assets/img/guides/vite-dev-server.png" alt="Vite dev server running" />
 
-In the next and final section to this guide, we’ll import all of Bootstrap’s CSS and JavaScript.
+В следующем и заключительном разделе этого руководства мы импортируем все CSS и JavaScript Bootstrap.
 
-## Import Bootstrap
+## Импорт Bootstrap
 
-1. **Import Bootstrap’s CSS.** Add the following to `src/scss/styles.scss` to import all of Bootstrap’s source Sass.
+1. **Импортируйте CSS Bootstrap.** Добавьте следующее в `src/scss/styles.scss`, чтобы импортировать все исходные файлы Sass Bootstrap.
 
    ```scss
    // Import all of Bootstrap’s CSS
    @import "bootstrap/scss/bootstrap";
    ```
 
-   *You can also import our stylesheets individually if you want. [Read our Sass import docs]([[docsref:/customize/sass#importing]]) for details.*
+   *Вы также можете импортировать наши таблицы стилей по отдельности, если хотите. [Почитайте нашу документацию по импорту Sass]([[docsref:/customize/sass#importing]]) для получения подробностей.*
 
-3. **Next we load the CSS and import Bootstrap’s JavaScript.** Add the following to `src/js/main.js` to load the CSS and import all of Bootstrap’s JS. Popper will be imported automatically through Bootstrap.
+3. **Далее мы загружаем CSS и импортируем JavaScript Bootstrap.** Добавьте следующее в `src/js/main.js`, чтобы загрузить CSS и импортировать все JS Bootstrap. Popper будет импортирован автоматически через Bootstrap.
 
    ```js
    // Import our custom CSS
@@ -176,7 +176,7 @@ In the next and final section to this guide, we’ll import all of Bootstrap’s
    import * as bootstrap from 'bootstrap'
    ```
 
-   You can also import JavaScript plugins individually as needed to keep bundle sizes down:
+   Вы также можете импортировать JavaScript-плагины по отдельности по мере необходимости, чтобы уменьшить размеры пакета:
 
    ```js
    import Alert from 'bootstrap/js/dist/alert';
@@ -185,12 +185,12 @@ In the next and final section to this guide, we’ll import all of Bootstrap’s
    import { Tooltip, Toast, Popover } from 'bootstrap';
    ```
 
-   *[Read our JavaScript docs]([[docsref:/getting-started/javascript/]]) for more information on how to use Bootstrap’s plugins.*
+   *[Почитайте нашу документацию по JavaScript]([[docsref:/getting-started/javascript/]]) для получения дополнительной информации о том, как использовать плагины Bootstrap.*
 
-4. **And you’re done! 🎉** With Bootstrap’s source Sass and JS fully loaded, your local development server should now look like this:
+4. **И вы закончили! 🎉** После полной загрузки исходных Sass и JS Bootstrap ваш локальный сервер разработки теперь должен выглядеть так:
 
    <img class="img-fluid" src="/docs/[[config:docs_version]]/assets/img/guides/vite-dev-server-bootstrap.png" alt="Vite dev server running with Bootstrap" />
 
-   Now you can start adding any Bootstrap components you want to use. Be sure to [check out the complete Vite example project](https://github.com/twbs/examples/tree/main/vite) for how to include additional custom Sass and optimize your build by importing only the parts of Bootstrap’s CSS and JS that you need.
+   Теперь вы можете начать добавлять любые компоненты Bootstrap, которые вы хотите использовать. Обязательно [посмотрите полный пример проекта Vite](https://github.com/twbs/examples/tree/main/vite), чтобы узнать, как включить дополнительные пользовательские Sass и оптимизировать сборку, импортируя только те части CSS и JS Bootstrap, которые вам нужны.
 
 <GuideFooter />

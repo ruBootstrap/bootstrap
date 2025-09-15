@@ -1,6 +1,6 @@
 ---
-title: Bootstrap and Parcel
-description: The official guide for how to include and bundle Bootstrap’s CSS and JavaScript in your project using Parcel.
+title: Bootstrap и Parcel
+description: Официальное руководство по включению и сборке CSS и JavaScript Bootstrap в вашем проекте с использованием Parcel.
 toc: true
 thumbnail: guides/bootstrap-parcel@2x.png
 ---
@@ -8,48 +8,48 @@ thumbnail: guides/bootstrap-parcel@2x.png
 <img class="d-block mx-auto mb-4 img-fluid rounded-3" srcset="/docs/[[config:docs_version]]/assets/img/guides/bootstrap-parcel.png, /docs/[[config:docs_version]]/assets/img/guides/bootstrap-parcel@2x.png 2x" src="/docs/[[config:docs_version]]/assets/img/guides/bootstrap-parcel.png" width="800" height="400" alt=""/>
 
 <Callout>
-**Want to skip to the end?** Download the source code and working demo for this guide from the [twbs/examples repository](https://github.com/twbs/examples/tree/main/parcel). You can also [open the example in StackBlitz](https://stackblitz.com/github/twbs/examples/tree/main/parcel?file=index.html) but not run it because Parcel isn’t currently supported there.
+**Хотите перейти сразу к концу?** Скачайте исходный код и рабочее демо для этого руководства из [репозитория twbs/examples](https://github.com/twbs/examples/tree/main/parcel). Вы также можете [открыть пример в StackBlitz](https://stackblitz.com/github/twbs/examples/tree/main/parcel?file=index.html), но не запустить его, поскольку Parcel в настоящее время там не поддерживается.
 </Callout>
 
-## What is Parcel?
+## Что такое Parcel?
 
-[Parcel](https://parceljs.org/) is a web application bundler designed to simplify the development process with a zero-configuration setup out of the box. It offers features found in more advanced bundlers while focusing on ease of use, making it ideal for developers seeking a quick start.
+[Parcel](https://parceljs.org/) — это сборщик веб-приложений, разработанный для упрощения процесса разработки с нулевой конфигурацией из коробки. Он предлагает функции, которые можно найти в более продвинутых сборщиках, одновременно сосредотачиваясь на простоте использования, что делает его идеальным для разработчиков, стремящихся к быстрому старту.
 
-## Setup
+## Настройка
 
-We’re building a Parcel project with Bootstrap from scratch, so there are some prerequisites and upfront steps before we can really get started. This guide requires you to have Node.js installed and some familiarity with the terminal.
+Мы создаем проект Parcel с Bootstrap с нуля, поэтому есть некоторые предварительные условия и первоначальные шаги, прежде чем мы сможем по-настоящему начать. Это руководство требует, чтобы у вас был установлен Node.js и некоторое знакомство с терминалом.
 
-1. **Create a project folder and set up npm.** We'll create the `my-project` folder and initialize npm with the `-y` argument to avoid it asking us all the interactive questions.
+1. **Создайте папку проекта и настройте npm.** Мы создадим папку `my-project` и инициализируем npm с аргументом `-y`, чтобы избежать всех интерактивных вопросов.
 
    ```sh
    mkdir my-project && cd my-project
    npm init -y
    ```
 
-2. **Install Parcel.** Unlike our Webpack guide, there’s only a single build tool dependency here. Parcel will automatically install language transformers (like Sass) as it detects them. We use `--save-dev` to signal that this dependency is only for development use and not for production.
+2. **Установите Parcel.** В отличие от нашего руководства по Webpack, здесь есть только одна зависимость инструмента сборки. Parcel автоматически установит языковые трансформеры (такие как Sass), когда обнаружит их. Мы используем `--save-dev`, чтобы обозначить, что эта зависимость предназначена только для разработки, а не для продакшена.
 
    ```sh
    npm i --save-dev parcel
    ```
 
-3. **Install Bootstrap.** Now we can install Bootstrap. We'll also install Popper since our dropdowns, popovers, and tooltips depend on it for their positioning. If you don’t plan on using those components, you can omit Popper here.
+3. **Установите Bootstrap.** Теперь мы можем установить Bootstrap. Мы также установим Popper, поскольку наши выпадающие списки, поповеры и подсказки зависят от него для позиционирования. Если вы не планируете использовать эти компоненты, вы можете опустить Popper здесь.
 
    ```sh
    npm i --save bootstrap @popperjs/core
    ```
 
-Now that we have all the necessary dependencies installed, we can get to work creating the project files and importing Bootstrap.
+Теперь, когда у нас установлены все необходимые зависимости, мы можем приступить к созданию файлов проекта и импорту Bootstrap.
 
-## Project structure
+## Структура проекта
 
-We’ve already created the `my-project` folder and initialized npm. Now we'll also create our `src` folder, stylesheet, and JavaScript file to round out the project structure. Run the following from `my-project`, or manually create the folder and file structure shown below.
+Мы уже создали папку `my-project` и инициализировали npm. Теперь мы также создадим нашу папку `src`, таблицу стилей и JavaScript-файл, чтобы завершить структуру проекта. Выполните следующее из `my-project` или вручную создайте структуру папок и файлов, показанную ниже.
 
 ```sh
 mkdir {src,src/js,src/scss}
 touch src/index.html src/js/main.js src/scss/styles.scss
 ```
 
-When you’re done, your complete project should look like this:
+Когда вы закончите, ваш полный проект должен выглядеть так:
 
 ```text
 my-project/
@@ -63,13 +63,13 @@ my-project/
 └── package.json
 ```
 
-At this point, everything is in the right place, but Parcel needs an HTML page and npm script to start our server.
+На этом этапе все находится в нужном месте, но Parcel нужна HTML-страница и npm-скрипт для запуска нашего сервера.
 
-## Configure Parcel
+## Конфигурация Parcel
 
-With dependencies installed and our project folder ready for us to start coding, we can now configure Parcel and run our project locally. Parcel itself requires no configuration file by design, but we do need an npm script and an HTML file to start our server.
+После установки зависимостей и готовности папки проекта к началу кодирования, мы теперь можем настроить Parcel и запустить наш проект локально. Parcel по замыслу не требует файла конфигурации, но нам нужен npm-скрипт и HTML-файл для запуска нашего сервера.
 
-1. **Fill in the `src/index.html` file.** Parcel needs a page to render, so we use our `index.html` page to set up some basic HTML, including our CSS and JavaScript files.
+1. **Заполните файл `src/index.html`.** Parcel нужна страница для отображения, поэтому мы используем нашу страницу `index.html` для настройки базового HTML, включая наши CSS и JavaScript-файлы.
 
    ```html
    <!doctype html>
@@ -90,11 +90,11 @@ With dependencies installed and our project folder ready for us to start coding,
    </html>
    ```
 
-   We’re including a little bit of Bootstrap styling here with the `div class="container"` and `<button>` so that we see when Bootstrap’s CSS is loaded by Parcel.
+   Мы включаем немного стилей Bootstrap здесь с `div class="container"` и `<button>`, чтобы мы видели, когда CSS Bootstrap загружается Parcel.
 
-   Parcel will automatically detect we’re using Sass and install the [Sass Parcel plugin](https://parceljs.org/languages/sass/) to support it. However, if you wish, you can also manually run `npm i --save-dev @parcel/transformer-sass`.
+   Parcel автоматически обнаружит, что мы используем Sass, и установит [плагин Sass Parcel](https://parceljs.org/languages/sass/) для его поддержки. Однако, если вы хотите, вы также можете вручную выполнить `npm i --save-dev @parcel/transformer-sass`.
 
-2. **Add the Parcel npm scripts.** Open the `package.json` and add the following `start` script to the `scripts` object. We'll use this script to start our Parcel development server and render the HTML file we created after it’s compiled into the `dist` directory.
+2. **Добавьте npm-скрипты Parcel.** Откройте `package.json` и добавьте следующий скрипт `start` в объект `scripts`. Мы будем использовать этот скрипт для запуска нашего сервера разработки Parcel и отображения HTML-файла, который мы создали после его компиляции в каталог `dist`.
 
    ```json
    {
@@ -107,7 +107,7 @@ With dependencies installed and our project folder ready for us to start coding,
    }
    ```
 
-3. **And finally, we can start Parcel.** From the `my-project` folder in your terminal, run that newly added npm script:
+3. **И наконец, мы можем запустить Parcel.** Из папки `my-project` в вашем терминале запустите этот ново добавленный npm-скрипт:
 
    ```sh
    npm start
@@ -115,22 +115,22 @@ With dependencies installed and our project folder ready for us to start coding,
 
    <img class="img-fluid" src="/docs/[[config:docs_version]]/assets/img/guides/parcel-dev-server.png" alt="Parcel dev server running" />
 
-In the next and final section to this guide, we'll import all of Bootstrap’s CSS and JavaScript.
+В следующем и заключительном разделе этого руководства мы импортируем все CSS и JavaScript Bootstrap.
 
-## Import Bootstrap
+## Импорт Bootstrap
 
-Importing Bootstrap into Parcel requires two imports, one into our `styles.scss` and one into our `main.js`.
+Импорт Bootstrap в Parcel требует двух импортов: одного в наш `styles.scss` и одного в наш `main.js`.
 
-1. **Import Bootstrap’s CSS.** Add the following to `src/scss/styles.scss` to import all of Bootstrap’s source Sass.
+1. **Импортируйте CSS Bootstrap.** Добавьте следующее в `src/scss/styles.scss`, чтобы импортировать все исходные файлы Sass Bootstrap.
 
    ```scss
    // Import all of Bootstrap’s CSS
    @import "bootstrap/scss/bootstrap";
    ```
 
-   *You can also import our stylesheets individually if you want. [Read our Sass import docs]([[docsref:/customize/sass#importing]]) for details.*
+   *Вы также можете импортировать наши таблицы стилей по отдельности, если хотите. [Почитайте нашу документацию по импорту Sass]([[docsref:/customize/sass#importing]]) для получения подробностей.*
 
-   **Optional:** You may see Sass deprecation warnings with the latest versions of Dart Sass. These can silenced by adding the following configuration in a `.sassrc.js` file in the root folder with the following:
+   **Опционально:** Вы можете увидеть предупреждения об устаревании Sass с последними версиями Dart Sass. Их можно отключить, добавив следующую конфигурацию в файл `.sassrc.js` в корневой папке со следующим:
 
    ```js
    module.exports = {
@@ -138,14 +138,14 @@ Importing Bootstrap into Parcel requires two imports, one into our `styles.scss`
    }
    ```
 
-2. **Import Bootstrap’s JS.** Add the following to `src/js/main.js` to import all of Bootstrap’s JS. Popper will be imported automatically through Bootstrap.
+2. **Импортируйте JS Bootstrap.** Добавьте следующее в `src/js/main.js`, чтобы импортировать все JS Bootstrap. Popper будет импортирован автоматически через Bootstrap.
 
    ```js
    // Import all of Bootstrap’s JS
    import * as bootstrap from 'bootstrap'
    ```
 
-   You can also import JavaScript plugins individually as needed to keep bundle sizes down:
+   Вы также можете импортировать JavaScript-плагины по отдельности по мере необходимости, чтобы уменьшить размеры пакета:
 
    ```js
    import Alert from 'bootstrap/js/dist/alert'
@@ -154,12 +154,12 @@ Importing Bootstrap into Parcel requires two imports, one into our `styles.scss`
    import { Tooltip, Toast, Popover } from 'bootstrap'
    ```
 
-   *[Read our JavaScript docs]([[docsref:/getting-started/javascript/]]) for more information on how to use Bootstrap’s plugins.*
+   *[Почитайте нашу документацию по JavaScript]([[docsref:/getting-started/javascript/]]) для получения дополнительной информации о том, как использовать плагины Bootstrap.*
 
-3. **And you’re done! 🎉** With Bootstrap’s source Sass and JS fully loaded, your local development server should now look like this:
+3. **И вы закончили! 🎉** После полной загрузки исходных Sass и JS Bootstrap ваш локальный сервер разработки теперь должен выглядеть так:
 
    <img class="img-fluid" src="/docs/[[config:docs_version]]/assets/img/guides/parcel-dev-server-bootstrap.png" alt="Parcel dev server running with Bootstrap" />
 
-   Now you can start adding any Bootstrap components you want to use. Be sure to [check out the complete Parcel example project](https://github.com/twbs/examples/tree/main/parcel) for how to include additional custom Sass and optimize your build by importing only the parts of Bootstrap’s CSS and JS that you need.
+   Теперь вы можете начать добавлять любые компоненты Bootstrap, которые вы хотите использовать. Обязательно [посмотрите полный пример проекта Parcel](https://github.com/twbs/examples/tree/main/parcel), чтобы узнать, как включить дополнительные пользовательские Sass и оптимизировать сборку, импортируя только те части CSS и JS Bootstrap, которые вам нужны.
 
 <GuideFooter />

@@ -1,36 +1,36 @@
 ---
 title: JavaScript
-description: Bring Bootstrap to life with our optional JavaScript plugins. Learn about each plugin, our data and programmatic API options, and more.
+description: Оживите Bootstrap с помощью наших дополнительных JavaScript-плагинов. Узнайте о каждом плагине, наших опциях API для данных и программирования, и многом другом.
 toc: true
 ---
 
-## Individual or compiled
+## Отдельно или скомпилированно
 
-Plugins can be included individually (using Bootstrap’s individual `js/dist/*.js`), or all at once using `bootstrap.js` or the minified `bootstrap.min.js` (don’t include both).
+Плагины могут быть включены отдельно (используя отдельные файлы Bootstrap `js/dist/*.js`) или все сразу, используя `bootstrap.js` или минифицированный `bootstrap.min.js` (не включайте оба).
 
-If you use a bundler (Webpack, Parcel, Vite…), you can use `/js/dist/*.js` files which are UMD ready.
+Если вы используете сборщик (Webpack, Parcel, Vite...), вы можете использовать файлы `/js/dist/*.js`, которые готовы для UMD.
 
-## Usage with JavaScript frameworks
+## Использование с JavaScript-фреймворками
 
-While the Bootstrap CSS can be used with any framework, **the Bootstrap JavaScript is not fully compatible with JavaScript frameworks like React, Vue, and Angular** which assume full knowledge of the DOM. Both Bootstrap and the framework may attempt to mutate the same DOM element, resulting in bugs like dropdowns that are stuck in the “open” position.
+Хотя Bootstrap CSS может быть использован с любым фреймворком, **Bootstrap JavaScript не полностью совместим с JavaScript-фреймворками, такими как React, Vue и Angular**, которые предполагают полное знание DOM. Как Bootstrap, так и фреймворк могут попытаться изменить один и тот же элемент DOM, что приводит к ошибкам, таким как выпадающие списки, которые застревают в "открытом" положении.
 
-A better alternative for those using this type of frameworks is to use a framework-specific package **instead of** the Bootstrap JavaScript. Here are some of the most popular options:
+Лучшая альтернатива для тех, кто использует этот тип фреймворков, — это использовать специфичный для фреймворка пакет **вместо** Bootstrap JavaScript. Вот некоторые из самых популярных вариантов:
 
 - React: [React Bootstrap](https://react-bootstrap.github.io/)
   <Callout>
-  **Try it yourself!** Download the source code and working demo for using Bootstrap with React, Next.js, and React Bootstrap from the [twbs/examples repository](https://github.com/twbs/examples/tree/main/react-nextjs). You can also [open the example in StackBlitz](https://stackblitz.com/github/twbs/examples/tree/main/react-nextjs?file=src%2Fpages%2Findex.tsx).
+  **Попробуйте сами!** Скачайте исходный код и рабочее демо для использования Bootstrap с React, Next.js и React Bootstrap из [репозитория twbs/examples](https://github.com/twbs/examples/tree/main/react-nextjs). Вы также можете [открыть пример в StackBlitz](https://stackblitz.com/github/twbs/examples/tree/main/react-nextjs?file=src%2Fpages%2Findex.tsx).
   </Callout>
 - Vue: [BootstrapVue](https://bootstrap-vue.org/) (Bootstrap 4)
 - Vue 3: [BootstrapVueNext](https://bootstrap-vue-next.github.io/bootstrap-vue-next/) (Bootstrap 5, currently in alpha)
 - Angular: [ng-bootstrap](https://ng-bootstrap.github.io/) or [ngx-bootstrap](https://valor-software.com/ngx-bootstrap)
 
-## Using Bootstrap as a module
+## Использование Bootstrap как модуля
 
 <Callout>
-**Try it yourself!** Download the source code and working demo for using Bootstrap as an ES module from the [twbs/examples repository](https://github.com/twbs/examples/tree/main/sass-js-esm). You can also [open the example in StackBlitz](https://stackblitz.com/github/twbs/examples/tree/main/sass-js-esm?file=index.html).
+**Попробуйте сами!** Скачайте исходный код и рабочее демо для использования Bootstrap как ES-модуля из [репозитория twbs/examples](https://github.com/twbs/examples/tree/main/sass-js-esm). Вы также можете [открыть пример в StackBlitz](https://stackblitz.com/github/twbs/examples/tree/main/sass-js-esm?file=index.html).
 </Callout>
 
-We provide a version of Bootstrap built as `ESM` (`bootstrap.esm.js` and `bootstrap.esm.min.js`) which allows you to use Bootstrap as a module in the browser, if your [targeted browsers support it](https://caniuse.com/es6-module).
+Мы предоставляем версию Bootstrap, собранную как `ESM` (`bootstrap.esm.js` и `bootstrap.esm.min.js`), которая позволяет вам использовать Bootstrap как модуль в браузере, если ваши [целевые браузеры поддерживают это](https://caniuse.com/es6-module).
 
 ```html
 <script type="module">
@@ -41,19 +41,19 @@ We provide a version of Bootstrap built as `ESM` (`bootstrap.esm.js` and `bootst
 </script>
 ```
 
-Compared to JS bundlers, using ESM in the browser requires you to use the full path and filename instead of the module name. [Read more about JS modules in the browser.](https://v8.dev/features/modules#specifiers) That’s why we use `'bootstrap.esm.min.js'` instead of `'bootstrap'` above. However, this is further complicated by our Popper dependency, which imports Popper into our JavaScript like so:
+По сравнению с JS-сборщиками, использование ESM в браузере требует, чтобы вы использовали полный путь и имя файла вместо имени модуля. [Почитайте больше о JS-модулях в браузере.](https://v8.dev/features/modules#specifiers) Поэтому мы используем `'bootstrap.esm.min.js'` вместо `'bootstrap'` выше. Однако это еще более усложняется нашей зависимостью от Popper, которая импортирует Popper в наш JavaScript следующим образом:
 
 ```js
 import * as Popper from "@popperjs/core"
 ```
 
-If you try this as-is, you’ll see an error in the console like the following:
+Если вы попробуете это как есть, вы увидите ошибку в консоли, подобную следующей:
 
 ```text
 Uncaught TypeError: Failed to resolve module specifier "@popperjs/core". Relative references must start with either "/", "./", or "../".
 ```
 
-To fix this, you can use an `importmap` to resolve the arbitrary module names to complete paths. If your [targeted browsers](https://caniuse.com/?search=importmap) do not support `importmap`, you’ll need to use the [es-module-shims](https://github.com/guybedford/es-module-shims) project. Here’s how it works for Bootstrap and Popper:
+Чтобы исправить это, вы можете использовать `importmap` для разрешения произвольных имен модулей в полные пути. Если ваши [целевые браузеры](https://caniuse.com/?search=importmap) не поддерживают `importmap`, вам потребуется использовать проект [es-module-shims](https://github.com/guybedford/es-module-shims). Вот как это работает для Bootstrap и Popper:
 
 ```html
 <!doctype html>
@@ -86,27 +86,27 @@ To fix this, you can use an `importmap` to resolve the arbitrary module names to
 </html>
 ```
 
-## Dependencies
+## Зависимости
 
-Some plugins and CSS components depend on other plugins. If you include plugins individually, make sure to check for these dependencies in the docs.
+Некоторые плагины и CSS-компоненты зависят от других плагинов. Если вы включаете плагины отдельно, обязательно проверьте эти зависимости в документации.
 
-Our dropdowns, popovers, and tooltips also depend on [Popper](https://popper.js.org/docs/v2/).
+Наши выпадающие списки, поповеры и подсказки также зависят от [Popper](https://popper.js.org/docs/v2/).
 
-## Data attributes
+## Атрибуты данных
 
-Nearly all Bootstrap plugins can be enabled and configured through HTML alone with data attributes (our preferred way of using JavaScript functionality). Be sure to **only use one set of data attributes on a single element** (e.g., you cannot trigger a tooltip and modal from the same button.)
+Почти все плагины Bootstrap могут быть включены и настроены только через HTML с помощью атрибутов данных (наш предпочтительный способ использования JavaScript-функциональности). Обязательно **используйте только один набор атрибутов данных на одном элементе** (например, вы не можете запустить подсказку и модальное окно с одной кнопки).
 
 <JsDataAttributes />
 
-## Selectors
+## Селекторы
 
-We use the native `querySelector` and `querySelectorAll` methods to query DOM elements for performance reasons, so you must use [valid selectors](https://www.w3.org/TR/CSS21/syndata.html#value-def-identifier). If you use special selectors like `collapse:Example`, be sure to escape them.
+Мы используем стандартные методы `querySelector` и `querySelectorAll` для запроса DOM-элементов по соображениям производительности, поэтому вы должны использовать [допустимые селекторы](https://www.w3.org/TR/CSS21/syndata.html#value-def-identifier). Если вы используете специальные селекторы, такие как `collapse:Example`, обязательно экранируйте их.
 
-## Events
+## События
 
-Bootstrap provides custom events for most plugins’ unique actions. Generally, these come in an infinitive and past participle form - where the infinitive (ex. `show`) is triggered at the start of an event, and its past participle form (ex. `shown`) is triggered on the completion of an action.
+Bootstrap предоставляет пользовательские события для большинства уникальных действий плагинов. Обычно они представлены в форме инфинитива и причастия прошедшего времени — где инфинитив (например, `show`) срабатывает в начале события, а его форма причастия прошедшего времени (например, `shown`) срабатывает при завершении действия.
 
-All infinitive events provide [`preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault) functionality. This provides the ability to stop the execution of an action before it starts. Returning false from an event handler will also automatically call `preventDefault()`.
+Все события в форме инфинитива предоставляют функциональность [`preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault). Это обеспечивает возможность остановить выполнение действия до его начала. Возвращение false из обработчика событий также автоматически вызовет `preventDefault()`.
 
 ```js
 const myModal = document.querySelector('#myModal')
@@ -116,9 +116,9 @@ myModal.addEventListener('show.bs.modal', event => {
 })
 ```
 
-## Programmatic API
+## Программный API
 
-All constructors accept an optional options object or nothing (which initiates a plugin with its default behavior):
+Все конструкторы принимают опциональный объект опций или ничего (что инициирует плагин с поведением по умолчанию):
 
 ```js
 const myModalEl = document.querySelector('#myModal')
@@ -128,25 +128,25 @@ const configObject = { keyboard: false }
 const modal1 = new bootstrap.Modal(myModalEl, configObject) // initialized with no keyboard
 ```
 
-If you’d like to get a particular plugin instance, each plugin exposes a `getInstance` method. For example, to retrieve an instance directly from an element:
+Если вы хотите получить конкретный экземпляр плагина, каждый плагин предоставляет метод `getInstance`. Например, чтобы получить экземпляр напрямую из элемента:
 
 ```js
 bootstrap.Popover.getInstance(myPopoverEl)
 ```
 
-This method will return `null` if an instance is not initiated over the requested element.
+Этот метод вернет `null`, если экземпляр не инициализирован для запрашиваемого элемента.
 
-Alternatively, `getOrCreateInstance` can be used to get the instance associated with a DOM element, or create a new one in case it wasn’t initialized.
+Альтернативно, `getOrCreateInstance` может быть использован для получения экземпляра, связанного с DOM-элементом, или создания нового, если он не был инициализирован.
 
 ```js
 bootstrap.Popover.getOrCreateInstance(myPopoverEl, configObject)
 ```
 
-In case an instance wasn’t initialized, it may accept and use an optional configuration object as second argument.
+В случае, если экземпляр не был инициализирован, он может принять и использовать опциональный объект конфигурации как второй аргумент.
 
-### CSS selectors in constructors
+### CSS-селекторы в конструкторах
 
-In addition to the `getInstance` and `getOrCreateInstance` methods, all plugin constructors can accept a DOM element or a valid [CSS selector](#selectors) as the first argument. Plugin elements are found with the `querySelector` method since our plugins only support a single element.
+Помимо методов `getInstance` и `getOrCreateInstance`, все конструкторы плагинов могут принимать DOM-элемент или допустимый [CSS-селектор](#selectors) как первый аргумент. Элементы плагина находятся с помощью метода `querySelector`, поскольку наши плагины поддерживают только один элемент.
 
 ```js
 const modal = new bootstrap.Modal('#myModal')
@@ -155,9 +155,9 @@ const offcanvas = bootstrap.Offcanvas.getInstance('#myOffcanvas')
 const alert = bootstrap.Alert.getOrCreateInstance('#myAlert')
 ```
 
-### Asynchronous functions and transitions
+### Асинхронные функции и переходы
 
-All programmatic API methods are **asynchronous** and return to the caller once the transition is started, but **before it ends**. In order to execute an action once the transition is complete, you can listen to the corresponding event.
+Все методы программного API **асинхронны** и возвращаются к вызывающему, как только переход начат, но **до его завершения**. Чтобы выполнить действие после завершения перехода, вы можете прослушивать соответствующее событие.
 
 ```js
 const myCollapseEl = document.querySelector('#myCollapse')
@@ -167,7 +167,7 @@ myCollapseEl.addEventListener('shown.bs.collapse', event => {
 })
 ```
 
-In addition, a method call on a **transitioning component will be ignored**.
+Кроме того, вызов метода на **компоненте в процессе перехода будет игнорирован**.
 
 ```js
 const myCarouselEl = document.querySelector('#myCarousel')
@@ -181,9 +181,9 @@ carousel.to('1') // Will start sliding to the slide 1 and returns to the caller
 carousel.to('2') // !! Will be ignored, as the transition to the slide 1 is not finished !!
 ```
 
-#### `dispose` method
+#### Метод `dispose`
 
-While it may seem correct to use the `dispose` method immediately after `hide()`, it will lead to incorrect results. Here’s an example of the problem use:
+Хотя может показаться правильным использовать метод `dispose` сразу после `hide()`, это приведет к неправильным результатам. Вот пример проблемного использования:
 
 ```js
 const myModal = document.querySelector('#myModal')
@@ -194,48 +194,48 @@ myModal.addEventListener('shown.bs.hidden', event => {
 })
 ```
 
-### Default settings
+### Настройки по умолчанию
 
-You can change the default settings for a plugin by modifying the plugin’s `Constructor.Default` object:
+Вы можете изменить настройки по умолчанию для плагина, изменив объект `Constructor.Default` плагина:
 
 ```js
 // changes default for the modal plugin’s `keyboard` option to false
 bootstrap.Modal.Default.keyboard = false
 ```
 
-## Methods and properties
+## Методы и свойства
 
-Every Bootstrap plugin exposes the following methods and static properties.
+Каждый плагин Bootstrap предоставляет следующие методы и статические свойства.
 
 <BsTable class="table">
-| Method | Description |
+| Метод | Описание |
 | --- | --- |
-| `dispose` | Destroys an element’s modal. (Removes stored data on the DOM element) |
-| `getInstance` | *Static* method which allows you to get the modal instance associated with a DOM element. |
-| `getOrCreateInstance` | *Static* method which allows you to get the modal instance associated with a DOM element, or create a new one in case it wasn’t initialized. |
+| `dispose` | Уничтожает модальное окно элемента. (Удаляет сохраненные данные на DOM-элементе) |
+| `getInstance` | *Статический* метод, который позволяет получить экземпляр модального окна, связанный с DOM-элементом. |
+| `getOrCreateInstance` | *Статический* метод, который позволяет получить экземпляр модального окна, связанный с DOM-элементом, или создать новый, если он не был инициализирован. |
 </BsTable>
 
 <BsTable class="table">
-| Static property | Description |
+| Статическое свойство | Описание |
 | --- | --- |
-| `NAME` | Returns the plugin name. (Example: `bootstrap.Tooltip.NAME`) |
-| `VERSION` | The version of each of Bootstrap’s plugins can be accessed via the `VERSION` property of the plugin’s constructor (Example: `bootstrap.Tooltip.VERSION`) |
+| `NAME` | Возвращает имя плагина. (Пример: `bootstrap.Tooltip.NAME`) |
+| `VERSION` | К версии каждого из плагинов Bootstrap можно получить доступ через свойство `VERSION` конструктора плагина (Пример: `bootstrap.Tooltip.VERSION`) |
 </BsTable>
 
-## Sanitizer
+## Санитайзер
 
-Our tooltip and popover components are able to render arbitrary HTML to the page if configured to do so.
-To prevent cross-site scripting (XSS) attacks, these components use our built-in content sanitizer to sanitize any options which accept HTML before they are rendered to the page. Content sanitization is enabled by default.
+Наши компоненты подсказок и поповеров могут отображать произвольный HTML на странице, если они настроены соответствующим образом.
+Для предотвращения атак межсайтового скриптинга (XSS) эти компоненты используют наш встроенный санитайзер контента для очистки любых опций, которые принимают HTML, перед их отображением на странице. Очистка контента включена по умолчанию.
 
-The tags and attributes allowed by default are as follows. Any tags or attributes not explicitly allowed will be removed during sanitization:
+Теги и атрибуты, разрешенные по умолчанию, приведены ниже. Любые теги или атрибуты, не явно разрешенные, будут удалены во время очистки:
 
 <JsDocs name="allow-list" file="js/src/util/sanitizer.js" removeIndentation={false} />
 
 <Callout type="warning">
-**Exercise caution when using these advanced options.** Refer to [OWASP’s Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) for more information. Vulnerabilities caused solely by disabling or modifying content sanitization are not considered within scope for Bootstrap’s security model.
+**Проявляйте осторожность при использовании этих расширенных опций.** Обратитесь к [Шпаргалке OWASP по предотвращению межсайтового скриптинга](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) для получения дополнительной информации. Уязвимости, вызванные исключительно отключением или изменением очистки контента, не считаются входящими в область модели безопасности Bootstrap.
 </Callout>
 
-You can add new values to this default `allowList`:
+Вы можете добавить новые значения в этот `allowList` по умолчанию:
 
 ```js
 const myDefaultAllowList = bootstrap.Tooltip.Default.allowList
@@ -252,7 +252,7 @@ const myCustomRegex = /^data-my-app-[\w-]+/
 myDefaultAllowList['*'].push(myCustomRegex)
 ```
 
-You can also replace our sanitizer with a dedicated library, for example [DOMPurify](https://www.npmjs.com/package/dompurify):
+Вы также можете заменить наш санитайзер специализированной библиотекой, например [DOMPurify](https://www.npmjs.com/package/dompurify):
 
 ```js
 const yourTooltipEl = document.querySelector('#yourTooltip')
@@ -263,9 +263,9 @@ const tooltip = new bootstrap.Tooltip(yourTooltipEl, {
 })
 ```
 
-## Optionally using jQuery
+## Опциональное использование jQuery
 
-**You don’t need jQuery in Bootstrap 5**, but it’s still possible to use our components with jQuery. If Bootstrap detects `jQuery` in the `window` object, it'll add all of our components in jQuery’s plugin system. This allows you to do the following:
+**Вам не нужен jQuery в Bootstrap 5**, но все еще возможно использовать наши компоненты с jQuery. Если Bootstrap обнаруживает `jQuery` в объекте `window`, он добавит все наши компоненты в систему плагинов jQuery. Это позволяет вам делать следующее:
 
 ```js
 // to enable tooltips with the default configuration
@@ -281,22 +281,22 @@ $('[data-bs-toggle="tooltip"]').tooltip({
 $('#myTooltip').tooltip('show')
 ```
 
-The same goes for our other components.
+То же самое относится к нашим другим компонентам.
 
-### No conflict
+### Отсутствие конфликтов
 
-Sometimes it is necessary to use Bootstrap plugins with other UI frameworks. In these circumstances, namespace collisions can occasionally occur. If this happens, you may call `.noConflict` on the plugin you wish to revert the value of.
+Иногда необходимо использовать плагины Bootstrap с другими UI-фреймворками. В этих обстоятельствах иногда могут возникать коллизии пространств имен. Если это происходит, вы можете вызвать `.noConflict` на плагине, значение которого вы хотите вернуть.
 
 ```js
 const bootstrapButton = $.fn.button.noConflict() // return $.fn.button to previously assigned value
 $.fn.bootstrapBtn = bootstrapButton // give $().bootstrapBtn the Bootstrap functionality
 ```
 
-Bootstrap does not officially support third-party JavaScript libraries like Prototype or jQuery UI. Despite `.noConflict` and namespaced events, there may be compatibility problems that you need to fix on your own.
+Bootstrap официально не поддерживает сторонние JavaScript-библиотеки, такие как Prototype или jQuery UI. Несмотря на `.noConflict` и события с пространством имен, могут возникнуть проблемы совместимости, которые вам нужно исправить самостоятельно.
 
-### jQuery events
+### События jQuery
 
-Bootstrap will detect jQuery if `jQuery` is present in the `window` object and there is no `data-bs-no-jquery` attribute set on `<body>`. If jQuery is found, Bootstrap will emit events thanks to jQuery’s event system. So if you want to listen to Bootstrap’s events, you’ll have to use the jQuery methods (`.on`, `.one`) instead of `addEventListener`.
+Bootstrap обнаружит jQuery, если `jQuery` присутствует в объекте `window` и на `<body>` не установлен атрибут `data-bs-no-jquery`. Если jQuery обнаружен, Bootstrap будет генерировать события благодаря системе событий jQuery. Поэтому, если вы хотите прослушивать события Bootstrap, вам придется использовать методы jQuery (`.on`, `.one`) вместо `addEventListener`.
 
 ```js
 $('#myTab a').on('shown.bs.tab', () => {
@@ -304,6 +304,6 @@ $('#myTab a').on('shown.bs.tab', () => {
 })
 ```
 
-## Disabled JavaScript
+## Отключенный JavaScript
 
-Bootstrap’s plugins have no special fallback when JavaScript is disabled. If you care about the user experience in this case, use [`<noscript>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/noscript) to explain the situation (and how to re-enable JavaScript) to your users, and/or add your own custom fallbacks.
+Плагины Bootstrap не имеют особого резервного варианта, когда JavaScript отключен. Если вас волнует пользовательский опыт в этом случае, используйте [`<noscript>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/noscript), чтобы объяснить ситуацию (и как повторно включить JavaScript) вашим пользователям и/или добавьте собственные пользовательские резервные варианты.

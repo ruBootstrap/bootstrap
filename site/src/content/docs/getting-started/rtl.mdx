@@ -1,35 +1,35 @@
 ---
 title: RTL
-description: Learn how to enable support for right-to-left text in Bootstrap across our layout, components, and utilities.
+description: Узнайте, как включить поддержку текста справа налево в Bootstrap для наших макетов, компонентов и утилит.
 toc: true
 ---
 
-## Get familiar
+## Ознакомьтесь
 
-We recommend getting familiar with Bootstrap first by reading through our [Getting Started Introduction page]([[docsref:/getting-started/introduction]]). Once you’ve run through it, continue reading here for how to enable RTL.
+Мы рекомендуем сначала ознакомиться с Bootstrap, прочитав нашу [страницу введения в начало работы]([[docsref:/getting-started/introduction]]). Как только вы пройдете через нее, продолжайте чтение здесь, чтобы узнать, как включить RTL.
 
-You may also want to read up on [the RTLCSS project](https://rtlcss.com/), as it powers our approach to RTL.
+Вы также можете почитать о [проекте RTLCSS](https://rtlcss.com/), поскольку он обеспечивает наш подход к RTL.
 
 <Callout type="warning">
-**Bootstrap’s RTL feature is still experimental** and will evolve based on user feedback. Spotted something or have an improvement to suggest? [Open an issue]([[config:repo]]/issues/new/choose), we’d love to get your insights.
+**Функция RTL Bootstrap все еще экспериментальна** и будет развиваться на основе отзывов пользователей. Заметили что-то или хотите предложить улучшение? [Откройте проблему]([[config:repo]]/issues/new/choose), мы бы любили получить ваши мнения.
 </Callout>
 
-## Required HTML
+## Необходимый HTML
 
-There are two strict requirements for enabling RTL in Bootstrap-powered pages.
+Существуют два строгих требования для включения RTL на страницах на Bootstrap.
 
-1. Set `dir="rtl"` on the `<html>` element.
-2. Add an appropriate `lang` attribute, like `lang="ar"`, on the `<html>` element.
+1. Установите `dir="rtl"` на элементе `<html>`.
+2. Добавьте соответствующий атрибут `lang`, например `lang="ar"`, на элементе `<html>`.
 
-From there, you’ll need to include an RTL version of our CSS. For example, here’s the stylesheet for our compiled and minified CSS with RTL enabled:
+Оттуда вам понадобится включить RTL-версию нашего CSS. Например, вот таблица стилей для нашего скомпилированного и минифицированного CSS с включенным RTL:
 
 ```html
 <link rel="stylesheet" href="[[config:cdn.css_rtl]]" integrity="[[config:cdn.css_rtl_hash]]" crossorigin="anonymous">
 ```
 
-### Starter template
+### Начальный шаблон
 
-You can see the above requirements reflected in this modified RTL starter template.
+Вы можете увидеть вышеуказанные требования, отраженные в этом модифицированном начальном шаблоне RTL.
 
 ```html
 <!doctype html>
@@ -61,35 +61,35 @@ You can see the above requirements reflected in this modified RTL starter templa
 </html>
 ```
 
-### RTL examples
+### Примеры RTL
 
-Get started with one of our several [RTL examples]([[docsref:/examples/#rtl]]).
+Начните с одного из наших нескольких [примеров RTL]([[docsref:/examples/#rtl]]).
 
-## Approach
+## Подход
 
-Our approach to building RTL support into Bootstrap comes with two important decisions that impact how we write and use our CSS:
+Наш подход к созданию поддержки RTL в Bootstrap сопровождается двумя важными решениями, которые влияют на то, как мы пишем и используем наш CSS:
 
-1. **First, we decided to build it with the [RTLCSS](https://rtlcss.com/) project.** This gives us some powerful features for managing changes and overrides when moving from LTR to RTL. It also allows us to build two versions of Bootstrap from one codebase.
+1. **Во-первых, мы решили создать его с помощью проекта [RTLCSS](https://rtlcss.com/).** Это дает нам некоторые мощные функции для управления изменениями и переопределениями при переходе от LTR к RTL. Это также позволяет нам создавать две версии Bootstrap из одной кодовой базы.
 
-2. **Second, we’ve renamed a handful of directional classes to adopt a logical properties approach.** Most of you have already interacted with logical properties thanks to our flex utilities—they replace direction properties like `left` and `right` in favor `start` and `end`. That makes the class names and values appropriate for LTR and RTL without any overhead.
+2. **Во-вторых, мы переименовали несколько направленных классов, чтобы принять подход логических свойств.** Большинство из вас уже взаимодействовали с логическими свойствами благодаря нашим flex-утилитам — они заменяют свойства направления, такие как `left` и `right`, на `start` и `end`. Это делает имена классов и значения подходящими для LTR и RTL без каких-либо накладных расходов.
 
-  For example, instead of `.ml-3` for `margin-left`, use `.ms-3`.
+  Например, вместо `.ml-3` для `margin-left` используйте `.ms-3`.
 
-Working with RTL, through our source Sass or compiled CSS, shouldn’t be much different from our default LTR though.
+Работа с RTL через наш исходный Sass или скомпилированный CSS не должна особо отличаться от нашего LTR по умолчанию.
 
-## Customize from source
+## Настройка из исходного кода
 
-When it comes to [customization]([[docsref:/customize/sass]]), the preferred way is to take advantage of variables, maps, and mixins. This approach works the same for RTL, even if it’s post-processed from the compiled files, thanks to [how RTLCSS works](https://rtlcss.com/learn/getting-started/why-rtlcss/).
+Когда речь идет о [настройке]([[docsref:/customize/sass]]), предпочтительный способ — воспользоваться переменными, картами и миксинами. Этот подход работает так же для RTL, даже если он пост-обрабатывается из скомпилированных файлов, благодаря [тому, как работает RTLCSS](https://rtlcss.com/learn/getting-started/why-rtlcss/).
 
-### Custom RTL values
+### Пользовательские RTL-значения
 
-Using [RTLCSS value directives](https://rtlcss.com/learn/usage-guide/value-directives/), you can make a variable output a different value for RTL. For example, to decrease the weight for `$font-weight-bold` throughout the codebase, you may use the `/*rtl: {value}*/` syntax:
+Используя [директивы значений RTLCSS](https://rtlcss.com/learn/usage-guide/value-directives/), вы можете заставить переменную выводить различные значения для RTL. Например, чтобы уменьшить вес для `$font-weight-bold` по всей кодовой базе, вы можете использовать синтаксис `/*rtl: {value}*/`:
 
 ```scss
 $font-weight-bold: 700 #{/* rtl:600 */} !default;
 ```
 
-Which would output to the following for our default CSS and RTL CSS:
+Который выведет следующее для нашего CSS по умолчанию и RTL CSS:
 
 ```css
 /* bootstrap.css */
@@ -103,11 +103,11 @@ dt {
 }
 ```
 
-### Alternative font stack
+### Альтернативный стек шрифтов
 
-In the case you’re using a custom font, be aware that not all fonts support the non-Latin alphabet. To switch from Pan-European to Arabic family, you may need to use `/*rtl:insert: {value}*/` in your font stack to modify the names of font families.
+В случае, если вы используете пользовательский шрифт, имейте в виду, что не все шрифты поддерживают нелатинский алфавит. Для переключения от паневропейского к арабскому семейству вам может понадобиться использовать `/*rtl:insert: {value}*/` в вашем стеке шрифтов для изменения имен семейств шрифтов.
 
-For example, to switch from `Helvetica Neue` font for LTR to `Helvetica Neue Arabic` for RTL, your Sass code could look like this:
+Например, чтобы переключиться с шрифта `Helvetica Neue` для LTR на `Helvetica Neue Arabic` для RTL, ваш Sass-код может выглядеть так:
 
 ```scss
 $font-family-sans-serif:
@@ -132,9 +132,9 @@ $font-family-sans-serif:
   "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !default;
 ```
 
-### LTR and RTL at the same time
+### LTR и RTL одновременно
 
-Need both LTR and RTL on the same page? Thanks to [RTLCSS String Maps](https://rtlcss.com/learn/usage-guide/string-map/), this is pretty straightforward. Wrap your `@import`s with a class, and set a custom rename rule for RTLCSS:
+Нужны одновременно LTR и RTL на одной странице? Благодаря [строковым картам RTLCSS](https://rtlcss.com/learn/usage-guide/string-map/) это довольно просто. Оберните ваши `@import` классом и установите пользовательское правило переименования для RTLCSS:
 
 ```scss
 /* rtl:begin:options: {
@@ -156,31 +156,31 @@ Need both LTR and RTL on the same page? Thanks to [RTLCSS String Maps](https://r
 /*rtl:end:options*/
 ```
 
-After running Sass then RTLCSS, each selector in your CSS files will be prepended by `.ltr`, and `.rtl` for RTL files. Now you’re able to use both files on the same page, and simply use `.ltr` or `.rtl` on your components wrappers to use one or the other direction.
+После запуска Sass, а затем RTLCSS, каждый селектор в ваших CSS-файлах будет предваряться `.ltr`, а в RTL-файлах — `.rtl`. Теперь вы можете использовать оба файла на одной странице и просто использовать `.ltr` или `.rtl` на обертках ваших компонентов для использования того или иного направления.
 
 <Callout type="warning">
-**Edge cases and known limitations** to consider when working with a combined LTR and RTL implementation:
+**Крайние случаи и известные ограничения**, которые следует учитывать при работе с комбинированной реализацией LTR и RTL:
 
-1. When switching `.ltr` and `.rtl`, make sure you add `dir` and `lang` attributes accordingly.
-2. Loading both files can be a real performance bottleneck: consider some [optimization]([[docsref:/customize/optimize]]), and maybe try to [load one of those files asynchronously](https://www.filamentgroup.com/lab/load-css-simpler/).
-3. Nesting styles this way will prevent our `form-validation-state()` mixin from working as intended, thus require you tweak it a bit by yourself. [See #31223](https://github.com/twbs/bootstrap/issues/31223).
+1. При переключении между `.ltr` и `.rtl` обязательно добавляйте соответствующие атрибуты `dir` и `lang`.
+2. Загрузка обоих файлов может значительно повлиять на производительность: рассмотрите возможность [оптимизации]([[docsref:/customize/optimize]]), а также попробуйте [загрузить один из этих файлов асинхронно](https://www.filamentgroup.com/lab/load-css-simpler/).
+3. Такое вложение стилей не позволит миксину `form-validation-state()` работать как задумано, поэтому потребуется вручную доработать его. [См. #31223](https://github.com/twbs/bootstrap/issues/31223).
 </Callout>
 
-Do you want to automate this process and address several edge cases involving both directions within a single stylesheet? Then, consider using [PostCSS RTLCSS](https://github.com/elchininet/postcss-rtlcss) as a [PostCSS](https://github.com/postcss/postcss) plugin to process your source files. PostCSS RTLCSS uses [RTLCSS](https://rtlcss.com) behind the scenes to manage the direction flipping process, but it separates the flipped declarations into rules with a different prefix for LTR and RTL, something that allows you to have both directions within the same stylesheet file. By doing this, you can switch between LTR and RTL orientations by simply changing the `dir` of the page (or even by modifying a specific class if you configure the plugin accordingly).
+Хотите автоматизировать этот процесс и учесть несколько крайних случаев, связанных с обоими направлениями в одном файле стилей? Тогда рассмотрите возможность использования [PostCSS RTLCSS](https://github.com/elchininet/postcss-rtlcss) в качестве плагина для [PostCSS](https://github.com/postcss/postcss) для обработки ваших исходных файлов. PostCSS RTLCSS использует [RTLCSS](https://rtlcss.com) «под капотом» для управления процессом смены направления, но при этом разделяет преобразованные объявления на правила с разными префиксами для LTR и RTL. Это позволяет иметь оба направления в одном файле стилей. Таким образом, вы можете переключаться между LTR и RTL, просто изменяя атрибут `dir` на странице (или даже меняя определённый класс, если настроите плагин соответствующим образом).
 
 <Callout type="warning">
-**Important things to take into account** when using PostCSS RTLCSS to build a combined LTR and RTL implementation:
+**Важные вещи, которые следует учитывать** при использовании PostCSS RTLCSS для создания комбинированной реализации LTR и RTL:
 
-1. It is recommended that you add the `dir` attribute to the `html` element. This way, the entire page will be affected when you change the direction. Also, make sure you add the `lang` attribute accordingly.
-2. Having a single bundle with both directions will increase the size of the final stylesheet (on average, by 20%-30%): consider some [optimization]([[docsref:/customize/optimize]]).
-3. Take into account that PostCSS RTLCSS is not compatible with `/* rtl:remove */` directives because it doesn’t remove any CSS rule. You should replace your `/* rtl:remove */`, `/* rtl:begin:remove */` and `/* rtl:end:remove */` directives with `/* rtl:freeze */`, `/* rtl:begin:freeze */` and `/* rtl:end:freeze */` directives respectively. These directives will prefix the targeted rules or declarations with the current direction but will not create an RTL counterpart (same result as the `remove` ones in RTLCSS).
+1. Рекомендуется добавить атрибут `dir` к элементу `html`. Таким образом, вся страница будет затронута при изменении направления. Также обязательно добавьте атрибут `lang`.
+2. Имея один пакет с обоими направлениями, размер окончательного файла стилей увеличится (в среднем на 20-30%): рассмотрите возможность [оптимизации]([[docsref:/customize/optimize]]).
+3. Учитывайте, что PostCSS RTLCSS несовместим с директивами `/* rtl:remove */`, так как он не удаляет никакие CSS-правила. Вы должны заменить свои директивы `/* rtl:remove */`, `/* rtl:begin:remove */` и `/* rtl:end:remove */` на `/* rtl:freeze */`, `/* rtl:begin:freeze */` и `/* rtl:end:freeze */` соответственно. Эти директивы будут добавлять префикс к целевым правилам или объявлениям в зависимости от текущего направления, но не будут создавать RTL-версию (тот же результат, что и у директив `remove` в RTLCSS).
 </Callout>
 
-## The breadcrumb case
+## Случай навигационной цепочки
 
-The [breadcrumb separator]([[docsref:/components/breadcrumb]]#dividers) is the only case requiring its own brand-new variable— namely `$breadcrumb-divider-flipped` —defaulting to `$breadcrumb-divider`.
+[Разделитель навигационной цепочки]([[docsref:/components/breadcrumb]]#dividers) — это единственный случай, требующий собственной новой переменной — а именно `$breadcrumb-divider-flipped` — по умолчанию равной `$breadcrumb-divider`.
 
-## Additional resources
+## Дополнительные ресурсы
 
 - [RTLCSS](https://rtlcss.com/)
 - [RTL Styling 101](https://rtlstyling.com/posts/rtl-styling)

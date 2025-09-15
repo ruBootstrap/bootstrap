@@ -1,6 +1,6 @@
 ---
-title: Get started with Bootstrap
-description: Bootstrap is a powerful, feature-packed frontend toolkit. Build anything—from prototype to production—in minutes.
+title: Начало работы с Bootstrap
+description: Bootstrap — это мощный, многофункциональный frontend-инструментарий. Создавайте что угодно — от прототипа до продакшена — за считанные минуты.
 aliases:
  - "/docs/[[config:docs_version]]/getting-started/"
  - "/docs/getting-started/"
@@ -8,13 +8,13 @@ aliases:
 toc: true
 ---
 
-## Quick start
+## Быстрый старт
 
-Get started by including Bootstrap’s production-ready CSS and JavaScript via CDN without the need for any build steps. See it in practice with this [Bootstrap CodePen demo](https://codepen.io/team/bootstrap/pen/qBamdLj).
+Начните работу, включив готовые к продакшену CSS и JavaScript Bootstrap через CDN без необходимости в каких-либо шагах сборки. Посмотрите, как это работает на практике, с этим [демо Bootstrap на CodePen](https://codepen.io/team/bootstrap/pen/qBamdLj).
 
 <br/>
 
-1. **Create a new `index.html` file in your project root.** Include the `<meta name="viewport">` tag as well for [proper responsive behavior](https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag) in mobile devices.
+1. **Создайте новый файл `index.html` в корне вашего проекта.** Также включите тег `<meta name="viewport">` для [правильного адаптивного поведения](https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag) на мобильных устройствах.
 
    ```html
    <!doctype html>
@@ -30,7 +30,7 @@ Get started by including Bootstrap’s production-ready CSS and JavaScript via C
    </html>
    ```
 
-2. **Include Bootstrap’s CSS and JS.** Place the `<link>` tag in the `<head>` for our CSS, and the `<script>` tag for our JavaScript bundle (including Popper for positioning dropdowns, popovers, and tooltips) before the closing `</body>`. Learn more about our [CDN links](#cdn-links).
+2. **Включите CSS и JS Bootstrap.** Поместите тег `<link>` в `<head>` для нашего CSS, а тег `<script>` для нашего JavaScript-пакета (включая Popper для позиционирования выпадающих списков, поповеров и подсказок) перед закрывающим `</body>`. Узнайте больше о наших [ссылках CDN](#cdn-links).
 
    ```html
    <!doctype html>
@@ -48,64 +48,64 @@ Get started by including Bootstrap’s production-ready CSS and JavaScript via C
    </html>
    ```
 
-   You can also include [Popper](https://popper.js.org/docs/v2/) and our JS separately. If you don’t plan to use dropdowns, popovers, or tooltips, save some kilobytes by not including Popper.
+   Вы также можете включить [Popper](https://popper.js.org/docs/v2/) и наш JS отдельно. Если вы не планируете использовать выпадающие списки, поповеры или подсказки, сэкономьте несколько килобайт, не включая Popper.
 
    ```html
    <script src="[[config:cdn.popper]]" integrity="[[config:cdn.popper_hash]]" crossorigin="anonymous"></script>
    <script src="[[config:cdn.js]]" integrity="[[config:cdn.js_hash]]" crossorigin="anonymous"></script>
    ```
 
-3. **Hello, world!** Open the page in your browser of choice to see your Bootstrapped page. Now you can start building with Bootstrap by creating your own [layout]([[docsref:/layout/grid]]), adding dozens of [components]([[docsref:/components/buttons]]), and utilizing [our official examples]([[docsref:/examples]]).
+3. **Привет, мир!** Откройте страницу в выбранном вами браузере, чтобы увидеть вашу страницу с Bootstrap. Теперь вы можете начать создавать с Bootstrap, создав собственный [макет]([[docsref:/layout/grid]]), добавляя десятки [компонентов]([[docsref:/components/buttons]]) и используя [наши официальные примеры]([[docsref:/examples]]).
 
-## CDN links
+## Ссылки CDN
 
-As reference, here are our primary CDN links.
+Для справки вот наши основные ссылки CDN.
 
 <BsTable>
-| Description | URL |
+| Описание | URL |
 | --- | --- |
 | CSS | `[[config:cdn.css]]` |
 | JS | `[[config:cdn.js_bundle]]` |
 </BsTable>
 
-You can also use the CDN to fetch any of our [additional builds listed in the Contents page]([[docsref:/getting-started/contents]]).
+Вы также можете использовать CDN для получения любых из наших [дополнительных сборок, перечисленных на странице Содержимое]([[docsref:/getting-started/contents]]).
 
-When using CDN links, be sure to use the `integrity` attribute to verify the correct files and versions. These hashes are unique to each file and version of Bootstrap, so when you update to a new version, be sure the `integrity` attribute is also updated.
+При использовании ссылок CDN обязательно используйте атрибут `integrity` для проверки правильных файлов и версий. Эти хеши уникальны для каждого файла и версии Bootstrap, поэтому при обновлении до новой версии убедитесь, что атрибут `integrity` также обновлен.
 
-We also include a `crossorigin="anonymous"` attribute to prevent [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) errors.
+Мы также включаем атрибут `crossorigin="anonymous"` для предотвращения ошибок [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS).
 
-## Next steps
+## Следующие шаги
 
-- Read a bit more about some [important global environment settings](#important-globals) that Bootstrap utilizes.
-- Read about what’s included in Bootstrap in our [contents section]([[docsref:/getting-started/contents/]]) and the list of [components that require JavaScript](#js-components) below.
-- Need a little more power? Consider building with Bootstrap by [including the source files via package manager]([[docsref:/getting-started/download#package-managers]]).
-- Looking to use Bootstrap as a module with `<script type="module">`? Please refer to our [using Bootstrap as a module]([[docsref:/getting-started/javascript#using-bootstrap-as-a-module]]) section.
+- Почитайте немного больше о некоторых [важных глобальных настройках окружения](#important-globals), которые использует Bootstrap.
+- Почитайте о том, что включено в Bootstrap, в нашем [разделе содержимого]([[docsref:/getting-started/contents/]]) и списке [компонентов, требующих JavaScript](#js-components) ниже.
+- Нужно немного больше возможностей? Рассмотрите создание с Bootstrap, [включив исходные файлы через менеджер пакетов]([[docsref:/getting-started/download#package-managers]]).
+- Хотите использовать Bootstrap как модуль с `<script type="module">`? Обратитесь к нашему разделу [использование Bootstrap как модуля]([[docsref:/getting-started/javascript#using-bootstrap-as-a-module]]).
 
-## JS components
+## JS-компоненты
 
-Curious which components explicitly require our JavaScript and Popper? If you’re at all unsure about the general page structure, keep reading for an example page template.
+Интересно, какие компоненты явно требуют нашего JavaScript и Popper? Если вы не совсем уверены в общей структуре страницы, продолжайте чтение для получения примера шаблона страницы.
 
-- Accordions for extending our Collapse plugin
-- Alerts for dismissing
-- Buttons for toggling states and checkbox/radio functionality
-- Carousel for all slide behaviors, controls, and indicators
-- Collapse for toggling visibility of content
-- Dropdowns for displaying and positioning (also requires [Popper](https://popper.js.org/docs/v2/))
-- Modals for displaying, positioning, and scroll behavior
-- Navbar for extending our Collapse and Offcanvas plugins to implement responsive behaviors
-- Navs with the Tab plugin for toggling content panes
-- Offcanvases for displaying, positioning, and scroll behavior
-- Scrollspy for scroll behavior and navigation updates
-- Toasts for displaying and dismissing
-- Tooltips and popovers for displaying and positioning (also requires [Popper](https://popper.js.org/docs/v2/))
+- Аккордеоны для расширения нашего плагина Collapse
+- Предупреждения для закрытия
+- Кнопки для переключения состояний и функциональности флажков/радиокнопок
+- Карусель для всех поведений слайдов, элементов управления и индикаторов
+- Collapse для переключения видимости контента
+- Выпадающие списки для отображения и позиционирования (также требует [Popper](https://popper.js.org/docs/v2/))
+- Модальные окна для отображения, позиционирования и поведения прокрутки
+- Навигационная панель для расширения наших плагинов Collapse и Offcanvas для реализации адаптивного поведения
+- Навигация с плагином Tab для переключения панелей контента
+- Боковые панели для отображения, позиционирования и поведения прокрутки
+- Scrollspy для поведения прокрутки и обновлений навигации
+- Уведомления для отображения и закрытия
+- Подсказки и поповеры для отображения и позиционирования (также требует [Popper](https://popper.js.org/docs/v2/))
 
-## Important globals
+## Важные глобальные настройки
 
-Bootstrap employs a handful of important global styles and settings, all of which are almost exclusively geared towards the *normalization* of cross browser styles. Let’s dive in.
+Bootstrap использует несколько важных глобальных стилей и настроек, все из которых почти исключительно направлены на *нормализацию* кроссбраузерных стилей. Давайте погрузимся.
 
 ### HTML5 doctype
 
-Bootstrap requires the use of the HTML5 doctype. Without it, you’ll see some funky and incomplete styling.
+Bootstrap требует использования HTML5 doctype. Без него вы увидите некоторую странную и неполную стилизацию.
 
 ```html
 <!doctype html>
@@ -116,19 +116,19 @@ Bootstrap requires the use of the HTML5 doctype. Without it, you’ll see some f
 
 ### Viewport meta
 
-Bootstrap is developed *mobile first*, a strategy in which we optimize code for mobile devices first and then scale up components as necessary using CSS media queries. To ensure proper rendering and touch zooming for all devices, add the responsive viewport meta tag to your `<head>`.
+Bootstrap разработан по принципу *мобильного приоритета*, стратегии, в которой мы сначала оптимизируем код для мобильных устройств, а затем масштабируем компоненты по мере необходимости, используя CSS media queries. Чтобы обеспечить правильную отрисовку и сенсорное масштабирование для всех устройств, добавьте адаптивный viewport meta тег в ваш `<head>`.
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ```
 
-You can see an example of this in action in the [quick start](#quick-start).
+Вы можете увидеть пример этого в действии в [быстром старте](#quick-start).
 
 ### Box-sizing
 
-For more straightforward sizing in CSS, we switch the global `box-sizing` value from `content-box` to `border-box`. This ensures `padding` does not affect the final computed width of an element, but it can cause problems with some third-party software like Google Maps and Google Custom Search Engine.
+Для более простого размера в CSS мы переключаем глобальное значение `box-sizing` с `content-box` на `border-box`. Это гарантирует, что `padding` не влияет на финальную вычисленную ширину элемента, но это может вызвать проблемы с некоторым сторонним программным обеспечением, таким как Google Maps и Google Custom Search Engine.
 
-On the rare occasion you need to override it, use something like the following:
+В редких случаях, когда вам нужно переопределить это, используйте что-то подобное следующему:
 
 ```css
 .selector-for-some-widget {
@@ -136,23 +136,23 @@ On the rare occasion you need to override it, use something like the following:
 }
 ```
 
-With the above snippet, nested elements—including generated content via `::before` and `::after`—will all inherit the specified `box-sizing` for that `.selector-for-some-widget`.
+С приведенным выше фрагментом вложенные элементы — включая генерируемый контент через `::before` и `::after` — все будут наследовать указанный `box-sizing` для этого `.selector-for-some-widget`.
 
-Learn more about [box model and sizing at CSS Tricks](https://css-tricks.com/box-sizing/).
+Узнайте больше о [боксовой модели и размерах на CSS Tricks](https://css-tricks.com/box-sizing/).
 
 ### Reboot
 
-For improved cross-browser rendering, we use [Reboot]([[docsref:/content/reboot]]) to correct inconsistencies across browsers and devices while providing slightly more opinionated resets to common HTML elements.
+Для улучшенной кроссбраузерной отрисовки мы используем [Reboot]([[docsref:/content/reboot]]) для исправления несоответствий между браузерами и устройствами, одновременно обеспечивая немного более определенные сбросы для обычных HTML-элементов.
 
-## Community
+## Сообщество
 
-Stay up-to-date on the development of Bootstrap and reach out to the community with these helpful resources.
+Оставайтесь в курсе разработки Bootstrap и обращайтесь к сообществу с помощью этих полезных ресурсов.
 
-- Read and subscribe to [The Official Bootstrap Blog]([[config:blog]]).
-- Ask questions and explore [our GitHub Discussions](https://github.com/twbs/bootstrap/discussions).
-- Discuss, ask questions, and more on [the community Discord](https://discord.gg/bZUvakRU3M) or [Bootstrap subreddit](https://www.reddit.com/r/bootstrap/).
-- Chat with fellow Bootstrappers in IRC. On the `irc.libera.chat` server, in the `#bootstrap` channel.
-- Implementation help may be found at Stack Overflow (tagged [`bootstrap-5`](https://stackoverflow.com/questions/tagged/bootstrap-5)).
-- Developers should use the keyword `bootstrap` on packages that modify or add to the functionality of Bootstrap when distributing through [npm](https://www.npmjs.com/search?q=keywords:bootstrap) or similar delivery mechanisms for maximum discoverability.
+- Читайте и подписывайтесь на [Официальный блог Bootstrap]([[config:blog]]).
+- Задавайте вопросы и исследуйте [наши GitHub Discussions](https://github.com/twbs/bootstrap/discussions).
+- Обсуждайте, задавайте вопросы и многое другое в [сообщественном Discord](https://discord.gg/bZUvakRU3M) или [сабреддите Bootstrap](https://www.reddit.com/r/bootstrap/).
+- Общайтесь с другими пользователями Bootstrap в IRC. На сервере `irc.libera.chat`, в канале `#bootstrap`.
+- Помощь по реализации можно найти на Stack Overflow (с тегом [`bootstrap-5`](https://stackoverflow.com/questions/tagged/bootstrap-5)).
+- Разработчики должны использовать ключевое слово `bootstrap` в пакетах, которые изменяют или добавляют функциональность Bootstrap при распространении через [npm](https://www.npmjs.com/search?q=keywords:bootstrap) или аналогичные механизмы доставки для максимальной обнаруживаемости.
 
-You can also follow [@getbootstrap on X](https://x.com/[[config:x]]) for the latest gossip and awesome music videos.
+Вы также можете следить за [@getbootstrap в X](https://x.com/[[config:x]]) для получения последних новостей и классных музыкальных видео.
