@@ -41,15 +41,15 @@
 
 Доступно несколько вариантов быстрого запуска:
 
-- [Download the latest release](https://github.com/twbs/bootstrap/archive/v5.3.8.zip)
-- Clone the repo: `git clone https://github.com/twbs/bootstrap.git`
-- Install with [npm](https://www.npmjs.com/): `npm install bootstrap@v5.3.8`
-- Install with [yarn](https://yarnpkg.com/): `yarn add bootstrap@v5.3.8`
-- Install with [Bun](https://bun.sh/): `bun add bootstrap@v5.3.8`
-- Install with [Composer](https://getcomposer.org/): `composer require twbs/bootstrap:5.3.8`
-- Install with [NuGet](https://www.nuget.org/): CSS: `Install-Package bootstrap` Sass: `Install-Package bootstrap.sass`
+- [Скачать последний релиз](https://github.com/twbs/bootstrap/archive/v5.3.8.zip)
+- Клонировать репозиторий: `git clone https://github.com/twbs/bootstrap.git`
+- Установить через [npm](https://www.npmjs.com/): `npm install bootstrap@v5.3.8`
+- Установить через [yarn](https://yarnpkg.com/): `yarn add bootstrap@v5.3.8`
+- Установить через [Bun](https://bun.sh/): `bun add bootstrap@v5.3.8`
+- Установить через [Composer](https://getcomposer.org/): `composer require twbs/bootstrap:5.3.8`
+- Установить через [NuGet](https://www.nuget.org/): CSS: `Install-Package bootstrap` Sass: `Install-Package bootstrap.sass`
 
-Read the [Getting started page](https://getbootstrap.com/docs/5.3/getting-started/introduction/) for information on the framework contents, templates, examples, and more.
+Прочитайте [страницу начала работы](https://getbootstrap.com/docs/5.3/getting-started/introduction/) для получения информации о содержимом фреймворка, шаблонах, примерах и многом другом.
 
 
 ## Статус
@@ -136,7 +136,7 @@ Read the [Getting started page](https://getbootstrap.com/docs/5.3/getting-starte
 
 ## Документация
 
-Bootstrap’s documentation, included in this repo in the root directory, is built with [Astro](https://astro.build/) and publicly hosted on GitHub Pages at <https://getbootstrap.com/>. The docs may also be run locally.
+Документация Bootstrap, включенная в этот репозиторий в корневой директории, создана с помощью [Astro](https://astro.build/) и публично размещена на GitHub Pages по адресу <https://getbootstrap.com/>. Документацию также можно запускать локально.
 
 Поиск документации осуществляется с помощью [Algolia's DocSearch](https://docsearch.algolia.com/).
 
@@ -147,7 +147,7 @@ Bootstrap’s documentation, included in this repo in the root directory, is bui
 3. Из корневой директории `/bootstrap` выполните в командной строке `npm run docs-serve`.
 4. Откройте <http://localhost:9001> в браузере — и вуаля!
 
-Learn more about using Astro by reading its [documentation](https://docs.astro.build/en/getting-started/).
+Узнайте больше об использовании Astro, прочитав его [документацию](https://docs.astro.build/en/getting-started/).
 
 ### Документация к предыдущим выпускам
 

@@ -1,12 +1,12 @@
 ---
-title: Overflow
-description: Use these shorthand utilities for quickly configuring how content overflows an element.
+title: Переполнение
+description: Используйте эти сокращенные утилиты для быстрой настройки того, как содержимое переполняет элемент.
 toc: true
 ---
 
-## Overflow
+## Переполнение
 
-Adjust the `overflow` property on the fly with four default values and classes. These classes are not responsive by default.
+Настраивайте свойство `overflow` на лету с помощью четырех значений по умолчанию и классов. Эти классы по умолчанию не являются отзывчивыми.
 
 <div class="bd-example d-md-flex">
   <div class="overflow-auto p-3 mb-3 mb-md-0 me-md-3 bg-body-tertiary" style="max-width: 260px; max-height: 100px;">
@@ -32,7 +32,7 @@ Adjust the `overflow` property on the fly with four default values and classes. 
 
 ### `overflow-x`
 
-Adjust the `overflow-x` property to affect the overflow of content horizontally.
+Настраивайте свойство `overflow-x`, чтобы повлиять на переполнение содержимого по горизонтали.
 
 <div class="bd-example d-md-flex">
   <div class="overflow-x-auto p-3 mb-3 mb-md-0 me-md-3 bg-body-tertiary w-100" style="max-width: 200px; max-height: 100px; white-space: nowrap;">
@@ -62,7 +62,7 @@ Adjust the `overflow-x` property to affect the overflow of content horizontally.
 
 ### `overflow-y`
 
-Adjust the `overflow-y` property to affect the overflow of content vertically.
+Настраивайте свойство `overflow-y`, чтобы повлиять на переполнение содержимого по вертикали.
 
 <div class="bd-example d-md-flex">
   <div class="overflow-y-auto p-3 mb-3 mb-md-0 me-md-3 bg-body-tertiary w-100" style="max-width: 200px; max-height: 100px;">
@@ -86,12 +86,12 @@ Adjust the `overflow-y` property to affect the overflow of content vertically.
 <div class="overflow-y-scroll">...</div>
 ```
 
-Using Sass variables, you may customize the overflow utilities by changing the `$overflows` variable in `_variables.scss`.
+Используя переменные Sass, вы можете настроить утилиты переполнения, изменив переменную `$overflows` в `_variables.scss`.
 
 ## CSS
 
-### Sass utilities API
+### API утилит Sass
 
-Overflow utilities are declared in our utilities API in `scss/_utilities.scss`. [Learn how to use the utilities API.]([[docsref:/utilities/api#using-the-api]])
+Утилиты переполнения объявлены в нашем API утилит в `scss/_utilities.scss`. [Узнайте, как использовать API утилит.]([[docsref:/utilities/api#using-the-api]])
 
 <ScssDocs name="utils-overflow" file="scss/_utilities.scss" />

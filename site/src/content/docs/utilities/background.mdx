@@ -1,6 +1,6 @@
 ---
-title: Background
-description: Convey meaning through `background-color` and add decoration with gradients.
+title: Фон
+description: Передавайте смысл через `background-color` и добавляйте украшения с помощью градиентов.
 toc: true
 ---
 
@@ -8,12 +8,12 @@ import { getData } from '@libs/data'
 
 <Callout name="warning-color-assistive-technologies" />
 
-## Background color
+## Цвет фона
 
-Similar to the contextual text color classes, set the background of an element to any contextual class. Background utilities **do not set `color`**, so in some cases you’ll want to use `.text-*` [color utilities]([[docsref:/utilities/colors]]).
+Подобно контекстным классам цвета текста, установите фон элемента на любой контекстный класс. Утилиты фона **не устанавливают `color`**, поэтому в некоторых случаях вам понадобится использовать [утилиты цвета]([[docsref:/utilities/colors]]) `.text-*`.
 
 <Callout>
-Background utilities like `.bg-*` that generated from our original `$theme-colors` Sass map don’t yet respond to color modes, however, any `.bg-*-subtle` utility will. This will be resolved in v6.
+Утилиты фона, такие как `.bg-*`, которые сгенерированы из нашей оригинальной карты Sass `$theme-colors`, пока не реагируют на режимы цвета, однако любая утилита `.bg-*-subtle` будет. Это будет решено в v6.
 </Callout>
 
 <Example code={[
@@ -27,11 +27,11 @@ Background utilities like `.bg-*` that generated from our original `$theme-color
 <div class="p-3 mb-2 bg-transparent text-body">.bg-transparent</div>`
 ]} />
 
-## Background gradient
+## Градиент фона
 
-By adding a `.bg-gradient` class, a linear gradient is added as background image to the backgrounds. This gradient starts with a semi-transparent white which fades out to the bottom.
+Добавляя класс `.bg-gradient`, линейный градиент добавляется как фоновое изображение к фонам. Этот градиент начинается с полупрозрачного белого цвета, который исчезает к низу.
 
-Do you need a gradient in your custom CSS? Just add `background-image: var(--bs-gradient);`.
+Нужен градиент в вашем пользовательском CSS? Просто добавьте `background-image: var(--bs-gradient);`.
 
 {getData('theme-colors').map((themeColor) => {
   return (
@@ -40,15 +40,15 @@ Do you need a gradient in your custom CSS? Just add `background-image: var(--bs-
 })}
 <div class="p-3 mb-2 bg-black bg-gradient text-white">.bg-black.bg-gradient</div>
 
-## Opacity
+## Непрозрачность
 
 <AddedIn version="5.1.0" />
 
-As of v5.1.0, `background-color` utilities are generated with Sass using CSS variables. This allows for real-time color changes without compilation and dynamic alpha transparency changes.
+Начиная с v5.1.0, утилиты `background-color` генерируются с Sass с использованием CSS-переменных. Это позволяет изменять цвета в реальном времени без компиляции и динамически изменять альфа-прозрачность.
 
-### How it works
+### Как это работает
 
-Consider our default `.bg-success` utility.
+Рассмотрим нашу утилиту `.bg-success` по умолчанию.
 
 ```css
 .bg-success {
@@ -57,16 +57,16 @@ Consider our default `.bg-success` utility.
 }
 ```
 
-We use an RGB version of our `--bs-success` (with the value of `25, 135, 84`) CSS variable and attached a second CSS variable, `--bs-bg-opacity`, for the alpha transparency (with a default value `1` thanks to a local CSS variable). That means anytime you use `.bg-success` now, your computed `color` value is `rgba(25, 135, 84, 1)`. The local CSS variable inside each `.bg-*` class avoids inheritance issues so nested instances of the utilities don’t automatically have a modified alpha transparency.
+Мы используем RGB-версию нашей CSS-переменной `--bs-success` (со значением `25, 135, 84`) и прикрепляем вторую CSS-переменную `--bs-bg-opacity` для альфа-прозрачности (со значением по умолчанию `1` благодаря локальной CSS-переменной). Это означает, что каждый раз, когда вы используете `.bg-success`, ваше вычисленное значение `color` составляет `rgba(25, 135, 84, 1)`. Локальная CSS-переменная внутри каждого класса `.bg-*` избегает проблем наследования, поэтому вложенные экземпляры утилит не имеют автоматически измененную альфа-прозрачность.
 
-### Example
+### Пример
 
-To change that opacity, override `--bs-bg-opacity` via custom styles or inline styles.
+Чтобы изменить эту непрозрачность, переопределите `--bs-bg-opacity` через пользовательские стили или встроенные стили.
 
 <Example code={`<div class="bg-success p-2 text-white">This is default success background</div>
 <div class="bg-success p-2" style="--bs-bg-opacity: .5;">This is 50% opacity success background</div>`} />
 
-Or, choose from any of the `.bg-opacity` utilities:
+Или выберите из любой из утилит `.bg-opacity`:
 
 <Example code={`<div class="bg-success p-2 text-white">This is default success background</div>
 <div class="bg-success p-2 text-white bg-opacity-75">This is 75% opacity success background</div>
@@ -76,11 +76,11 @@ Or, choose from any of the `.bg-opacity` utilities:
 
 ## CSS
 
-In addition to the following Sass functionality, consider reading about our included [CSS custom properties]([[docsref:/customize/css-variables]]) (aka CSS variables) for colors and more.
+Кроме следующей функциональности Sass, рассмотрите возможность чтения о наших включенных [пользовательских свойствах CSS]([[docsref:/customize/css-variables]]) (также известных как CSS-переменные) для цветов и многого другого.
 
-### Sass variables
+### Sass переменные
 
-Most `background-color` utilities are generated by our theme colors, reassigned from our generic color palette variables.
+Большинство утилит `background-color` генерируются нашими тематическими цветами, переназначенными из наших общих переменных цветовой палитры.
 
 <ScssDocs name="color-variables" file="scss/_variables.scss" />
 
@@ -88,50 +88,50 @@ Most `background-color` utilities are generated by our theme colors, reassigned 
 
 <ScssDocs name="variable-gradient" file="scss/_variables.scss" />
 
-Grayscale colors are also available, but only a subset are used to generate any utilities.
+Оттенки серого также доступны, но только подмножество используется для генерации любых утилит.
 
 <ScssDocs name="gray-color-variables" file="scss/_variables.scss" />
 
-Variables for setting `background-color` in `.bg-*-subtle` utilities in light and dark mode:
+Переменные для установки `background-color` в утилитах `.bg-*-subtle` в светлом и темном режиме:
 
 <ScssDocs name="theme-bg-subtle-variables" file="scss/_variables.scss" />
 
 <ScssDocs name="theme-bg-subtle-dark-variables" file="scss/_variables-dark.scss" />
 
-### Sass maps
+### Карты Sass
 
-Theme colors are then put into a Sass map so we can loop over them to generate our utilities, component modifiers, and more.
+Тематические цвета затем помещаются в карту Sass, чтобы мы могли проходить по ним в цикле для генерации наших утилит, модификаторов компонентов и многого другого.
 
 <ScssDocs name="theme-colors-map" file="scss/_variables.scss" />
 
-Grayscale colors are also available as a Sass map. **This map is not used to generate any utilities.**
+Оттенки серого также доступны как карта Sass. **Эта карта не используется для генерации любых утилит.**
 
 <ScssDocs name="gray-colors-map" file="scss/_variables.scss" />
 
-RGB colors are generated from a separate Sass map:
+RGB-цвета генерируются из отдельной карты Sass:
 
 <ScssDocs name="theme-colors-rgb" file="scss/_maps.scss" />
 
-Background color opacities build on that with their own map that’s consumed by the utilities API:
+Непрозрачности цвета фона основаны на этом со своей собственной картой, которая используется API утилит:
 
 <ScssDocs name="utilities-bg-colors" file="scss/_maps.scss" />
 
-Color mode background colors are also available as a Sass map:
+Цвета фона режима цвета также доступны как карта Sass:
 
 <ScssDocs name="theme-bg-subtle-map" file="scss/_maps.scss" />
 
 <ScssDocs name="theme-bg-subtle-dark-map" file="scss/_maps.scss" />
 
-### Sass mixins
+### Sass миксины
 
-**No mixins are used to generate our background utilities**, but we do have some additional mixins for other situations where you’d like to create your own gradients.
+**Никакие миксины не используются для генерации наших утилит фона**, но у нас есть некоторые дополнительные миксины для других ситуаций, где вы хотели бы создать собственные градиенты.
 
 <ScssDocs name="gradient-bg-mixin" file="scss/mixins/_gradients.scss" />
 
 <ScssDocs name="gradient-mixins" file="scss/mixins/_gradients.scss" />
 
-### Sass utilities API
+### API утилит Sass
 
-Background utilities are declared in our utilities API in `scss/_utilities.scss`. [Learn how to use the utilities API.]([[docsref:/utilities/api#using-the-api]])
+Утилиты фона объявлены в нашем API утилит в `scss/_utilities.scss`. [Узнайте, как использовать API утилит.]([[docsref:/utilities/api#using-the-api]])
 
 <ScssDocs name="utils-bg-color" file="scss/_utilities.scss" />

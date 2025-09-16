@@ -1,15 +1,15 @@
 ---
-title: Visibility
-description: Control the visibility of elements, without modifying their display, with visibility utilities.
+title: Видимость
+description: Управляйте видимостью элементов, не изменяя их отображение, с помощью утилит видимости.
 ---
 
-Set the `visibility` of elements with our visibility utilities. These utility classes do not modify the `display` value at all and do not affect layout – `.invisible` elements still take up space in the page.
+Установите `visibility` элементов с помощью наших утилит видимости. Эти классы утилит не изменяют значение `display` вообще и не влияют на макет — элементы с классом `.invisible` все еще занимают место на странице.
 
 <Callout type="warning">
-Elements with the `.invisible` class will be hidden *both* visually and for assistive technology/screen reader users.
+Элементы с классом `.invisible` будут скрыты *как* визуально, так и для вспомогательных технологий/пользователей программ чтения с экрана.
 </Callout>
 
-Apply `.visible` or `.invisible` as needed.
+Применяйте `.visible` или `.invisible` по мере необходимости.
 
 ```html
 <div class="visible">...</div>
@@ -17,7 +17,7 @@ Apply `.visible` or `.invisible` as needed.
 ```
 
 ```scss
-// Class
+// Класс
 .visible {
   visibility: visible !important;
 }
@@ -28,8 +28,8 @@ Apply `.visible` or `.invisible` as needed.
 
 ## CSS
 
-### Sass utilities API
+### Sass API утилит
 
-Visibility utilities are declared in our utilities API in `scss/_utilities.scss`. [Learn how to use the utilities API.]([[docsref:/utilities/api#using-the-api]])
+Утилиты видимости объявлены в нашем API утилит в `scss/_utilities.scss`. [Узнайте, как использовать API утилит.]([[docsref:/utilities/api#using-the-api]])
 
 <ScssDocs name="utils-visibility" file="scss/_utilities.scss" />

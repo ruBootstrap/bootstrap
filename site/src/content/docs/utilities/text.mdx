@@ -1,137 +1,137 @@
 ---
-title: Text
-description: Documentation and examples for common text utilities to control alignment, wrapping, weight, and more.
+title: Текст
+description: Документация и примеры распространенных текстовых утилит для управления выравниванием, переносом, весом и многим другим.
 toc: true
 ---
 
-## Text alignment
+## Выравнивание текста
 
-Easily realign text to components with text alignment classes. For start, end, and center alignment, responsive classes are available that use the same viewport width breakpoints as the grid system.
+Легко перевыровняйте текст в компонентах с помощью классов выравнивания текста. Для выравнивания по началу, концу и центру доступны адаптивные классы, которые используют те же контрольные точки ширины области просмотра, что и система сетки.
 
-<Example code={`<p class="text-start">Start aligned text on all viewport sizes.</p>
-<p class="text-center">Center aligned text on all viewport sizes.</p>
-<p class="text-end">End aligned text on all viewport sizes.</p>
+<Example code={`<p class="text-start">Текст, выровненный по началу, на всех размерах области просмотра.</p>
+<p class="text-center">Текст, выровненный по центру, на всех размерах области просмотра.</p>
+<p class="text-end">Текст, выровненный по концу, на всех размерах области просмотра.</p>
 
-<p class="text-sm-end">End aligned text on viewports sized SM (small) or wider.</p>
-<p class="text-md-end">End aligned text on viewports sized MD (medium) or wider.</p>
-<p class="text-lg-end">End aligned text on viewports sized LG (large) or wider.</p>
-<p class="text-xl-end">End aligned text on viewports sized XL (extra large) or wider.</p>
-<p class="text-xxl-end">End aligned text on viewports sized XXL (extra extra large) or wider.</p>`} />
+<p class="text-sm-end">Текст, выровненный по концу, на областях просмотра размером SM (маленький) или шире.</p>
+<p class="text-md-end">Текст, выровненный по концу, на областях просмотра размером MD (средний) или шире.</p>
+<p class="text-lg-end">Текст, выровненный по концу, на областях просмотра размером LG (большой) или шире.</p>
+<p class="text-xl-end">Текст, выровненный по концу, на областях просмотра размером XL (очень большой) или шире.</p>
+<p class="text-xxl-end">Текст, выровненный по концу, на областях просмотра размером XXL (очень-очень большой) или шире.</p>`} />
 
 <Callout>
-Note that we don’t provide utility classes for justified text. While, aesthetically, justified text might look more appealing, it does make word-spacing more random and therefore harder to read.
+Обратите внимание, что мы не предоставляем классы утилит для выровненного по ширине текста. Хотя эстетически выровненный по ширине текст может выглядеть более привлекательным, он делает интервалы между словами более случайными и поэтому труднее читаемыми.
 </Callout>
 
-## Text wrapping and overflow
+## Перенос текста и переполнение
 
-Wrap text with a `.text-wrap` class.
+Переносите текст с помощью класса `.text-wrap`.
 
 <Example code={`<div class="badge text-bg-primary text-wrap" style="width: 6rem;">
-    This text should wrap.
+    Этот текст должен переноситься.
   </div>`} />
 
-Prevent text from wrapping with a `.text-nowrap` class.
+Предотвратите перенос текста с помощью класса `.text-nowrap`.
 
 <Example code={`<div class="text-nowrap bg-body-secondary border" style="width: 8rem;">
-    This text should overflow the parent.
+    Этот текст должен переполнить родительский элемент.
   </div>`} />
 
-## Word break
+## Разрыв слов
 
-Prevent long strings of text from breaking your components’ layout by using `.text-break` to set `word-wrap: break-word` and `word-break: break-word`. We use `word-wrap` instead of the more common `overflow-wrap` for wider browser support, and add the deprecated `word-break: break-word` to avoid issues with flex containers.
+Предотвратите разрыв макета ваших компонентов длинными строками текста, используя `.text-break` для установки `word-wrap: break-word` и `word-break: break-word`. Мы используем `word-wrap` вместо более распространенного `overflow-wrap` для более широкой поддержки браузеров и добавляем устаревшее `word-break: break-word`, чтобы избежать проблем с flex-контейнерами.
 
 <Example code={`<p class="text-break">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</p>`} />
 
 <Callout type="warning">
-Note that [breaking words isn’t possible in Arabic](https://rtlstyling.com/posts/rtl-styling#3.-line-break), which is the most used RTL language. Therefore `.text-break` is removed from our RTL compiled CSS.
+Обратите внимание, что [разрыв слов невозможен на арабском языке](https://rtlstyling.com/posts/rtl-styling#3.-line-break), который является наиболее используемым RTL языком. Поэтому `.text-break` удален из нашего RTL скомпилированного CSS.
 </Callout>
 
-## Text transform
+## Преобразование текста
 
-Transform text in components with our text capitalization classes: `text-lowercase`, `text-uppercase` or `text-capitalize`.
+Преобразуйте текст в компонентах с помощью наших классов капитализации текста: `text-lowercase`, `text-uppercase` или `text-capitalize`.
 
-<Example code={`<p class="text-lowercase">Lowercased text.</p>
-<p class="text-uppercase">Uppercased text.</p>
-<p class="text-capitalize">CapiTaliZed text.</p>`} />
+<Example code={`<p class="text-lowercase">Текст в нижнем регистре.</p>
+<p class="text-uppercase">Текст в верхнем регистре.</p>
+<p class="text-capitalize">Текст с заглавными буквами.</p>`} />
 
-Note how `.text-capitalize` only changes the first letter of each word, leaving the case of any other letters unaffected.
+Обратите внимание, как `.text-capitalize` изменяет только первую букву каждого слова, оставляя регистр остальных букв без изменений.
 
-## Font size
+## Размер шрифта
 
-Quickly change the `font-size` of text. While our heading classes (e.g., `.h1`–`.h6`) apply `font-size`, `font-weight`, and `line-height`, these utilities _only_ apply `font-size`. Sizing for these utilities matches HTML’s heading elements, so as the number increases, their size decreases.
+Быстро измените `font-size` текста. Хотя наши классы заголовков (например, `.h1`–`.h6`) применяют `font-size`, `font-weight` и `line-height`, эти утилиты применяют _только_ `font-size`. Размеры для этих утилит соответствуют элементам заголовков HTML, поэтому по мере увеличения числа их размер уменьшается.
 
-<Example code={`<p class="fs-1">.fs-1 text</p>
-<p class="fs-2">.fs-2 text</p>
-<p class="fs-3">.fs-3 text</p>
-<p class="fs-4">.fs-4 text</p>
-<p class="fs-5">.fs-5 text</p>
-<p class="fs-6">.fs-6 text</p>`} />
+<Example code={`<p class="fs-1">Текст .fs-1</p>
+<p class="fs-2">Текст .fs-2</p>
+<p class="fs-3">Текст .fs-3</p>
+<p class="fs-4">Текст .fs-4</p>
+<p class="fs-5">Текст .fs-5</p>
+<p class="fs-6">Текст .fs-6</p>`} />
 
-Customize your available `font-size`s by modifying the `$font-sizes` Sass map.
+Настройте доступные размеры `font-size`, изменяя Sass-карту `$font-sizes`.
 
-## Font weight and italics
+## Вес шрифта и курсив
 
-Quickly change the `font-weight` or `font-style` of text with these utilities. `font-style` utilities are abbreviated as `.fst-*` and `font-weight` utilities are abbreviated as `.fw-*`.
+Быстро измените `font-weight` или `font-style` текста с помощью этих утилит. Утилиты `font-style` сокращены как `.fst-*`, а утилиты `font-weight` сокращены как `.fw-*`.
 
-<Example code={`<p class="fw-bold">Bold text.</p>
-<p class="fw-bolder">Bolder weight text (relative to the parent element).</p>
-<p class="fw-semibold">Semibold weight text.</p>
-<p class="fw-medium">Medium weight text.</p>
-<p class="fw-normal">Normal weight text.</p>
-<p class="fw-light">Light weight text.</p>
-<p class="fw-lighter">Lighter weight text (relative to the parent element).</p>
-<p class="fst-italic">Italic text.</p>
-<p class="fst-normal">Text with normal font style</p>`} />
+<Example code={`<p class="fw-bold">Жирный текст.</p>
+<p class="fw-bolder">Текст жирнее (относительно родительского элемента).</p>
+<p class="fw-semibold">Полужирный текст.</p>
+<p class="fw-medium">Средний вес текста.</p>
+<p class="fw-normal">Текст нормального веса.</p>
+<p class="fw-light">Легкий вес текста.</p>
+<p class="fw-lighter">Текст легче (относительно родительского элемента).</p>
+<p class="fst-italic">Курсивный текст.</p>
+<p class="fst-normal">Текст с нормальным стилем шрифта</p>`} />
 
-## Line height
+## Высота строки
 
-Change the line height with `.lh-*` utilities.
+Измените высоту строки с помощью утилит `.lh-*`.
 
-<Example code={`<p class="lh-1">This is a long paragraph written to show how the line-height of an element is affected by our utilities. Classes are applied to the element itself or sometimes the parent element. These classes can be customized as needed with our utility API.</p>
-<p class="lh-sm">This is a long paragraph written to show how the line-height of an element is affected by our utilities. Classes are applied to the element itself or sometimes the parent element. These classes can be customized as needed with our utility API.</p>
-<p class="lh-base">This is a long paragraph written to show how the line-height of an element is affected by our utilities. Classes are applied to the element itself or sometimes the parent element. These classes can be customized as needed with our utility API.</p>
-<p class="lh-lg">This is a long paragraph written to show how the line-height of an element is affected by our utilities. Classes are applied to the element itself or sometimes the parent element. These classes can be customized as needed with our utility API.</p>`} />
+<Example code={`<p class="lh-1">Это длинный абзац, написанный, чтобы показать, как высота строки элемента влияет на наши утилиты. Классы применяются к самому элементу или иногда к родительскому элементу. Эти классы можно настроить по мере необходимости с помощью нашего API утилит.</p>
+<p class="lh-sm">Это длинный абзац, написанный, чтобы показать, как высота строки элемента влияет на наши утилиты. Классы применяются к самому элементу или иногда к родительскому элементу. Эти классы можно настроить по мере необходимости с помощью нашего API утилит.</p>
+<p class="lh-base">Это длинный абзац, написанный, чтобы показать, как высота строки элемента влияет на наши утилиты. Классы применяются к самому элементу или иногда к родительскому элементу. Эти классы можно настроить по мере необходимости с помощью нашего API утилит.</p>
+<p class="lh-lg">Это длинный абзац, написанный, чтобы показать, как высота строки элемента влияет на наши утилиты. Классы применяются к самому элементу или иногда к родительскому элементу. Эти классы можно настроить по мере необходимости с помощью нашего API утилит.</p>`} />
 
-## Monospace
+## Моноширинный шрифт
 
-Change a selection to our monospace font stack with `.font-monospace`.
+Измените выделение на наш стек моноширинного шрифта с помощью `.font-monospace`.
 
-<Example code={`<p class="font-monospace">This is in monospace</p>`} />
+<Example code={`<p class="font-monospace">Это в моноширинном шрифте</p>`} />
 
-## Reset color
+## Сброс цвета
 
-Reset a text or link’s color with `.text-reset`, so that it inherits the color from its parent.
+Сбросьте цвет текста или ссылки с помощью `.text-reset`, чтобы он наследовал цвет от родительского элемента.
 
 <Example code={`<p class="text-body-secondary">
-    Secondary body text with a <a href="#" class="text-reset">reset link</a>.
+    Вторичный текст тела с <a href="#" class="text-reset">ссылкой сброса</a>.
   </p>`} />
 
-## Text decoration
+## Декорирование текста
 
-Decorate text in components with text decoration classes.
+Декорируйте текст в компонентах с помощью классов декорирования текста.
 
-<Example code={`<p class="text-decoration-underline">This text has a line underneath it.</p>
-<p class="text-decoration-line-through">This text has a line going through it.</p>
-<a href="#" class="text-decoration-none">This link has its text decoration removed</a>`} />
+<Example code={`<p class="text-decoration-underline">У этого текста есть линия под ним.</p>
+<p class="text-decoration-line-through">У этого текста есть линия, проходящая через него.</p>
+<a href="#" class="text-decoration-none">У этой ссылки удалено декорирование текста</a>`} />
 
 ## CSS
 
-### Sass variables
+### Sass-переменные
 
-Default type and font related Sass variables:
+Переменные Sass по умолчанию, связанные с типом и шрифтом:
 
 <ScssDocs name="font-variables" file="scss/_variables.scss" />
 
-### Sass maps
+### Sass-карты
 
-Font-size utilities are generated from this map, in combination with our utilities API.
+Утилиты размера шрифта генерируются из этой карты в сочетании с нашим API утилит.
 
 <ScssDocs name="font-sizes" file="scss/_variables.scss" />
 
 <ScssDocs name="theme-text-map" file="scss/_maps.scss" />
 
-### Sass utilities API
+### Sass API утилит
 
-Font and text utilities are declared in our utilities API in `scss/_utilities.scss`. [Learn how to use the utilities API.]([[docsref:/utilities/api#using-the-api]])
+Утилиты шрифта и текста объявлены в нашем API утилит в `scss/_utilities.scss`. [Узнайте, как использовать API утилит.]([[docsref:/utilities/api#using-the-api]])
 
 <ScssDocs name="utils-text" file="scss/_utilities.scss" />

@@ -1,21 +1,21 @@
 ---
-title: Flex
-description: Quickly manage the layout, alignment, and sizing of grid columns, navigation, components, and more with a full suite of responsive flexbox utilities. For more complex implementations, custom CSS may be necessary.
+title: Флекс
+description: Быстро управляйте макетом, выравниванием и размером колонок сетки, навигации, компонентов и многого другого с полным набором отзывчивых утилит flexbox. Для более сложных реализаций может потребоваться пользовательский CSS.
 toc: true
 ---
 
 import { getData } from '@libs/data'
 import { getSequence } from '@libs/utils'
 
-## Enable flex behaviors
+## Включение поведения flex
 
-Apply `display` utilities to create a flexbox container and transform **direct children elements** into flex items. Flex containers and items are able to be modified further with additional flex properties.
+Применяйте утилиты `display` для создания flexbox-контейнера и преобразования **прямых дочерних элементов** в flex-элементы. Flex-контейнеры и элементы могут быть дополнительно изменены с помощью дополнительных flex-свойств.
 
-<Example class="bd-example-flex" code={`<div class="d-flex p-2">I'm a flexbox container!</div>`} />
+<Example class="bd-example-flex" code={`<div class="d-flex p-2">Я контейнер flexbox!</div>`} />
 
-<Example class="bd-example-flex" code={`<div class="d-inline-flex p-2">I'm an inline flexbox container!</div>`} />
+<Example class="bd-example-flex" code={`<div class="d-inline-flex p-2">Я встроенный контейнер flexbox!</div>`} />
 
-Responsive variations also exist for `.d-flex` and `.d-inline-flex`.
+Отзывчивые варианты также существуют для `.d-flex` и `.d-inline-flex`.
 
 <ul>
 {getData('breakpoints').map((breakpoint) => {
@@ -28,37 +28,37 @@ Responsive variations also exist for `.d-flex` and `.d-inline-flex`.
 })}
 </ul>
 
-## Direction
+## Направление
 
-Set the direction of flex items in a flex container with direction utilities. In most cases you can omit the horizontal class here as the browser default is `row`. However, you may encounter situations where you needed to explicitly set this value (like responsive layouts).
+Установите направление flex-элементов в flex-контейнере с помощью утилит направления. В большинстве случаев вы можете опустить горизонтальный класс, поскольку по умолчанию в браузере используется `row`. Однако вы можете столкнуться с ситуациями, где вам нужно явно установить это значение (как в отзывчивых макетах).
 
-Use `.flex-row` to set a horizontal direction (the browser default), or `.flex-row-reverse` to start the horizontal direction from the opposite side.
+Используйте `.flex-row` для установки горизонтального направления (по умолчанию в браузере) или `.flex-row-reverse` для начала горизонтального направления с противоположной стороны.
 
-<Example class="bd-example-flex" code={`<div class="d-flex flex-row mb-3">
-    <div class="p-2">Flex item 1</div>
-    <div class="p-2">Flex item 2</div>
-    <div class="p-2">Flex item 3</div>
+<Example class="bd-example-flex" code={`  <div class="d-flex flex-row mb-3">
+    <div class="p-2">Flex элемент 1</div>
+    <div class="p-2">Flex элемент 2</div>
+    <div class="p-2">Flex элемент 3</div>
   </div>
   <div class="d-flex flex-row-reverse">
-    <div class="p-2">Flex item 1</div>
-    <div class="p-2">Flex item 2</div>
-    <div class="p-2">Flex item 3</div>
+    <div class="p-2">Flex элемент 1</div>
+    <div class="p-2">Flex элемент 2</div>
+    <div class="p-2">Flex элемент 3</div>
   </div>`} />
 
-Use `.flex-column` to set a vertical direction, or `.flex-column-reverse`  to start the vertical direction from the opposite side.
+Используйте `.flex-column` для установки вертикального направления или `.flex-column-reverse` для начала вертикального направления с противоположной стороны.
 
 <Example class="bd-example-flex" code={`<div class="d-flex flex-column mb-3">
-    <div class="p-2">Flex item 1</div>
-    <div class="p-2">Flex item 2</div>
-    <div class="p-2">Flex item 3</div>
+    <div class="p-2">Flex элемент 1</div>
+    <div class="p-2">Flex элемент 2</div>
+    <div class="p-2">Flex элемент 3</div>
   </div>
   <div class="d-flex flex-column-reverse">
-    <div class="p-2">Flex item 1</div>
-    <div class="p-2">Flex item 2</div>
-    <div class="p-2">Flex item 3</div>
+    <div class="p-2">Flex элемент 1</div>
+    <div class="p-2">Flex элемент 2</div>
+    <div class="p-2">Flex элемент 3</div>
   </div>`} />
 
-Responsive variations also exist for `flex-direction`.
+Отзывчивые варианты также существуют для `flex-direction`.
 
 <ul>
 {getData('breakpoints').map((breakpoint) => {
@@ -73,9 +73,9 @@ Responsive variations also exist for `flex-direction`.
 })}
 </ul>
 
-## Justify content
+## Выравнивание содержимого
 
-Use `justify-content` utilities on flexbox containers to change the alignment of flex items on the main axis (the x-axis to start, y-axis if `flex-direction: column`). Choose from `start` (browser default), `end`, `center`, `between`, `around`, or `evenly`.
+Используйте утилиты `justify-content` на flexbox-контейнерах для изменения выравнивания flex-элементов по главной оси (x-ось для начала, y-ось если `flex-direction: column`). Выбирайте из `start` (по умолчанию в браузере), `end`, `center`, `between`, `around` или `evenly`.
 
 <div class="bd-example bd-example-flex">
   <div class="d-flex justify-content-start mb-3">
@@ -119,7 +119,7 @@ Use `justify-content` utilities on flexbox containers to change the alignment of
 <div class="d-flex justify-content-evenly">...</div>
 ```
 
-Responsive variations also exist for `justify-content`.
+Отзывчивые варианты также существуют для `justify-content`.
 
 <ul>
 {getData('breakpoints').map((breakpoint) => {
@@ -136,35 +136,35 @@ Responsive variations also exist for `justify-content`.
 })}
 </ul>
 
-## Align items
+## Выравнивание элементов
 
-Use `align-items` utilities on flexbox containers to change the alignment of flex items on the cross axis (the y-axis to start, x-axis if `flex-direction: column`). Choose from `start`, `end`, `center`, `baseline`, or `stretch` (browser default).
+Используйте утилиты `align-items` на flexbox-контейнерах для изменения выравнивания flex-элементов по поперечной оси (y-ось для начала, x-ось если `flex-direction: column`). Выбирайте из `start`, `end`, `center`, `baseline` или `stretch` (по умолчанию в браузере).
 
 <div class="bd-example bd-example-flex">
   <div class="d-flex align-items-start mb-3" style="height: 100px">
-    <div class="p-2">Flex item</div>
-    <div class="p-2">Flex item</div>
-    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex элемент</div>
+    <div class="p-2">Flex элемент</div>
+    <div class="p-2">Flex элемент</div>
   </div>
   <div class="d-flex align-items-end mb-3" style="height: 100px">
-    <div class="p-2">Flex item</div>
-    <div class="p-2">Flex item</div>
-    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex элемент</div>
+    <div class="p-2">Flex элемент</div>
+    <div class="p-2">Flex элемент</div>
   </div>
   <div class="d-flex align-items-center mb-3" style="height: 100px">
-    <div class="p-2">Flex item</div>
-    <div class="p-2">Flex item</div>
-    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex элемент</div>
+    <div class="p-2">Flex элемент</div>
+    <div class="p-2">Flex элемент</div>
   </div>
   <div class="d-flex align-items-baseline mb-3" style="height: 100px">
-    <div class="p-2">Flex item</div>
-    <div class="p-2">Flex item</div>
-    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex элемент</div>
+    <div class="p-2">Flex элемент</div>
+    <div class="p-2">Flex элемент</div>
   </div>
   <div class="d-flex align-items-stretch" style="height: 100px">
-    <div class="p-2">Flex item</div>
-    <div class="p-2">Flex item</div>
-    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex элемент</div>
+    <div class="p-2">Flex элемент</div>
+    <div class="p-2">Flex элемент</div>
   </div>
 </div>
 
@@ -176,7 +176,7 @@ Use `align-items` utilities on flexbox containers to change the alignment of fle
 <div class="d-flex align-items-stretch">...</div>
 ```
 
-Responsive variations also exist for `align-items`.
+Отзывчивые варианты также существуют для `align-items`.
 
 <ul>
 {getData('breakpoints').map((breakpoint) => {
@@ -192,9 +192,9 @@ Responsive variations also exist for `align-items`.
 })}
 </ul>
 
-## Align self
+## Самовыравнивание
 
-Use `align-self` utilities on flexbox items to individually change their alignment on the cross axis (the y-axis to start, x-axis if `flex-direction: column`). Choose from the same options as `align-items`: `start`, `end`, `center`, `baseline`, or `stretch` (browser default).
+Используйте утилиты `align-self` на flexbox-элементах для индивидуального изменения их выравнивания по поперечной оси (y-ось для начала, x-ось если `flex-direction: column`). Выбирайте из тех же опций, что и для `align-items`: `start`, `end`, `center`, `baseline` или `stretch` (по умолчанию в браузере).
 
 <div class="bd-example bd-example-flex">
   <div class="d-flex mb-3" style="height: 100px">
@@ -232,7 +232,7 @@ Use `align-self` utilities on flexbox items to individually change their alignme
 <div class="align-self-stretch">Aligned flex item</div>
 ```
 
-Responsive variations also exist for `align-self`.
+Отзывчивые варианты также существуют для `align-self`.
 
 <ul>
 {getData('breakpoints').map((breakpoint) => {
@@ -248,17 +248,17 @@ Responsive variations also exist for `align-self`.
 })}
 </ul>
 
-## Fill
+## Заполнение
 
-Use the `.flex-fill` class on a series of sibling elements to force them into widths equal to their content (or equal widths if their content does not surpass their border-boxes) while taking up all available horizontal space.
+Используйте класс `.flex-fill` на серии родственных элементов, чтобы принудить их к ширинам, равным их содержимому (или равным ширинам, если их содержимое не превышает их граничные блоки), занимая все доступное горизонтальное пространство.
 
 <Example class="bd-example-flex" code={`<div class="d-flex">
-    <div class="p-2 flex-fill">Flex item with a lot of content</div>
-    <div class="p-2 flex-fill">Flex item</div>
-    <div class="p-2 flex-fill">Flex item</div>
+    <div class="p-2 flex-fill">Flex элемент с большим количеством содержимого</div>
+    <div class="p-2 flex-fill">Flex элемент</div>
+    <div class="p-2 flex-fill">Flex элемент</div>
   </div>`} />
 
-Responsive variations also exist for `flex-fill`.
+Отзывчивые варианты также существуют для `flex-fill`.
 
 <ul>
 {getData('breakpoints').map((breakpoint) => {
@@ -268,9 +268,9 @@ Responsive variations also exist for `flex-fill`.
 })}
 </ul>
 
-## Grow and shrink
+## Рост и сжатие
 
-Use `.flex-grow-*` utilities to toggle a flex item’s ability to grow to fill available space. In the example below, the `.flex-grow-1` elements uses all available space it can, while allowing the remaining two flex items their necessary space.
+Используйте утилиты `.flex-grow-*` для переключения способности flex-элемента расти для заполнения доступного пространства. В примере ниже элемент `.flex-grow-1` использует все доступное пространство, которое он может, позволяя оставшимся двум flex-элементам их необходимое пространство.
 
 <Example class="bd-example-flex" code={`<div class="d-flex">
     <div class="p-2 flex-grow-1">Flex item</div>
@@ -278,14 +278,14 @@ Use `.flex-grow-*` utilities to toggle a flex item’s ability to grow to fill a
     <div class="p-2">Third flex item</div>
   </div>`} />
 
-Use `.flex-shrink-*` utilities to toggle a flex item’s ability to shrink if necessary. In the example below, the second flex item with `.flex-shrink-1` is forced to wrap its contents to a new line, “shrinking” to allow more space for the previous flex item with `.w-100`.
+Используйте утилиты `.flex-shrink-*` для переключения способности flex-элемента сжиматься при необходимости. В примере ниже второй flex-элемент с `.flex-shrink-1` принуждается обернуть свое содержимое на новую строку, "сжимаясь", чтобы предоставить больше места для предыдущего flex-элемента с `.w-100`.
 
 <Example class="bd-example-flex" code={`<div class="d-flex">
     <div class="p-2 w-100">Flex item</div>
     <div class="p-2 flex-shrink-1">Flex item</div>
   </div>`} />
 
-Responsive variations also exist for `flex-grow` and `flex-shrink`.
+Отзывчивые варианты также существуют для `flex-grow` и `flex-shrink`.
 
 <ul>
 {getData('breakpoints').map((breakpoint) => {
@@ -298,9 +298,9 @@ Responsive variations also exist for `flex-grow` and `flex-shrink`.
 })}
 </ul>
 
-## Auto margins
+## Автоматические отступы
 
-Flexbox can do some pretty awesome things when you mix flex alignments with auto margins. Shown below are three examples of controlling flex items via auto margins: default (no auto margin), pushing two items to the right (`.me-auto`), and pushing two items to the left (`.ms-auto`).
+Flexbox может делать довольно потрясающие вещи, когда вы смешиваете flex-выравнивание с автоматическими отступами. Ниже показаны три примера управления flex-элементами через автоматические отступы: по умолчанию (без автоматических отступов), сдвиг двух элементов вправо (`.me-auto`) и сдвиг двух элементов влево (`.ms-auto`).
 
 <Example class="bd-example-flex" code={`<div class="d-flex mb-3">
     <div class="p-2">Flex item</div>
@@ -320,9 +320,9 @@ Flexbox can do some pretty awesome things when you mix flex alignments with auto
     <div class="ms-auto p-2">Flex item</div>
   </div>`} />
 
-### With align-items
+### С align-items
 
-Vertically move one flex item to the top or bottom of a container by mixing `align-items`, `flex-direction: column`, and `margin-top: auto` or `margin-bottom: auto`.
+Вертикально перемещайте один flex-элемент в верх или низ контейнера, смешивая `align-items`, `flex-direction: column` и `margin-top: auto` или `margin-bottom: auto`.
 
 <Example class="bd-example-flex" code={`<div class="d-flex align-items-start flex-column mb-3" style="height: 200px;">
     <div class="mb-auto p-2">Flex item</div>
@@ -336,9 +336,9 @@ Vertically move one flex item to the top or bottom of a container by mixing `ali
     <div class="mt-auto p-2">Flex item</div>
   </div>`} />
 
-## Wrap
+## Обертывание
 
-Change how flex items wrap in a flex container. Choose from no wrapping at all (the browser default) with `.flex-nowrap`, wrapping with `.flex-wrap`, or reverse wrapping with `.flex-wrap-reverse`.
+Изменяйте способ обертывания flex-элементов в flex-контейнере. Выбирайте из отсутствия обертывания (по умолчанию в браузере) с `.flex-nowrap`, обертывания с `.flex-wrap` или обратного обертывания с `.flex-wrap-reverse`.
 
 <div class="bd-example bd-example-flex">
   <div class="d-flex flex-nowrap" style="width: 8rem;">
@@ -407,7 +407,7 @@ Change how flex items wrap in a flex container. Choose from no wrapping at all (
 ```
 
 
-Responsive variations also exist for `flex-wrap`.
+Отзывчивые варианты также существуют для `flex-wrap`.
 
 <ul>
 {getData('breakpoints').map((breakpoint) => {
@@ -421,9 +421,9 @@ Responsive variations also exist for `flex-wrap`.
 })}
 </ul>
 
-## Order
+## Порядок
 
-Change the _visual_ order of specific flex items with a handful of `order` utilities. We only provide options for making an item first or last, as well as a reset to use the DOM order. As `order` takes any integer value from 0 to 5, add custom CSS for any additional values needed.
+Изменяйте _визуальный_ порядок конкретных flex-элементов с помощью нескольких утилит `order`. Мы предоставляем только опции для создания элемента первым или последним, а также сброс для использования DOM-порядка. Поскольку `order` принимает любое целое значение от 0 до 5, добавьте пользовательский CSS для любых дополнительных нужных значений.
 
 <Example class="bd-example-flex" code={`<div class="d-flex flex-nowrap">
     <div class="order-3 p-2">First flex item</div>
@@ -431,7 +431,7 @@ Change the _visual_ order of specific flex items with a handful of `order` utili
     <div class="order-1 p-2">Third flex item</div>
   </div>`} />
 
-Responsive variations also exist for `order`.
+Отзывчивые варианты также существуют для `order`.
 
 <ul>
 {getData('breakpoints').map((breakpoint) => getSequence(0, 5).map((value) => {
@@ -441,7 +441,7 @@ Responsive variations also exist for `order`.
 }))}
 </ul>
 
-Additionally there are also responsive `.order-first` and `.order-last` classes that change the `order` of an element by applying `order: -1` and `order: 6`, respectively.
+Кроме того, также существуют отзывчивые классы `.order-first` и `.order-last`, которые изменяют `order` элемента, применяя `order: -1` и `order: 6` соответственно.
 
 <ul>
 {getData('breakpoints').map((breakpoint) => ['first', 'last'].map((value) => {
@@ -451,11 +451,11 @@ Additionally there are also responsive `.order-first` and `.order-last` classes 
 }))}
 </ul>
 
-## Align content
+## Выравнивание содержимого
 
-Use `align-content` utilities on flexbox containers to align flex items _together_ on the cross axis. Choose from `start` (browser default), `end`, `center`, `between`, `around`, or `stretch`. To demonstrate these utilities, we’ve enforced `flex-wrap: wrap` and increased the number of flex items.
+Используйте утилиты `align-content` на flexbox-контейнерах для выравнивания flex-элементов _вместе_ по поперечной оси. Выбирайте из `start` (по умолчанию в браузере), `end`, `center`, `between`, `around` или `stretch`. Чтобы продемонстрировать эти утилиты, мы применили `flex-wrap: wrap` и увеличили количество flex-элементов.
 
-**Heads up!** This property has no effect on single rows of flex items.
+**Обратите внимание!** Это свойство не оказывает влияния на одиночные строки flex-элементов.
 
 <div class="bd-example bd-example-flex">
   <div class="d-flex align-content-start flex-wrap mb-3" style="height: 200px">
@@ -603,7 +603,7 @@ Use `align-content` utilities on flexbox containers to align flex items _togethe
 <div class="d-flex align-content-stretch flex-wrap">...</div>
 ```
 
-Responsive variations also exist for `align-content`.
+Отзывчивые варианты также существуют для `align-content`.
 
 <ul>
 {getData('breakpoints').map((breakpoint) => {
@@ -620,34 +620,34 @@ Responsive variations also exist for `align-content`.
 })}
 </ul>
 
-## Media object
+## Медиа-объект
 
-Looking to replicate the [media object component](https://getbootstrap.com/docs/4.6/components/media-object/) from Bootstrap 4? Recreate it in no time with a few flex utilities that allow even more flexibility and customization than before.
+Хотите повторить [компонент media object](https://getbootstrap.com/docs/4.6/components/media-object/) из Bootstrap 4? Воссоздайте его в мгновение ока с помощью нескольких flex-утилит, которые позволяют еще больше гибкости и настройки, чем раньше.
 
 <Example code={`<div class="d-flex">
     <div class="flex-shrink-0">
       <Placeholder width="100" height="100" color="#999" background="#e5e5e5" text="Image" />
     </div>
     <div class="flex-grow-1 ms-3">
-      This is some content from a media component. You can replace this with any content and adjust it as needed.
+      Это содержимое из медиа-компонента. Вы можете заменить его любым содержимым и настроить по необходимости.
     </div>
   </div>`} />
 
-And say you want to vertically center the content next to the image:
+А скажем, вы хотите вертикально выровнять содержимое рядом с изображением:
 
 <Example code={`<div class="d-flex align-items-center">
     <div class="flex-shrink-0">
       <Placeholder width="100" height="100" color="#999" background="#e5e5e5" text="Image" />
     </div>
     <div class="flex-grow-1 ms-3">
-      This is some content from a media component. You can replace this with any content and adjust it as needed.
+      Это содержимое из медиа-компонента. Вы можете заменить его любым содержимым и настроить по необходимости.
     </div>
   </div>`} />
 
 ## CSS
 
-### Sass utilities API
+### API утилит Sass
 
-Flexbox utilities are declared in our utilities API in `scss/_utilities.scss`. [Learn how to use the utilities API.]([[docsref:/utilities/api#using-the-api]])
+Утилиты Flexbox объявлены в нашем API утилит в `scss/_utilities.scss`. [Узнайте, как использовать API утилит.]([[docsref:/utilities/api#using-the-api]])
 
 <ScssDocs name="utils-flex" file="scss/_utilities.scss" />

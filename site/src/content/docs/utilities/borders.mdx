@@ -1,18 +1,18 @@
 ---
-title: Borders
-description: Use border utilities to quickly style the border and border-radius of an element. Great for images, buttons, or any other element.
+title: Границы
+description: Используйте утилиты границ для быстрого оформления границы и border-radius элемента. Отлично подходит для изображений, кнопок или любого другого элемента.
 toc: true
 ---
 
 import { getData } from '@libs/data'
 
-## Border
+## Граница
 
-Use border utilities to add or remove an element’s borders. Choose from all borders or one at a time.
+Используйте утилиты границ для добавления или удаления границ элемента. Выбирайте из всех границ или по одной за раз.
 
-### Additive
+### Добавление
 
-Add borders to custom elements:
+Добавьте границы к пользовательским элементам:
 
 <Example class="bd-example-border-utils" code={`<span class="border"></span>
 <span class="border-top"></span>
@@ -20,9 +20,9 @@ Add borders to custom elements:
 <span class="border-bottom"></span>
 <span class="border-start"></span>`} />
 
-### Subtractive
+### Удаление
 
-Or remove borders:
+Или удалите границы:
 
 <Example class="bd-example-border-utils" code={`<span class="border border-0"></span>
 <span class="border border-top-0"></span>
@@ -30,13 +30,13 @@ Or remove borders:
 <span class="border border-bottom-0"></span>
 <span class="border border-start-0"></span>`} />
 
-## Color
+## Цвет
 
 <Callout>
-Border utilities like `.border-*` that generated from our original `$theme-colors` Sass map don’t yet respond to color modes, however, any `.border-*-subtle` utility will. This will be resolved in v6.
+Утилиты границ, такие как `.border-*`, которые сгенерированы из нашей оригинальной карты Sass `$theme-colors`, пока не реагируют на режимы цвета, однако любая утилита `.border-*-subtle` будет. Это будет решено в v6.
 </Callout>
 
-Change the border color using utilities built on our theme colors.
+Измените цвет границы, используя утилиты, построенные на наших тематических цветах.
 
 <Example class="bd-example-border-utils" code={[
   ...getData('theme-colors').map((themeColor) => `<span class="border border-${themeColor.name}"></span>
@@ -45,30 +45,30 @@ Change the border color using utilities built on our theme colors.
 <span class="border border-white"></span>`
 ]} />
 
-Or modify the default `border-color` of a component:
+Или измените `border-color` по умолчанию компонента:
 
 <Example code={`<div class="mb-4">
-    <label for="exampleFormControlInput1" class="form-label">Email address</label>
+    <label for="exampleFormControlInput1" class="form-label">Адрес электронной почты</label>
     <input type="email" class="form-control border-success" id="exampleFormControlInput1" placeholder="name@example.com">
   </div>
 
   <div class="h4 pb-2 mb-4 text-danger border-bottom border-danger">
-    Dangerous heading
+    Опасный заголовок
   </div>
 
   <div class="p-3 bg-info bg-opacity-10 border border-info border-start-0 rounded-end">
-    Changing border color and width
+    Изменение цвета и ширины границы
   </div>`} />
 
-## Opacity
+## Непрозрачность
 
 <AddedIn version="5.2.0" />
 
-Bootstrap `border-{color}` utilities are generated with Sass using CSS variables. This allows for real-time color changes without compilation and dynamic alpha transparency changes.
+Утилиты Bootstrap `border-{color}` генерируются с Sass с использованием CSS-переменных. Это позволяет изменять цвета в реальном времени без компиляции и динамически изменять альфа-прозрачность.
 
-### How it works
+### Как это работает
 
-Consider our default `.border-success` utility.
+Рассмотрим нашу утилиту `.border-success` по умолчанию.
 
 ```css
 .border-success {
@@ -77,16 +77,16 @@ Consider our default `.border-success` utility.
 }
 ```
 
-We use an RGB version of our `--bs-success` (with the value of `25, 135, 84`) CSS variable and attached a second CSS variable, `--bs-border-opacity`, for the alpha transparency (with a default value `1` thanks to a local CSS variable). That means anytime you use `.border-success` now, your computed `color` value is `rgba(25, 135, 84, 1)`. The local CSS variable inside each `.border-*` class avoids inheritance issues so nested instances of the utilities don’t automatically have a modified alpha transparency.
+Мы используем RGB-версию нашей CSS-переменной `--bs-success` (со значением `25, 135, 84`) и прикрепляем вторую CSS-переменную `--bs-border-opacity` для альфа-прозрачности (со значением по умолчанию `1` благодаря локальной CSS-переменной). Это означает, что каждый раз, когда вы используете `.border-success`, ваше вычисленное значение `color` составляет `rgba(25, 135, 84, 1)`. Локальная CSS-переменная внутри каждого класса `.border-*` избегает проблем наследования, поэтому вложенные экземпляры утилит не имеют автоматически измененную альфа-прозрачность.
 
-### Example
+### Пример
 
-To change that opacity, override `--bs-border-opacity` via custom styles or inline styles.
+Чтобы изменить эту непрозрачность, переопределите `--bs-border-opacity` через пользовательские стили или встроенные стили.
 
 <Example code={`<div class="border border-success p-2 mb-2">This is default success border</div>
 <div class="border border-success p-2" style="--bs-border-opacity: .5;">This is 50% opacity success border</div>`} />
 
-Or, choose from any of the `.border-opacity` utilities:
+Или выберите из любой из утилит `.border-opacity`:
 
 <Example code={`<div class="border border-success p-2 mb-2">This is default success border</div>
 <div class="border border-success p-2 mb-2 border-opacity-75">This is 75% opacity success border</div>
@@ -94,7 +94,7 @@ Or, choose from any of the `.border-opacity` utilities:
 <div class="border border-success p-2 mb-2 border-opacity-25">This is 25% opacity success border</div>
 <div class="border border-success p-2 border-opacity-10">This is 10% opacity success border</div>`} />
 
-## Width
+## Ширина
 
 <Example class="bd-example-border-utils" code={`<span class="border border-1"></span>
 <span class="border border-2"></span>
@@ -102,9 +102,9 @@ Or, choose from any of the `.border-opacity` utilities:
 <span class="border border-4"></span>
 <span class="border border-5"></span>`} />
 
-## Radius
+## Радиус
 
-Add classes to an element to easily round its corners.
+Добавьте классы к элементу, чтобы легко скруглить его углы.
 
 <Example class="bd-example-rounded-utils" code={`<Placeholder width="75" height="75" class="rounded" title="Example rounded image" />
 <Placeholder width="75" height="75" class="rounded-top" title="Example top rounded image" />
@@ -112,9 +112,9 @@ Add classes to an element to easily round its corners.
 <Placeholder width="75" height="75" class="rounded-bottom" title="Example bottom rounded image" />
 <Placeholder width="75" height="75" class="rounded-start" title="Example left rounded image" />`} />
 
-### Sizes
+### Размеры
 
-Use the scaling classes for larger or smaller rounded corners. Sizes range from `0` to `5` including `circle` and `pill`, and can be configured by modifying the utilities API.
+Используйте масштабируемые классы для больших или меньших скругленных углов. Размеры варьируются от `0` до `5`, включая `circle` и `pill`, и могут быть настроены путем изменения API утилит.
 
 <Example class="bd-example-rounded-utils" code={`<Placeholder width="75" height="75" class="rounded-0" title="Example non-rounded image" />
 <Placeholder width="75" height="75" class="rounded-1" title="Example small rounded image" />
@@ -133,39 +133,39 @@ Use the scaling classes for larger or smaller rounded corners. Sizes range from 
 
 ## CSS
 
-### Variables
+### Переменные
 
 <AddedIn version="5.2.0" />
 
 <ScssDocs name="root-border-var" file="scss/_root.scss" />
 
-### Sass variables
+### Sass переменные
 
 <ScssDocs name="border-variables" file="scss/_variables.scss" />
 
 <ScssDocs name="border-radius-variables" file="scss/_variables.scss" />
 
-Variables for setting `border-color` in `.border-*-subtle` utilities in light and dark mode:
+Переменные для установки `border-color` в утилитах `.border-*-subtle` в светлом и темном режиме:
 
 <ScssDocs name="theme-border-subtle-variables" file="scss/_variables.scss" />
 
 <ScssDocs name="theme-border-subtle-dark-variables" file="scss/_variables-dark.scss" />
 
-### Sass maps
+### Карты Sass
 
-Color mode adaptive border colors are also available as a Sass map:
+Адаптивные к цветовому режиму цвета границ также доступны как карта Sass:
 
 <ScssDocs name="theme-border-subtle-map" file="scss/_maps.scss" />
 
 <ScssDocs name="theme-border-subtle-dark-map" file="scss/_maps.scss" />
 
-### Sass mixins
+### Sass миксины
 
 <ScssDocs name="border-radius-mixins" file="scss/mixins/_border-radius.scss" />
 
-### Sass utilities API
+### API утилит Sass
 
-Border utilities are declared in our utilities API in `scss/_utilities.scss`. [Learn how to use the utilities API.]([[docsref:/utilities/api#using-the-api]])
+Утилиты границ объявлены в нашем API утилит в `scss/_utilities.scss`. [Узнайте, как использовать API утилит.]([[docsref:/utilities/api#using-the-api]])
 
 <ScssDocs name="utils-borders" file="scss/_utilities.scss" />
 

@@ -1,15 +1,15 @@
 ---
-title: Vertical alignment
-description: Easily change the vertical alignment of inline, inline-block, inline-table, and table cell elements.
+title: Вертикальное выравнивание
+description: Легко измените вертикальное выравнивание встроенных, встроенно-блочных, встроенно-табличных элементов и ячеек таблицы.
 ---
 
-Change the alignment of elements with the [`vertical-alignment`](https://developer.mozilla.org/en-US/docs/Web/CSS/vertical-align) utilities. Please note that vertical-align only affects inline, inline-block, inline-table, and table cell elements.
+Измените выравнивание элементов с помощью утилит [`vertical-alignment`](https://developer.mozilla.org/en-US/docs/Web/CSS/vertical-align). Обратите внимание, что vertical-align влияет только на встроенные, встроенно-блочные, встроенно-табличные элементы и ячейки таблицы.
 
-Choose from `.align-baseline`, `.align-top`, `.align-middle`, `.align-bottom`, `.align-text-bottom`, and `.align-text-top` as needed.
+Выберите из `.align-baseline`, `.align-top`, `.align-middle`, `.align-bottom`, `.align-text-bottom` и `.align-text-top` по мере необходимости.
 
-To vertically center non-inline content (like `<div>`s and more), use our [flex box utilities]([[docsref:/utilities/flex#align-items]]).
+Чтобы вертикально центрировать невстроенное содержимое (например, `<div>` и другие), используйте наши [утилиты flex box]([[docsref:/utilities/flex#align-items]]).
 
-With inline elements:
+Со встроенными элементами:
 
 <Example code={`<span class="align-baseline">baseline</span>
 <span class="align-top">top</span>
@@ -18,7 +18,7 @@ With inline elements:
 <span class="align-text-top">text-top</span>
 <span class="align-text-bottom">text-bottom</span>`} />
 
-With table cells:
+С ячейками таблицы:
 
 <Example code={`<table style="height: 100px;">
     <tbody>
@@ -35,8 +35,8 @@ With table cells:
 
 ## CSS
 
-### Sass utilities API
+### Sass API утилит
 
-Vertical align utilities are declared in our utilities API in `scss/_utilities.scss`. [Learn how to use the utilities API.]([[docsref:/utilities/api#using-the-api]])
+Утилиты вертикального выравнивания объявлены в нашем API утилит в `scss/_utilities.scss`. [Узнайте, как использовать API утилит.]([[docsref:/utilities/api#using-the-api]])
 
 <ScssDocs name="utils-vertical-align" file="scss/_utilities.scss" />
