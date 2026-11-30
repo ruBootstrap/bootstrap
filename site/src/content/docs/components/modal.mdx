@@ -525,7 +525,7 @@ myModal.addEventListener('shown.bs.modal', () => {
 
 ## Опциональные размеры
 
-Модальные окна имеют три опциональных размера, доступных через модификаторы классов, размещаемые на `.modal-dialog`. Эти размеры активируются на определенных точках перехода для избегания горизонтальных полос прокрутки на узких экранах.
+Модальные окна имеют четыре опциональных размера, доступных через модификаторы классов, размещаемые на `.modal-dialog`. Эти размеры активируются на определенных точках перехода для избегания горизонтальных полос прокрутки на узких экранах.
 
 <BsTable>
 | Размер | Класс | Максимальная ширина модального окна
@@ -534,19 +534,36 @@ myModal.addEventListener('shown.bs.modal', () => {
 | По умолчанию | <span class="text-body-secondary">None</span> | `500px` |
 | Большой | `.modal-lg` | `800px` |
 | Очень большой | `.modal-xl` | `1140px` |
+| Очень-очень большой | `.modal-xxl` | `1320px` |
 </BsTable>
 
 Нашем модальном окне по умолчанию без модификатора класса приходится на "средний" размер модального окна.
 
-<Example showMarkup={false} code={`<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalXl">Очень большое модальное окно</button>
+<Example showMarkup={false} code={`<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalXxl">Очень-очень большое модальное окно</button>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalXl">Очень большое модальное окно</button>
   <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalLg">Большое модальное окно</button>
   <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalSm">Маленькое модальное окно</button>`} />
 
 ```html
+<div class="modal-dialog modal-xxl">...</div>
 <div class="modal-dialog modal-xl">...</div>
 <div class="modal-dialog modal-lg">...</div>
 <div class="modal-dialog modal-sm">...</div>
 ```
+
+<div class="modal fade" id="exampleModalXxl" tabindex="-1" aria-labelledby="exampleModalXxlLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xxl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-4" id="exampleModalXxlLabel">Очень-очень большое модальное окно</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body">
+        ...
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="modal fade" id="exampleModalXl" tabindex="-1" aria-labelledby="exampleModalXlLabel" aria-hidden="true">
   <div class="modal-dialog modal-xl">

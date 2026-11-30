@@ -324,8 +324,6 @@ toc: true
 
 - Добавлена поддержка [полосатых столбцов]([[docsref:/content/tables#striped-columns]]) для таблиц через новый класс `.table-striped-columns`.
 
-Полный список изменений [смотрите в проекте версии 5.2.0 на GitHub](https://github.com/twbs/bootstrap/projects/32).
-
 ## v5.1.0
 
 <hr class="mb-4"/>
@@ -362,7 +360,7 @@ toc: true
 
 - Удален jQuery.
 - Обновлен с Popper v1.x до Popper v2.x.
-- Заменен Libsass на Dart Sass в качестве нашего компилятора Sass, учитывая, что Libsass устарел.
+- Заменен LibSass на Dart Sass в качестве нашего компилятора Sass, учитывая, что Libsass устарел.
 - Мигрировал с Jekyll на Hugo для создания нашей документации.
 
 ### Поддержка браузера
@@ -603,7 +601,7 @@ toc: true
 
 - Выпадающие меню теперь имеют атрибут `data-bs-popper="static"`, установленный, когда позиционирование выпадающего списка статично, или выпадающий список находится в навигационной панели. Это добавляется нашим JavaScript и помогает нам использовать пользовательские стили позиционирования без вмешательства в позиционирование Popper.
 
-- <span class="badge text-bg-danger">Важное изменение</span> Исключена опция `flip` для плагина раскрывающегося списка в пользу собственной конфигурации Popper. Теперь вы можете отключить поведение переворачивания, передав пустой массив для параметра [`fallbackPlacements`](https://popper.js.org/docs/v2/modifiers/flip/#fallbackplacements) в [flip](https://popper.js.org/docs/v2/modifiers/flip/) модификатор.
+- <span class="badge text-bg-danger">Важное изменение</span> Исключена опция `flip` для плагина раскрывающегося списка в пользу собственной конфигурации Popper. Теперь вы можете отключить поведение переворачивания, передав пустой массив для параметра [`fallbackPlacements`](https://github.com/floating-ui/popper-docs/blob/main/docs/v2/modifiers/flip.md/#fallbackplacements) в [flip](https://github.com/floating-ui/popper-docs/blob/main/docs/v2/modifiers/flip.md/) модификатор.
 
 - Выпадающие меню теперь могут быть кликабельными с новой опцией `autoClose` для обработки [поведения автоматического закрытия]([[docsref:/components/dropdowns#auto-close-behavior]]). Вы можете использовать эту опцию, чтобы принимать клик внутри или снаружи выпадающего меню, чтобы сделать его интерактивным.
 
@@ -696,7 +694,7 @@ toc: true
 
 - Добавлен `.d-grid` для отображения утилит и новые утилиты `gap` (`.gap`) для макетов CSS Grid и flexbox.
 
-- <span class="badge text-bg-danger">Важное изменение</span> Удалены `.rounded-sm` и `rounded-lg`, а также введена новая шкала классов от `.rounded-0` до `.rounded-3`. [Смотрите #31687](https://github.com/twbs/bootstrap/pull/31687).
+- <span class="badge text-bg-danger">Важное изменение</span> Удалены `.rounded-sm` и `.rounded-lg`, а также введена новая шкала классов от `.rounded-0` до `.rounded-3`. [Смотрите #31687](https://github.com/twbs/bootstrap/pull/31687).
 
 - Добавлены новые утилиты `line-height`: `.lh-1`, `.lh-sm`, `.lh-base` и `.lh-lg`. Смотрите [здесь]([[docsref:/utilities/text#line-height]]).
 

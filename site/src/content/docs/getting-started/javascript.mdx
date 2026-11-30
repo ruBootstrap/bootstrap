@@ -20,8 +20,8 @@ toc: true
   <Callout>
   **Попробуйте сами!** Скачайте исходный код и рабочее демо для использования Bootstrap с React, Next.js и React Bootstrap из [репозитория twbs/examples](https://github.com/twbs/examples/tree/main/react-nextjs). Вы также можете [открыть пример в StackBlitz](https://stackblitz.com/github/twbs/examples/tree/main/react-nextjs?file=src%2Fpages%2Findex.tsx).
   </Callout>
-- Vue: [BootstrapVue](https://bootstrap-vue.org/) (Bootstrap 4)
-- Vue 3: [BootstrapVueNext](https://bootstrap-vue-next.github.io/bootstrap-vue-next/) (Bootstrap 5, в настоящее время в альфа-версии)
+- Vue 2: [BootstrapVue](https://bootstrap-vue.org/) (Bootstrap 4)
+- Vue 3: [BootstrapVueNext](https://bootstrap-vue-next.github.io/bootstrap-vue-next/) (Bootstrap 5)
 - Angular: [ng-bootstrap](https://ng-bootstrap.github.io/) or [ngx-bootstrap](https://valor-software.com/ngx-bootstrap)
 
 ## Использование Bootstrap как модуля
@@ -90,7 +90,7 @@ Uncaught TypeError: Failed to resolve module specifier "@popperjs/core". Relativ
 
 Некоторые плагины и CSS-компоненты зависят от других плагинов. Если вы включаете плагины отдельно, обязательно проверьте эти зависимости в документации.
 
-Наши выпадающие списки, поповеры и подсказки также зависят от [Popper](https://popper.js.org/docs/v2/).
+Наши выпадающие списки, поповеры и подсказки также зависят от [Popper](https://github.com/floating-ui/popper-docs/blob/main/docs/v2/index.md).
 
 ## Атрибуты данных
 
@@ -109,9 +109,9 @@ Bootstrap предоставляет пользовательские событ
 Все события в форме инфинитива предоставляют функциональность [`preventDefault()`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault). Это обеспечивает возможность остановить выполнение действия до его начала. Возвращение false из обработчика событий также автоматически вызовет `preventDefault()`.
 
 ```js
-const myModal = document.querySelector('#myModal')
+const myModalEl = document.querySelector('#myModal')
 
-myModal.addEventListener('show.bs.modal', event => {
+myModalEl.addEventListener('show.bs.modal', event => {
   return event.preventDefault() // stops modal from being shown
 })
 ```
@@ -186,10 +186,12 @@ carousel.to('2') // !! Will be ignored, as the transition to the slide 1 is not 
 Хотя может показаться правильным использовать метод `dispose` сразу после `hide()`, это приведет к неправильным результатам. Вот пример проблемного использования:
 
 ```js
-const myModal = document.querySelector('#myModal')
+const myModalEl = document.querySelector('#myModal')
+const myModal = bootstrap.Modal.getInstance(myModalEl)
+
 myModal.hide() // it is asynchronous
 
-myModal.addEventListener('shown.bs.hidden', event => {
+myModalEl.addEventListener('hidden.bs.modal', event => {
   myModal.dispose()
 })
 ```

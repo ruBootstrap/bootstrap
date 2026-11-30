@@ -14,6 +14,53 @@ import { getData } from '@libs/data'
 
 <Table class="table" simplified={false} />
 
+### Таблицы в скругленных контейнерах
+
+По умолчанию фон ячеек таблицы непрозрачный. Если таблица находится внутри родителя со скругленными углами, фон ячеек может перекрывать скругление родителя. Добавьте родителю [утилиту `.overflow-auto`]([[docsref:/utilities/overflow]]), чтобы его скругленные углы обрезали таблицу. Это также позволит таблице прокручиваться, если она станет шире своего контейнера.
+
+<Example code={`<div class="border rounded-3 overflow-auto">
+  <table class="table table-striped mb-0">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">First</th>
+        <th scope="col">Last</th>
+        <th scope="col">Handle</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">1</th>
+        <td>Mark</td>
+        <td>Otto</td>
+        <td>@mdo</td>
+      </tr>
+      <tr>
+        <th scope="row">2</th>
+        <td>Jacob</td>
+        <td>Thornton</td>
+        <td>@fat</td>
+      </tr>
+      <tr>
+        <th scope="row">3</th>
+        <td>John</td>
+        <td>Doe</td>
+        <td>@social</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`} />
+
+Для простой таблицы вместо этого можно использовать `--bs-table-bg: transparent`, чтобы сквозь нее был виден фон родителя. Таблицам с акцентами, например полосатым или с подсветкой при наведении, все равно нужна утилита overflow, потому что их акцентный фон может перекрывать скругленные углы.
+
+```html
+<div class="border rounded-3 bg-body">
+  <table class="table mb-0" style="--bs-table-bg: transparent;">
+    <!-- ... -->
+  </table>
+</div>
+```
+
 ## Варианты
 
 Используйте контекстные классы для окрашивания таблиц, строк таблиц или отдельных ячеек.
@@ -52,7 +99,7 @@ import { getData } from '@libs/data'
 
 <Code code={[
   `<!-- On tables -->`,
-  ...getData('theme-colors').map((themeColor) => `<table class="table-${themeColor.name}">...</table>`),
+  ...getData('theme-colors').map((themeColor) => `<table class="table table-${themeColor.name}">...</table>`),
   `
 <!-- On rows -->`,
   ...getData('theme-colors').map((themeColor) => `<tr class="table-${themeColor.name}">...</tr>`),

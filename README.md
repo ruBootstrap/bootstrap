@@ -41,12 +41,12 @@
 
 Доступно несколько вариантов быстрого запуска:
 
-- [Скачать последний релиз](https://github.com/twbs/bootstrap/archive/v5.3.8.zip)
+- [Скачать последний релиз](https://github.com/twbs/bootstrap/archive/v5.3.9.zip)
 - Клонировать репозиторий: `git clone https://github.com/twbs/bootstrap.git`
-- Установить через [npm](https://www.npmjs.com/): `npm install bootstrap@v5.3.8`
-- Установить через [yarn](https://yarnpkg.com/): `yarn add bootstrap@v5.3.8`
-- Установить через [Bun](https://bun.sh/): `bun add bootstrap@v5.3.8`
-- Установить через [Composer](https://getcomposer.org/): `composer require twbs/bootstrap:5.3.8`
+- Установить через [npm](https://www.npmjs.com/): `npm install bootstrap@v5.3.9`
+- Установить через [yarn](https://yarnpkg.com/): `yarn add bootstrap@v5.3.9`
+- Установить через [Bun](https://bun.sh/): `bun add bootstrap@v5.3.9`
+- Установить через [Composer](https://getcomposer.org/): `composer require twbs/bootstrap:5.3.9`
 - Установить через [NuGet](https://www.nuget.org/): CSS: `Install-Package bootstrap` Sass: `Install-Package bootstrap.sass`
 
 Прочитайте [страницу начала работы](https://getbootstrap.com/docs/5.3/getting-started/introduction/) для получения информации о содержимом фреймворка, шаблонах, примерах и многом другом.
@@ -231,4 +231,4 @@ Get updates on Bootstrap’s development and chat with the project maintainers a
 
 ## Авторское право и лицензия
 
-Авторские права на код и документацию 2011-2025 принадлежат [Авторам Bootstrap](https://github.com/twbs/bootstrap/graphs/contributors). Код выпущен под [Лицензией MIT](https://github.com/twbs/bootstrap/blob/main/LICENSE). Документация выпущена под [Creative Commons](https://creativecommons.org/licenses/by/3.0/).
+Авторские права на код и документацию 2011-2026 принадлежат [Авторам Bootstrap](https://github.com/twbs/bootstrap/graphs/contributors). Код выпущен под [Лицензией MIT](https://github.com/twbs/bootstrap/blob/main/LICENSE). Документация выпущена под [Creative Commons](https://creativecommons.org/licenses/by/3.0/).
