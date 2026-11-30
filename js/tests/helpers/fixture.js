@@ -27,16 +27,6 @@ export const createEvent = (eventName, parameters = {}) => {
   return new Event(eventName, parameters)
 }
 
-export const jQueryMock = {
-  elements: undefined,
-  fn: {},
-  each(fn) {
-    for (const element of this.elements) {
-      fn.call(element)
-    }
-  }
-}
-
 export const clearBodyAndDocument = () => {
   const attributes = ['data-bs-padding-right', 'style']
 
@@ -44,4 +34,11 @@ export const clearBodyAndDocument = () => {
     document.documentElement.removeAttribute(attribute)
     document.body.removeAttribute(attribute)
   }
+}
+
+export const clickBackdrop = element => {
+  const { top } = element.getBoundingClientRect()
+  const position = { clientY: Math.floor(top) - 10, detail: 1 }
+  element.dispatchEvent(new PointerEvent('pointerdown', position))
+  element.dispatchEvent(new MouseEvent('click', position))
 }

@@ -2,32 +2,38 @@
 title: Cards
 description: Bootstrap’s cards provide a flexible and extensible content container with multiple variants and options.
 toc: true
+css_layer: components
+css_media: container
 ---
 
 import { getData } from '@libs/data'
 
-## About
+Cards are flexible and extensible content containers with support for headers and footers, a wide variety of content, contextual background colors, and additional display options. **Cards have no fixed width to start**, so they’ll naturally fill the width of their parent element, or slot into your grid columns.
 
-A **card** is a flexible and extensible content container. It includes options for headers and footers, a wide variety of content, contextual background colors, and powerful display options. If you’re familiar with Bootstrap 3, cards replace our old panels, wells, and thumbnails. Similar functionality to those components is available as modifier classes for cards.
-
-## Example
-
-Cards are built with as little markup and styles as possible, but still manage to deliver a ton of control and customization. Built with flexbox, they offer easy alignment and mix well with other Bootstrap components. They have no `margin` by default, so use [spacing utilities]([[docsref:/utilities/spacing]]) as needed.
-
-Below is an example of a basic card with mixed content and a fixed width. Cards have no fixed width to start, so they’ll naturally fill the full width of its parent element. This is easily customized with our various [sizing options](#sizing).
-
-<Example code={`<div class="card" style="width: 18rem;">
+<Example code={`<section class="card" style="max-width: 320px">
     <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
     <div class="card-body">
-      <h5 class="card-title">Card title</h5>
+      <h4 class="card-title">Card title</h4>
       <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <a href="#" class="btn-solid theme-primary">Go somewhere</a>
     </div>
-  </div>`} />
+  </section>`} />
+
+## How it works
+
+Cards are built with as little markup and styles as possible, but still manage to deliver a ton of control and customization.
+
+- Cards are flexbox containers, so they offer easy alignment via [flexbox utilities]([[docsref:/utilities/flex]]) and [grid column classes]([[docsref:/layout/grid#column-classes]]).
+
+- `.card` has no default padding, you need `.card-body` for that. Use it as a modifier class or a child element alongside headers, footers, images, and more. This allows greater flexibility with the least amount of overhead.
+
+- Cards have no `margin` by default. Use [margin utilities]([[docsref:/utilities/margin]]) or [gap utilities]([[docsref:/utilities/gap]]) as needed.
+
+- Cards can contain text, images, lists, and most other HTML.
+
+- Choose semantic HTML that fits the content. We use `<div>`s for simplicity's sake in our documentation, but you can also use  `<section>`, `<article>`, etc.
 
 ## Content types
-
-Cards support a wide variety of content, including images, text, list groups, links, and more. Below are examples of what’s supported.
 
 ### Body
 
@@ -39,50 +45,76 @@ The building block of a card is the `.card-body`. Use it whenever you need a pad
     </div>
   </div>`} />
 
+For simple cards, you can use the `.card-body` class directly on the card element.
+
+<Example code={`<div class="card card-body">
+    This is some text within a card body.
+  </div>`} />
+
 ### Titles, text, and links
 
-Card titles are used by adding `.card-title` to a `<h*>` tag. In the same way, links are added and placed next to each other by adding `.card-link` to an `<a>` tag.
+Card bodies arrange their direct children in a column and apply a consistent gap, so titles and text need no styles of their own. Use these optional classes as content hooks.
 
-Subtitles are used by adding a `.card-subtitle` to a `<h*>` tag. If the `.card-title` and the `.card-subtitle` items are placed in a `.card-body` item, the card title and subtitle are aligned nicely.
+- For a title, use `.card-title`.
+- For a subtitle, use `.card-subtitle`. It reduces the gap above the subtitle.
+- For text, use `.card-text`.
 
-<Example code={`<div class="card" style="width: 18rem;">
+Use type and color utilities as needed. A color utility on `.card-subtitle` overrides `--card-subtitle-color`. Links need no card-specific class.
+
+<Example code={`<div class="card" style="max-width: 320px;">
     <div class="card-body">
-      <h5 class="card-title">Card title</h5>
-      <h6 class="card-subtitle mb-2 text-body-secondary">Card subtitle</h6>
+      <h4 class="card-title">Example card title</h4>
+      <p class="card-subtitle fg-3">With a card subtitle</p>
       <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-      <a href="#" class="card-link">Card link</a>
-      <a href="#" class="card-link">Another link</a>
+      <a href="#">Card link</a>
     </div>
   </div>`} />
 
 ### Images
 
-`.card-img-top` and `.card-img-bottom` respectively set the top and bottom corners rounded to match the card’s borders. With `.card-text`, text can be added to the card. Text within `.card-text` can also be styled with the standard HTML tags.
+Place images anywhere in a card and style as you like.
 
 <Example code={`<div class="card" style="width: 18rem;">
+    <div class="card-body">
+      <Placeholder width="100%" text="Image cap" class="card-img" />
+      <h5 class="mt-2 mb-0">Image within the body</h5>
+      <p class="card-text fg-2">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+      <small class="fg-3">Last updated 3 mins ago</small>
+    </div>
+  </div>`} />
+
+Use `.card-img-top` and `.card-img-bottom` to round the top and bottom corners of the image.
+
+<Example class="d-flex gap-3 flex-wrap" code={`<div class="card" style="width: 18rem;">
     <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
     <div class="card-body">
       <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
     </div>
+  </div>
+  <div class="card" style="width: 18rem;">
+    <div class="card-body">
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+    </div>
+    <Placeholder width="100%" height="180" class="card-img-bottom" text="Image cap" />
   </div>`} />
 
 ### List groups
 
-Create lists of content in a card with a flush list group.
+When your card only contains a list group—no header, footer, or body—use a `.list-group` on its own. A card already draws an outer border, so a default list group inside a card would double that border.
 
-<Example code={`<div class="card" style="width: 18rem;">
-    <ul class="list-group list-group-flush">
-      <li class="list-group-item">An item</li>
-      <li class="list-group-item">A second item</li>
-      <li class="list-group-item">A third item</li>
-    </ul>
-  </div>`} />
+<Example code={`<ul class="list-group" style="width: 18rem;">
+    <li class="list-group-item">An item</li>
+    <li class="list-group-item">A second item</li>
+    <li class="list-group-item">A third item</li>
+  </ul>`} />
+
+When you mix a list group with other card sub-components, add `.list-group-flush` to drop the list’s own outer border.
 
 <Example code={`<div class="card" style="width: 18rem;">
     <div class="card-header">
       Featured
     </div>
-    <ul class="list-group list-group-flush">
+    <ul class="list-group list-group-flush"><!-- [!code highlight] -->
       <li class="list-group-item">An item</li>
       <li class="list-group-item">A second item</li>
       <li class="list-group-item">A third item</li>
@@ -90,7 +122,7 @@ Create lists of content in a card with a flush list group.
   </div>`} />
 
 <Example code={`<div class="card" style="width: 18rem;">
-    <ul class="list-group list-group-flush">
+    <ul class="list-group list-group-flush"><!-- [!code highlight] -->
       <li class="list-group-item">An item</li>
       <li class="list-group-item">A second item</li>
       <li class="list-group-item">A third item</li>
@@ -107,7 +139,7 @@ Mix and match multiple content types to create the card you need, or throw every
 <Example code={`<div class="card" style="width: 18rem;">
     <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
     <div class="card-body">
-      <h5 class="card-title">Card title</h5>
+      <h4 class="card-title">Card title</h4>
       <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
     </div>
     <ul class="list-group list-group-flush">
@@ -115,9 +147,9 @@ Mix and match multiple content types to create the card you need, or throw every
       <li class="list-group-item">A second item</li>
       <li class="list-group-item">A third item</li>
     </ul>
-    <div class="card-body">
-      <a href="#" class="card-link">Card link</a>
-      <a href="#" class="card-link">Another link</a>
+    <div class="card-body flex-row gap-4">
+      <a href="#">Card link</a>
+      <a href="#">Another link</a>
     </div>
   </div>`} />
 
@@ -130,9 +162,9 @@ Add an optional header and/or footer within a card.
       Featured
     </div>
     <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
+      <h4 class="card-title">Special title treatment</h4>
       <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <a href="#" class="btn-solid theme-primary">Go somewhere</a>
     </div>
   </div>`} />
 
@@ -141,9 +173,9 @@ Card headers can be styled by adding `.card-header` to `<h*>` elements.
 <Example code={`<div class="card">
     <h5 class="card-header">Featured</h5>
     <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
+      <h4 class="card-title">Special title treatment</h4>
       <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <a href="#" class="btn-solid theme-primary">Go somewhere</a>
     </div>
   </div>`} />
 
@@ -163,112 +195,84 @@ Card headers can be styled by adding `.card-header` to `<h*>` elements.
     </div>
   </div>`} />
 
-<Example code={`<div class="card text-center">
+<Example code={`<div class="card text-center"><!-- [!code highlight] -->
     <div class="card-header">
       Featured
     </div>
     <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
+      <h4 class="card-title">Special title treatment</h4>
       <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <a href="#" class="btn-solid theme-primary mx-auto">Go somewhere</a><!-- [!code highlight] -->
     </div>
-    <div class="card-footer text-body-secondary">
+    <div class="card-footer fg-2">
       2 days ago
     </div>
   </div>`} />
 
-## Sizing
+## Width
 
 Cards assume no specific `width` to start, so they’ll be 100% wide unless otherwise stated. You can change this as needed with custom CSS, grid classes, grid Sass mixins, or utilities.
 
-### Using grid markup
+### Grid
 
 Using the grid, wrap cards in columns and rows as needed.
 
 <Example code={`<div class="row">
-    <div class="col-sm-6 mb-3 mb-sm-0">
+    <div class="sm:col-6 mb-3 sm:mb-0">
       <div class="card">
         <div class="card-body">
-          <h5 class="card-title">Special title treatment</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-          <a href="#" class="btn btn-primary">Go somewhere</a>
+          <a href="#" class="btn-solid theme-primary">Go somewhere</a>
         </div>
       </div>
     </div>
-    <div class="col-sm-6">
+    <div class="sm:col-6">
       <div class="card">
         <div class="card-body">
-          <h5 class="card-title">Special title treatment</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-          <a href="#" class="btn btn-primary">Go somewhere</a>
+          <a href="#" class="btn-solid theme-primary">Go somewhere</a>
         </div>
       </div>
     </div>
   </div>`} />
 
-### Using utilities
+### Utilities
 
-Use our handful of [available sizing utilities]([[docsref:/utilities/sizing]]) to quickly set a card’s width.
+Use our handful of [available sizing utilities]([[docsref:/utilities/width]]) to quickly set a card’s width.
 
 <Example code={`<div class="card w-75 mb-3">
     <div class="card-body">
-      <h5 class="card-title">Card title</h5>
+      <h4 class="card-title">Card title</h4>
       <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Button</a>
+      <a href="#" class="btn-solid theme-primary">Button</a>
     </div>
   </div>
 
   <div class="card w-50">
     <div class="card-body">
-      <h5 class="card-title">Card title</h5>
+      <h4 class="card-title">Card title</h4>
       <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Button</a>
+      <a href="#" class="btn-solid theme-primary">Button</a>
     </div>
   </div>`} />
 
-### Using custom CSS
+### Custom CSS
 
 Use custom CSS in your stylesheets or as inline styles to set a width.
 
 <Example code={`<div class="card" style="width: 18rem;">
     <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
+      <h4 class="card-title">Card title</h4>
       <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
-    </div>
-  </div>`} />
-
-## Text alignment
-
-You can quickly change the text alignment of any card—in its entirety or specific parts—with our [text align classes]([[docsref:/utilities/text#text-alignment]]).
-
-<Example code={`<div class="card mb-3" style="width: 18rem;">
-    <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
-      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
-    </div>
-  </div>
-
-  <div class="card text-center mb-3" style="width: 18rem;">
-    <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
-      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
-    </div>
-  </div>
-
-  <div class="card text-end" style="width: 18rem;">
-    <div class="card-body">
-      <h5 class="card-title">Special title treatment</h5>
-      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <a href="#" class="btn-solid theme-primary">Go somewhere</a>
     </div>
   </div>`} />
 
 ## Navigation
 
-Add some navigation to a card’s header (or block) with Bootstrap’s [nav components]([[docsref:/components/navs-tabs]]).
+Add some navigation to a card’s header (or block) with Bootstrap’s [nav components]([[docsref:/components/nav]]).
 
 <Example code={`<div class="card text-center">
     <div class="card-header">
@@ -287,13 +291,15 @@ Add some navigation to a card’s header (or block) with Bootstrap’s [nav comp
     <div class="card-body">
       <h5 class="card-title">Special title treatment</h5>
       <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <a href="#" class="btn-solid theme-primary mx-auto">Go somewhere</a>
     </div>
   </div>`} />
 
+This works with `.nav-pills` as well.
+
 <Example code={`<div class="card text-center">
     <div class="card-header">
-      <ul class="nav nav-pills card-header-pills">
+      <ul class="nav nav-pills">
         <li class="nav-item">
           <a class="nav-link active" href="#">Active</a>
         </li>
@@ -308,7 +314,7 @@ Add some navigation to a card’s header (or block) with Bootstrap’s [nav comp
     <div class="card-body">
       <h5 class="card-title">Special title treatment</h5>
       <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-      <a href="#" class="btn btn-primary">Go somewhere</a>
+      <a href="#" class="btn-solid theme-primary mx-auto">Go somewhere</a>
     </div>
   </div>`} />
 
@@ -323,16 +329,16 @@ Similar to headers and footers, cards can include top and bottom “image caps�
 <Example code={`<div class="card mb-3">
     <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
     <div class="card-body">
-      <h5 class="card-title">Card title</h5>
+      <h4 class="card-title">Card title</h4>
       <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-      <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+      <p class="card-text"><small class="fg-2">Last updated 3 mins ago</small></p>
     </div>
   </div>
   <div class="card">
     <div class="card-body">
-      <h5 class="card-title">Card title</h5>
+      <h4 class="card-title">Card title</h4>
       <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-      <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+      <p class="card-text"><small class="fg-2">Last updated 3 mins ago</small></p>
     </div>
     <Placeholder width="100%" height="180" class="card-img-bottom" text="Image cap" />
   </div>`} />
@@ -341,10 +347,10 @@ Similar to headers and footers, cards can include top and bottom “image caps�
 
 Turn an image into a card background and overlay your card’s text. Depending on the image, you may or may not need additional styles or utilities.
 
-<Example code={`<div class="card text-bg-dark">
+<Example code={`<div class="card theme-inverse">
     <Placeholder width="100%" height="270" class="bd-placeholder-img-lg card-img" text="Card image" />
     <div class="card-img-overlay">
-      <h5 class="card-title">Card title</h5>
+      <h4 class="card-title">Card title</h4>
       <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
       <p class="card-text"><small>Last updated 3 mins ago</small></p>
     </div>
@@ -354,150 +360,162 @@ Turn an image into a card background and overlay your card’s text. Depending o
 Note that content should not be larger than the height of the image. If content is larger than the image the content will be displayed outside the image.
 </Callout>
 
-## Horizontal
+## Card row
 
-Using a combination of grid and utility classes, cards can be made horizontal in a mobile-friendly and responsive way. In the example below, we remove the grid gutters with `.g-0` and use `.col-md-*` classes to make the card horizontal at the `md` breakpoint. Further adjustments may be needed depending on your card content.
+Use the `.card-row` class to make a card horizontal. For image caps, use the `.card-img-start` or `.card-img-end` class to position the image at the (inline) start or end position of the card.
 
-<Example code={`<div class="card mb-3" style="max-width: 540px;">
-    <div class="row g-0">
-      <div class="col-md-4">
-        <Placeholder width="100%" height="250" text="Image" class="img-fluid rounded-start" />
-      </div>
-      <div class="col-md-8">
-        <div class="card-body">
-          <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-          <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
-        </div>
-      </div>
+<Example code={`<div class="card card-row" style="max-width: 540px;">
+    <Placeholder width="100%" height="250" text="Image" class="card-img-start" />
+    <div class="card-body">
+      <h4 class="card-title">Card title</h4>
+      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+      <p class="card-text"><small class="fg-2">Last updated 3 mins ago</small></p>
     </div>
   </div>`} />
 
-## Card styles
+And with the reverse layout:
 
-Cards include various options for customizing their backgrounds, borders, and color.
-
-### Background and color
-
-<AddedIn version="5.2.0" />
-
-Set a `background-color` with contrasting foreground `color` with [our `.text-bg-{color}` helpers]([[docsref:helpers/color-background]]). Previously it was required to manually pair your choice of [`.text-{color}`]([[docsref:/utilities/colors]]) and [`.bg-{color}`]([[docsref:/utilities/background]]) utilities for styling, which you still may use if you prefer.
-
-<Example code={getData('theme-colors').map((themeColor) => `<div class="card text-bg-${themeColor.name} mb-3" style="max-width: 18rem;">
-    <div class="card-header">Header</div>
+<Example code={`<div class="card card-row" style="max-width: 540px;">
     <div class="card-body">
-      <h5 class="card-title">${themeColor.title} card title</h5>
-      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+      <h4 class="card-title">Card title</h4>
+      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+      <p class="card-text"><small class="fg-2">Last updated 3 mins ago</small></p>
     </div>
-  </div>`)} />
+    <Placeholder width="100%" height="250" text="Image" class="card-img-end" />
+  </div>`} />
 
-<Callout name="warning-color-assistive-technologies" />
+## Theme variants
 
-### Border
+Customize cards by using our theme color utilities. By default, cards use `bg` for their background and border colors when applying a theme color. Use `.card-subtle` to swap the background and border colors for a more subtle look.
 
-Use [border utilities]([[docsref:/utilities/borders]]) to change just the `border-color` of a card. Note that you can put `.text-{color}` classes on the parent `.card` or a subset of the card’s contents as shown below.
-
-<Example code={getData('theme-colors').map((themeColor) => `<div class="card border-${themeColor.name} mb-3" style="max-width: 18rem;">
-    <div class="card-header">Header</div>
-    <div class="card-body${themeColor.contrast_color ? '' : ` text-${themeColor.name}`}">
-      <h5 class="card-title">${themeColor.title} card title</h5>
-      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+<Example class="d-grid grid grid-cols-1 md:grid-cols-2 gap-4" code={getData('theme-colors').map((themeColor) => `<div class="card theme-${themeColor.name}">
+    <div class="card-header">${themeColor.title}</div>
+    <div class="card-body">
+      <h4 class="card-title">Card title</h4>
+      <p class="card-text">Card text…</p>
     </div>
-  </div>`)} />
+  </div>`)} customMarkup={getData('theme-colors').map((themeColor) => `<div class="card theme-${themeColor.name}">…</div>`)} />
 
-### Mixins utilities
-
-You can also change the borders on the card header and footer as needed, and even remove their `background-color` with `.bg-transparent`.
-
-<Example code={`<div class="card border-success mb-3" style="max-width: 18rem;">
-    <div class="card-header bg-transparent border-success">Header</div>
-    <div class="card-body text-success">
-      <h5 class="card-title">Success card title</h5>
-      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+<Example class="d-grid grid grid-cols-1 md:grid-cols-2 gap-4" code={getData('theme-colors').map((themeColor) => `<div class="card card-subtle theme-${themeColor.name}">
+    <div class="card-header">${themeColor.title}</div>
+    <div class="card-body">
+      <h4 class="card-title">Card title</h4>
+      <p class="card-text">Card text…</p>
     </div>
-    <div class="card-footer bg-transparent border-success">Footer</div>
+  </div>`)} customMarkup={getData('theme-colors').map((themeColor) => `<div class="card card-subtle theme-${themeColor.name}">…</div>`)} />
+
+## Translucent cards
+
+Add `.card-translucent` to blur and saturate the background of a card. Header and footer backgrounds are also adjusted for a consistent look.
+
+<Example class="bg-black" code={`<div class="card card-translucent" style="width: 18rem;">
+    <div class="card-body">
+      <h4 class="card-title">Translucent card</h4>
+      <p class="card-text">This card has a translucent background with a backdrop blur effect.</p>
+      <a href="#" class="btn-solid theme-primary">Go somewhere</a>
+    </div>
+  </div>`} />
+
+<Example class="bg-black" code={`<div class="card card-translucent" style="width: 18rem;">
+    <div class="card-header">
+      Featured
+    </div>
+    <div class="card-body">
+      <h4 class="card-title">Card with header</h4>
+      <p class="card-text">Headers and footers are also made translucent to maintain a consistent look.</p>
+      <a href="#" class="btn-solid theme-primary">Go somewhere</a>
+    </div>
+    <div class="card-footer fg-2">
+      2 days ago
+    </div>
   </div>`} />
 
 ## Card layout
 
-In addition to styling the content within cards, Bootstrap includes a few options for laying out series of cards. For the time being, **these layout options are not yet responsive**.
+In addition to styling the content within cards, Bootstrap includes a few options for laying out series of cards.
 
 ### Card groups
 
 Use card groups to render cards as a single, attached element with equal width and height columns. Card groups start off stacked and use `display: flex;` to become attached with uniform dimensions starting at the `sm` breakpoint.
 
-<Example code={`<div class="card-group">
+This layout uses [container queries]([[docsref:/layout/breakpoints#container-queries]]), so wrap the card group in a query container—add the `.contains-inline` utility to a parent element—for the row layout to take effect. Without a query container, the cards remain stacked.
+
+<ResizableExample code={`<div class="contains-inline">
+    <div class="card-group">
     <div class="card">
       <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
       <div class="card-body">
-        <h5 class="card-title">Card title</h5>
+        <h4 class="card-title">Card title</h4>
         <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-        <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+        <p class="card-text"><small class="fg-2">Last updated 3 mins ago</small></p>
       </div>
     </div>
     <div class="card">
       <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
       <div class="card-body">
-        <h5 class="card-title">Card title</h5>
+        <h4 class="card-title">Card title</h4>
         <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
-        <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+        <p class="card-text"><small class="fg-2">Last updated 3 mins ago</small></p>
       </div>
     </div>
     <div class="card">
       <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
       <div class="card-body">
-        <h5 class="card-title">Card title</h5>
+        <h4 class="card-title">Card title</h4>
         <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
-        <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+        <p class="card-text"><small class="fg-2">Last updated 3 mins ago</small></p>
       </div>
+    </div>
     </div>
   </div>`} />
 
 When using card groups with footers, their content will automatically line up.
 
-<Example code={`<div class="card-group">
+<Example code={`<div class="contains-inline">
+    <div class="card-group">
     <div class="card">
       <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
       <div class="card-body">
-        <h5 class="card-title">Card title</h5>
+        <h4 class="card-title">Card title</h4>
         <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
       </div>
       <div class="card-footer">
-        <small class="text-body-secondary">Last updated 3 mins ago</small>
+        <small class="fg-2">Last updated 3 mins ago</small>
       </div>
     </div>
     <div class="card">
       <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
       <div class="card-body">
-        <h5 class="card-title">Card title</h5>
+        <h4 class="card-title">Card title</h4>
         <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
       </div>
       <div class="card-footer">
-        <small class="text-body-secondary">Last updated 3 mins ago</small>
+        <small class="fg-2">Last updated 3 mins ago</small>
       </div>
     </div>
     <div class="card">
       <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
       <div class="card-body">
-        <h5 class="card-title">Card title</h5>
+        <h4 class="card-title">Card title</h4>
         <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
       </div>
       <div class="card-footer">
-        <small class="text-body-secondary">Last updated 3 mins ago</small>
+        <small class="fg-2">Last updated 3 mins ago</small>
       </div>
+    </div>
     </div>
   </div>`} />
 
 ### Grid cards
 
-Use the Bootstrap grid system and its [`.row-cols` classes]([[docsref:/layout/grid#row-columns]]) to control how many grid columns (wrapped around your cards) you show per row. For example, here’s `.row-cols-1` laying out the cards on one column, and `.row-cols-md-2` splitting four cards to equal width across multiple rows, from the medium breakpoint up.
+Use the Bootstrap grid system and its [`.row-cols` classes]([[docsref:/layout/grid#row-columns]]) to control how many grid columns (wrapped around your cards) you show per row. For example, here’s `.row-cols-1` laying out the cards on one column, and `.md:row-cols-2` splitting four cards to equal width across multiple rows, from the medium breakpoint up.
 
-<Example code={`<div class="row row-cols-1 row-cols-md-2 g-4">
+<Example code={`<div class="row row-cols-1 md:row-cols-2 g-4">
     <div class="col">
       <div class="card">
         <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
         </div>
       </div>
@@ -506,7 +524,7 @@ Use the Bootstrap grid system and its [`.row-cols` classes]([[docsref:/layout/gr
       <div class="card">
         <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
         </div>
       </div>
@@ -515,7 +533,7 @@ Use the Bootstrap grid system and its [`.row-cols` classes]([[docsref:/layout/gr
       <div class="card">
         <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content.</p>
         </div>
       </div>
@@ -524,7 +542,7 @@ Use the Bootstrap grid system and its [`.row-cols` classes]([[docsref:/layout/gr
       <div class="card">
         <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
         </div>
       </div>
@@ -533,12 +551,12 @@ Use the Bootstrap grid system and its [`.row-cols` classes]([[docsref:/layout/gr
 
 Change it to `.row-cols-3` and you’ll see the fourth card wrap.
 
-<Example code={`<div class="row row-cols-1 row-cols-md-3 g-4">
+<Example code={`<div class="row row-cols-1 md:row-cols-3 g-4">
     <div class="col">
       <div class="card">
         <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
         </div>
       </div>
@@ -547,7 +565,7 @@ Change it to `.row-cols-3` and you’ll see the fourth card wrap.
       <div class="card">
         <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
         </div>
       </div>
@@ -556,7 +574,7 @@ Change it to `.row-cols-3` and you’ll see the fourth card wrap.
       <div class="card">
         <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content.</p>
         </div>
       </div>
@@ -565,7 +583,7 @@ Change it to `.row-cols-3` and you’ll see the fourth card wrap.
       <div class="card">
         <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
         </div>
       </div>
@@ -574,12 +592,12 @@ Change it to `.row-cols-3` and you’ll see the fourth card wrap.
 
 When you need equal height, add `.h-100` to the cards. If you want equal heights by default, you can set `$card-height: 100%` in Sass.
 
-<Example code={`<div class="row row-cols-1 row-cols-md-3 g-4">
+<Example code={`<div class="row row-cols-1 md:row-cols-3 g-4">
     <div class="col">
       <div class="card h-100">
         <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
         </div>
       </div>
@@ -588,7 +606,7 @@ When you need equal height, add `.h-100` to the cards. If you want equal heights
       <div class="card h-100">
         <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">This is a short card.</p>
         </div>
       </div>
@@ -597,7 +615,7 @@ When you need equal height, add `.h-100` to the cards. If you want equal heights
       <div class="card h-100">
         <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content.</p>
         </div>
       </div>
@@ -606,7 +624,7 @@ When you need equal height, add `.h-100` to the cards. If you want equal heights
       <div class="card h-100">
         <Placeholder width="100%" height="140" class="card-img-top" text="Image cap" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
         </div>
       </div>
@@ -615,16 +633,16 @@ When you need equal height, add `.h-100` to the cards. If you want equal heights
 
 Just like with card groups, card footers will automatically line up.
 
-<Example code={`<div class="row row-cols-1 row-cols-md-3 g-4">
+<Example code={`<div class="row row-cols-1 md:row-cols-3 g-4">
     <div class="col">
       <div class="card h-100">
         <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
         </div>
         <div class="card-footer">
-          <small class="text-body-secondary">Last updated 3 mins ago</small>
+          <small class="fg-2">Last updated 3 mins ago</small>
         </div>
       </div>
     </div>
@@ -632,11 +650,11 @@ Just like with card groups, card footers will automatically line up.
       <div class="card h-100">
         <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
         </div>
         <div class="card-footer">
-          <small class="text-body-secondary">Last updated 3 mins ago</small>
+          <small class="fg-2">Last updated 3 mins ago</small>
         </div>
       </div>
     </div>
@@ -644,30 +662,20 @@ Just like with card groups, card footers will automatically line up.
       <div class="card h-100">
         <Placeholder width="100%" height="180" class="card-img-top" text="Image cap" />
         <div class="card-body">
-          <h5 class="card-title">Card title</h5>
+          <h4 class="card-title">Card title</h4>
           <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
         </div>
         <div class="card-footer">
-          <small class="text-body-secondary">Last updated 3 mins ago</small>
+          <small class="fg-2">Last updated 3 mins ago</small>
         </div>
       </div>
     </div>
   </div>`} />
 
-### Masonry
-
-In `v4` we used a CSS-only technique to mimic the behavior of [Masonry](https://masonry.desandro.com/)-like columns, but this technique came with lots of unpleasant [side effects](https://github.com/twbs/bootstrap/pull/28922). If you want to have this type of layout in `v5`, you can just make use of Masonry plugin. **Masonry is not included in Bootstrap**, but we’ve made a [demo example]([[docsref:/examples/masonry]]) to help you get started.
-
 ## CSS
 
 ### Variables
 
-<AddedIn version="5.2.0" />
+<CSSVariables component="Cards" className="card" />
 
-As part of Bootstrap’s evolving CSS variables approach, cards now use local CSS variables on `.card` for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.
-
-<ScssDocs name="card-css-vars" file="scss/_card.scss" />
-
-### Sass variables
-
-<ScssDocs name="card-variables" file="scss/_variables.scss" />
+<ScssDocs name="card-tokens" file="scss/_card.scss" />

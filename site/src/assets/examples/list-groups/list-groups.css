@@ -4,11 +4,11 @@
   margin-inline: 1.5rem;
 }
 
-.form-check-input:checked + .form-checked-content {
+.check:checked + .form-checked-content {
   opacity: .5;
 }
 
-.form-check-input-placeholder {
+.check-input-placeholder {
   border-style: dashed;
 }
 [contenteditable]:focus {
@@ -20,15 +20,15 @@
 }
 .list-group-item-check {
   position: absolute;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
 }
 .list-group-item-check:hover + .list-group-item {
   background-color: var(--bs-secondary-bg);
 }
 .list-group-item-check:checked + .list-group-item {
   color: #fff;
-  background-color: var(--bs-primary);
-  border-color: var(--bs-primary);
+  background-color: var(--bs-primary-bg);
+  border-color: var(--bs-primary-bg);
 }
 .list-group-item-check[disabled] + .list-group-item,
 .list-group-item-check:disabled + .list-group-item {
@@ -41,7 +41,7 @@
   cursor: pointer;
   border-radius: .5rem;
 }
-.list-group-radio .form-check-input {
+.list-group-radio .radio {
   z-index: 2;
   margin-top: -.5em;
 }
@@ -50,13 +50,13 @@
   background-color: var(--bs-secondary-bg);
 }
 
-.list-group-radio .form-check-input:checked + .list-group-item {
-  background-color: var(--bs-body);
-  border-color: var(--bs-primary);
-  box-shadow: 0 0 0 2px var(--bs-primary);
+.list-group-radio .radio:checked + .list-group-item {
+  background-color: var(--bs-bg-body);
+  border-color: var(--bs-primary-bg);
+  box-shadow: 0 0 0 2px var(--bs-primary-bg);
 }
-.list-group-radio .form-check-input[disabled] + .list-group-item,
-.list-group-radio .form-check-input:disabled + .list-group-item {
+.list-group-radio .radio[disabled] + .list-group-item,
+.list-group-radio .radio:disabled + .list-group-item {
   pointer-events: none;
   filter: none;
   opacity: .5;

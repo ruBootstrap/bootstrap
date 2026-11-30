@@ -1,91 +1,256 @@
-// Range
-//
-// Style range inputs the same across browsers. Vendor-specific rules for pseudo
-// elements cannot be mixed. As such, there are no shared styles for focus or
-// active states on prefixed selectors.
+@use "../functions" as *;
+@use "../mixins/border-radius" as *;
+@use "../mixins/box-shadow" as *;
+@use "../mixins/focus-ring" as *;
+@use "../mixins/forced-colors" as *;
+@use "../mixins/transition" as *;
+@use "../mixins/gradients" as *;
+@use "../mixins/tokens" as *;
 
-.form-range {
-  width: 100%;
-  height: add($form-range-thumb-height, $form-range-thumb-focus-box-shadow-width * 2);
-  padding: 0; // Need to reset padding
+// stylelint-disable custom-property-no-missing-var-function
+$range-tokens: () !default;
+
+// scss-docs-start range-tokens
+// stylelint-disable-next-line scss/dollar-variable-default
+$range-tokens: defaults(
+  (
+    --range-track-width: 100%,
+    --range-track-height: .5rem,
+    --range-track-cursor: pointer,
+    --range-track-bg: var(--bg-3),
+    --range-track-border-radius: var(--radius-pill),
+    --range-track-box-shadow: var(--box-shadow-inset),
+    --range-track-fill-bg: var(--theme-bg, var(--primary-base)),
+    --range-track-fill-direction: to right,
+    --range-track-disabled-bg: color-mix(in oklch, var(--bg-4), var(--fg-3)),
+    --range-thumb-width: 1rem,
+    --range-thumb-height: var(--range-thumb-width),
+    --range-thumb-bg: var(--theme-bg, var(--primary-base)),
+    --range-thumb-border: var(--range-thumb-bg) solid var(--border-color),
+    --range-thumb-border-radius: var(--radius-pill),
+    --range-thumb-box-shadow: "0 1px 2px rgb(0 0 0 / 7.5%), 0 2px 4px rgb(0 0 0 / 7.5%)",
+    --range-thumb-active-bg: color-mix(in oklch, var(--theme-bg, var(--primary-base)) 70%, var(--bg-body)),
+    --range-thumb-disabled-bg: var(--fg-3),
+    --range-thumb-transition-property: "background-color, border-color, box-shadow",
+    --range-thumb-transition-duration: .15s,
+    --range-thumb-transition-timing: ease-in-out,
+    --range-tick-width: var(--border-width),
+    --range-tick-height: .5rem,
+    --range-tick-bg: var(--border-color),
+  ),
+  $range-tokens
+);
+// scss-docs-end range-tokens
+// stylelint-enable custom-property-no-missing-var-function
+
+// scss-docs-start range-mixins
+@mixin range-thumb() {
+  width: var(--range-thumb-width);
+  height: var(--range-thumb-height);
   appearance: none;
-  background-color: transparent;
+  @include gradient-bg(var(--range-thumb-bg));
+  border: var(--range-thumb-border);
+  @include border-radius(var(--range-thumb-border-radius));
+  @include box-shadow(var(--range-thumb-box-shadow));
+  @include transition-props(
+    var(--range-thumb-transition-property),
+    var(--range-thumb-transition-duration),
+    var(--range-thumb-transition-timing)
+  );
 
-  &:focus {
-    outline: 0;
-
-    // Pseudo-elements must be split across multiple rulesets to have an effect.
-    // No box-shadow() mixin for focus accessibility.
-    &::-webkit-slider-thumb { box-shadow: $form-range-thumb-focus-box-shadow; }
-    &::-moz-range-thumb     { box-shadow: $form-range-thumb-focus-box-shadow; }
+  &:active {
+    @include gradient-bg(var(--range-thumb-active-bg));
   }
+}
 
-  &::-moz-focus-outer {
-    border: 0;
-  }
+@mixin range-track() {
+  width: var(--range-track-width);
+  height: var(--range-track-height);
+  color: transparent;
+  cursor: var(--range-track-cursor);
+  // Fill (progress) up to the thumb. The Range plugin keeps `--range-fill` (0–1) in sync.
+  background-color: var(--range-track-bg);
+  background-image:
+    linear-gradient(
+      var(--range-track-fill-direction),
+      var(--range-track-fill-bg) calc((var(--range-thumb-width) * .5) + var(--range-fill, 0) * (100% - var(--range-thumb-width))),
+      transparent calc((var(--range-thumb-width) * .5) + var(--range-fill, 0) * (100% - var(--range-thumb-width)))
+    );
+  border-color: transparent;
+  @include border-radius(var(--range-track-border-radius));
+  @include box-shadow(var(--range-track-box-shadow));
+}
+// scss-docs-end range-mixins
 
-  &::-webkit-slider-thumb {
-    width: $form-range-thumb-width;
-    height: $form-range-thumb-height;
-    margin-top: ($form-range-track-height - $form-range-thumb-height) * .5; // Webkit specific
-    appearance: none;
-    @include gradient-bg($form-range-thumb-bg);
-    border: $form-range-thumb-border;
-    @include border-radius($form-range-thumb-border-radius);
-    @include box-shadow($form-range-thumb-box-shadow);
-    @include transition($form-range-thumb-transition);
+@layer forms {
+  .form-range {
+    @include tokens($range-tokens);
 
-    &:active {
-      @include gradient-bg($form-range-thumb-active-bg);
+    position: relative;
+    display: block;
+    width: 100%;
+
+    &:dir(rtl) {
+      --range-track-fill-direction: to left;
     }
   }
 
-  &::-webkit-slider-runnable-track {
-    width: $form-range-track-width;
-    height: $form-range-track-height;
-    color: transparent; // Why?
-    cursor: $form-range-track-cursor;
-    background-color: $form-range-track-bg;
-    border-color: transparent;
-    @include border-radius($form-range-track-border-radius);
-    @include box-shadow($form-range-track-box-shadow);
-  }
-
-  &::-moz-range-thumb {
-    width: $form-range-thumb-width;
-    height: $form-range-thumb-height;
+  .form-range-input {
+    display: block;
+    width: 100%;
+    height: calc(var(--range-thumb-height) + (var(--focus-ring-width) * 2));
+    padding: 0;
     appearance: none;
-    @include gradient-bg($form-range-thumb-bg);
-    border: $form-range-thumb-border;
-    @include border-radius($form-range-thumb-border-radius);
-    @include box-shadow($form-range-thumb-box-shadow);
-    @include transition($form-range-thumb-transition);
+    background-color: transparent;
 
-    &:active {
-      @include gradient-bg($form-range-thumb-active-bg);
+    // Forced colors mode sets the track and thumb backgrounds to `Canvas` and drops the
+    // fill gradient, so the slider disappears. Paint the parts with system colors instead.
+    @include forced-colors() {
+      --range-track-bg: Canvas;
+      --range-track-fill-bg: Highlight;
+      --range-track-disabled-bg: GrayText;
+      --range-thumb-bg: ButtonText;
+      --range-thumb-active-bg: Highlight;
+      --range-thumb-disabled-bg: GrayText;
+      forced-color-adjust: none;
+
+      // Outline instead of border, so the track height and thumb offset stay the same.
+      &::-webkit-slider-runnable-track {
+        outline: 1px solid CanvasText;
+      }
+
+      &::-moz-range-track {
+        outline: 1px solid CanvasText;
+      }
     }
-  }
 
-  &::-moz-range-track {
-    width: $form-range-track-width;
-    height: $form-range-track-height;
-    color: transparent;
-    cursor: $form-range-track-cursor;
-    background-color: $form-range-track-bg;
-    border-color: transparent; // Firefox specific?
-    @include border-radius($form-range-track-border-radius);
-    @include box-shadow($form-range-track-box-shadow);
-  }
+    &:hover {
+      &::-webkit-slider-thumb {
+        @include focus-ring(false, color-mix(in oklch, var(--theme-focus-ring, var(--primary-focus-ring)), transparent));
+      }
+      &::-moz-range-thumb     {
+        @include focus-ring(false, color-mix(in oklch, var(--theme-focus-ring, var(--primary-focus-ring)), transparent));
+      }
+    }
 
-  &:disabled {
-    pointer-events: none;
+    &:focus-visible {
+      outline: 0;
+
+      &::-webkit-slider-thumb {
+        @include focus-ring(true);
+        --focus-ring-offset: 0;
+      }
+      &::-moz-range-thumb     {
+        @include focus-ring(true);
+        --focus-ring-offset: 0;
+      }
+    }
+
+    &::-moz-focus-outer {
+      border: 0;
+    }
 
     &::-webkit-slider-thumb {
-      background-color: $form-range-thumb-disabled-bg;
+      @include range-thumb();
+      margin-top: calc((var(--range-track-height) - var(--range-thumb-height)) * .5);
     }
 
     &::-moz-range-thumb {
-      background-color: $form-range-thumb-disabled-bg;
+      @include range-thumb();
     }
+
+    &::-webkit-slider-runnable-track {
+      @include range-track();
+    }
+
+    &::-moz-range-track {
+      @include range-track();
+    }
+
+    &:disabled {
+      pointer-events: none;
+
+      &::-webkit-slider-thumb {
+        background-color: var(--range-thumb-disabled-bg);
+      }
+
+      &::-moz-range-thumb {
+        background-color: var(--range-thumb-disabled-bg);
+      }
+
+      &::-webkit-slider-runnable-track {
+        --range-track-fill-bg: var(--range-track-disabled-bg);
+      }
+
+      &::-moz-range-track {
+        --range-track-fill-bg: var(--range-track-disabled-bg);
+      }
+    }
+  }
+
+  // Value bubble: reuses the tooltip styles (`.tooltip` markup) so we don't duplicate the
+  // pill and arrow. We only add the static positioning the Tooltip plugin would normally do.
+  .form-range-bubble {
+    position: absolute;
+    inset-inline-start: calc((var(--range-thumb-width) * .5) + var(--range-fill, 0) * (100% - var(--range-thumb-width)));
+    bottom: 100%;
+    margin-bottom: var(--tooltip-arrow-height);
+    pointer-events: none;
+    transform: translateX(-50%);
+
+    &:dir(rtl) {
+      transform: translateX(50%);
+    }
+
+    .tooltip-arrow {
+      position: absolute;
+      inset-inline-start: 50%;
+      bottom: calc(-1 * var(--tooltip-arrow-height));
+      transform: translateX(-50%);
+
+      &:dir(rtl) {
+        transform: translateX(50%);
+      }
+    }
+  }
+
+  // Tick marks generated from the linked <datalist>. Plugin builds `grid-template-columns`
+  // from the gaps between values so each tick lands on a grid line (handles uneven values).
+  // Track is inset by half the thumb width to match its center at each end.
+  .form-range-ticks {
+    display: grid;
+    padding-inline: calc(var(--range-thumb-width) * .5);
+  }
+
+  .form-range-tick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: start;
+    // Zero-width items so labels never widen their `fr` column; the tick line and label
+    // overflow centered on the grid line via `align-items`.
+    width: 0;
+
+    &::before {
+      width: var(--range-tick-width);
+      height: var(--range-tick-height);
+      content: "";
+      background-color: var(--range-tick-bg);
+    }
+
+    &:first-child {
+      align-items: flex-start;
+    }
+
+    &:last-child {
+      align-items: flex-end;
+    }
+  }
+
+  .form-range-tick-label {
+    margin-top: .125rem;
+    font-size: var(--font-size-sm);
+    color: var(--fg-2);
+    white-space: nowrap;
   }
 }
