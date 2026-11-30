@@ -116,7 +116,7 @@ if (frontmatter.toc) {
                   <a
                     class="d-block text-decoration-none"
                     href={getVersionedDocsPath(
-                      `${parentDirectory ? parentDirectory + '/' : ''}${getSlug(section.title)}/`
+                      `${parentDirectory ? parentDirectory + '/' : ''}${section.slug ?? getSlug(section.title)}/`
                     )}
                   >
                     <strong class="d-block h5 mb-0">{section.title}</strong>
